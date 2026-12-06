@@ -20,6 +20,8 @@ TABLE_NAMES = (
     "sensibilidade.csv", "ABC_receptores_protegidos.csv", "resumo_anual.csv",
     "cenarios_diarios_estacoes.csv", "referencias_conama_506.csv", "SIM_totais_idade.csv",
     "SIM_serie_mensal.csv", "SIM_contexto_causas.csv", "Protocolo_DATASUS.md",
+    "regressao_mortalidade.csv", "mortalidade_serie_resumo_anual.csv", "RR_mortalidade_particulas.svg",
+    "Metodo_serie_temporal.md",
 )
 
 
@@ -63,7 +65,16 @@ def public_results():
                           "valid": sum(int(d["dias_validos"]) for d in selected),
                           "exceed": sum(int(d["dias_acima"]) for d in selected)})
     mortality = [(r["idade_faixa"], int(r["obitos"])) for r in csv_rows("SIM_totais_idade.csv")]
-    return dict(management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality)
+    main = [r for r in csv_rows("regressao_mortalidade.csv") if r["modelo"] == "primario"]
+    assert len(main) == 4
+    epidemiology = [
+        {"pollutant": r["poluente"], "endpoint": r["desfecho"], "days": int(r["dias"]),
+         "events": int(r["obitos"]), "rr": float(r["rr"]),
+         "lo": float(r["ic95_inf"]), "hi": float(r["ic95_sup"])}
+        for r in main
+    ]
+    return dict(management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality,
+                epidemiology=epidemiology)
 
 
 def prepare():

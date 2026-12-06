@@ -54,7 +54,7 @@ function buttons(id, values, caption) {
   target.replaceChildren(...nodes);
 }
 
-const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}};
+const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, serie:{"GLM":"Partículas e mortalidade diária"}};
 const managementCaption = "Classificação zonal com ocupação observada, uso previsto e contribuição dos grupos. A prioridade receptora prevalece na cor quando coincide com controle de fontes. O anual é a referência territorial.";
 
 function sync() {
@@ -72,7 +72,7 @@ function sync() {
   const products = health ? Object.keys(healthProducts[state.period]) : [...new Set(available.map(x => x.product))];
   if (!products.includes(state.product)) state.product = products[0];
   buttons("mode",Object.keys(modes),value => modes[value]);
-  buttons("period",periods,value => health && value === "24h" ? "Dias válidos" : (periodNames[value] || value));
+  buttons("period",periods,value => health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal"}[value]) : (periodNames[value] || value));
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
   const entry = available.find(x => x.product === state.product && (state.mode !== "direcional" || x.direction === state.direction));
   render(entry,health);
@@ -149,6 +149,20 @@ function healthDetails() {
     el.append(make("p","Cada linha soma dias-estação acima da meta de 24 h. Um mesmo dia pode aparecer em várias estações. Cada comparação usa as médias diárias válidas." ,{class:"meta"}));
     el.append(table(["Poluente e etapa","Meta (µg/m³)","Estações","Dias-estação válidos","Dias-estação acima"],results.daily.map(row => [pollutants[row.pollutant]+" · "+row.stage,format(row.standard,1),format(row.stations),format(row.valid),format(row.exceed)])));
     el.append(files([["Cenários por estação (CSV)","cenarios_diarios_estacoes.csv"],["Padrões de referência (CSV)","referencias_conama_506.csv"]]));
+  } else if (state.period === "serie") {
+    el.append(make("p","Congonhas, 2019–2024. Associação exploratória por aumento de 10 µg/m³ na média observada do dia de ocorrência e do anterior. A regressão considera tendência, sazonalidade, dia da semana, temperatura e umidade.",{class:"meta"}));
+    const endpoints = {nao_externas:"Causas não externas",cardiorrespiratorias:"Circulatórias e respiratórias"};
+    const rows = results.epidemiology.map(r => [
+      pollutants[r.pollutant]+" · "+endpoints[r.endpoint],format(r.days),format(r.events),
+      format(r.rr,3),format(r.lo,3)+" a "+format(r.hi,3),
+    ]);
+    el.append(table(["Poluente e desfecho","Dias","Óbitos","RR","IC 95%"],rows));
+    el.append(make("p","Os intervalos incluem RR = 1 em todos os ajustes de referência. O resultado é impreciso para quantificar um efeito municipal ou estimar eventos evitáveis.",{class:"meta"}));
+    el.append(make("img",undefined,{src:"dados/RR_mortalidade_particulas.svg",class:"health-chart",
+      alt:"Razões de risco e intervalos por poluente e especificação. As estimativas variam e os intervalos cruzam a linha de referência no valor um."}));
+    el.append(files([["Modelos e diagnósticos (CSV)","regressao_mortalidade.csv"],
+      ["Contagens anuais (CSV)","mortalidade_serie_resumo_anual.csv"],
+      ["Figura (SVG)","RR_mortalidade_particulas.svg"],["Método e referências","Metodo_serie_temporal.md"]]));
   } else {
     el.append(make("p","Óbitos não fetais de residentes em Congonhas em 2023, segundo o Sistema de Informações sobre Mortalidade. São contagens basais por idade.",{class:"meta"}));
     el.append(table(["Faixa etária","Óbitos de residentes"],results.mortality.map(([age,total]) => [age,format(total)])));

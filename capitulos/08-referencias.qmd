@@ -70,7 +70,7 @@ ROBERTS, D. R. et al. Cross-validation strategies for data with temporal spatial
 
 ROUSSEEUW, P. J. Silhouettes a graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, v. 20, p. 53-65, 1987. https://doi.org/10.1016/0377-0427(87)90125-7
 
-SILVA, I. Materiais de estudo. Análise de dados e modelagem estatística aplicada à saúde. Módulos sobre contagens, regressão e projeto prático. https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=cronograma
+SILVA, I. *Modelos de regressão: do GLM ao GAM*. Módulo 06 de Análise de dados e modelagem estatística aplicada à saúde, s.d. [Material didático](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson5).
 
 SOOKTAWEE, S. et al. Characterising particulate matter source contributions in the pollution control zone of mining and related industries using bivariate statistical techniques. Scientific Reports, v. 10, 21372, 2020. https://doi.org/10.1038/s41598-020-78445-5
 
@@ -87,3 +87,19 @@ VARA-VELA, A. et al. Impact of vehicular emissions on the formation of fine part
 VARDAG, S. N.; MAIWALD, R. Optimising urban measurement networks for CO~2~ flux estimation. Geoscientific Model Development, v. 17, p. 1885-1902, 2024. https://doi.org/10.5194/gmd-17-1885-2024
 
 VIENNEAU, D.; BRIGGS, D. J. Delimiting affinity zones as a basis for air pollution mapping in Europe. Environment International, v. 51, p. 106-115, 2013. https://doi.org/10.1016/j.envint.2012.10.012
+
+ARMSTRONG, B. G.; GASPARRINI, A.; TOBIAS, A. Conditional Poisson models: a flexible alternative to conditional logistic case cross-over analysis. *BMC Medical Research Methodology*, v. 14, art. 122, 2014. DOI: [10.1186/1471-2288-14-122](https://doi.org/10.1186/1471-2288-14-122).
+
+BHASKARAN, K. et al. Time series regression studies in environmental epidemiology. *International Journal of Epidemiology*, v. 42, n. 4, p. 1187–1195, 2013. DOI: [10.1093/ije/dyt092](https://doi.org/10.1093/ije/dyt092).
+
+BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade (SIM): mortalidade geral, arquivos nacionais de 2019 a 2024. *Portal de Dados Abertos do SUS*. [Base e metadados](https://dadosabertos.saude.gov.br/dataset/sim).
+
+DOMINICI, F.; SAMET, J. M.; ZEGER, S. L. Combining evidence on air pollution and daily mortality from the 20 largest US cities: a hierarchical modelling strategy. *Journal of the Royal Statistical Society: Series A*, v. 163, n. 3, p. 263–302, 2000. DOI: [10.1111/1467-985X.00170](https://doi.org/10.1111/1467-985X.00170).
+
+GOUVEIA, N.; FLETCHER, T. Time series analysis of air pollution and mortality: effects by cause, age and socioeconomic status. *Journal of Epidemiology and Community Health*, v. 54, n. 10, p. 750–755, 2000. DOI: [10.1136/jech.54.10.750](https://doi.org/10.1136/jech.54.10.750).
+
+LIU, C. et al. Ambient particulate air pollution and daily mortality in 652 cities. *The New England Journal of Medicine*, v. 381, n. 8, p. 705–715, 2019. DOI: [10.1056/NEJMoa1817364](https://doi.org/10.1056/NEJMoa1817364).
+
+RIGBY, R. A.; STASINOPOULOS, D. M. Generalized additive models for location, scale and shape. *Journal of the Royal Statistical Society: Series C*, v. 54, n. 3, p. 507–554, 2005. DOI: [10.1111/j.1467-9876.2005.00510.x](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
+
+WOOD, S. N. *Generalized additive models: an introduction with R*. 2. ed. Boca Raton: Chapman & Hall/CRC, 2017. DOI: [10.1201/9781315370279](https://doi.org/10.1201/9781315370279).

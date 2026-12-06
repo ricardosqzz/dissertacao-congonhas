@@ -82,3 +82,4 @@ footer {color:var(--muted);font-size:.78rem;padding-block:18px}
   #map {width:100%!important}
   .panel {border:0}
 }
+.health-chart {display:block;width:100%;height:auto;margin:12px 0;background:#fff}
