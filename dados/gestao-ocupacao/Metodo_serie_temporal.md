@@ -31,3 +31,9 @@ No ajuste principal por causas não externas, o RR foi 1,031 (IC 95% 0,975–1,0
 - Wood (2017). [Generalized additive models: an introduction with R](https://doi.org/10.1201/9781315370279).
 - Rigby e Stasinopoulos (2005). [Generalized additive models for location, scale and shape](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
 - Dominici, Samet e Zeger (2000). [Combining evidence on air pollution and daily mortality from the 20 largest US cities](https://doi.org/10.1111/1467-985X.00170).
+
+## Diagnósticos da regressão e validação
+
+Execute `python codigo/diagnosticar_mortalidade_particulas.py --serie SERIE_DIARIA_LOCAL.csv --saida DIRETORIO_DIAGNOSTICOS` após gerar a série ligada com `avaliar_mortalidade_particulas.py --serie-local`. O script reaproveita o ajuste de referência. O Q–Q usa resíduos quantílicos aleatorizados e faixas pontuais de 95% de 199 simulações de Poisson com reestimação. A autocorrelação dos resíduos de Pearson usa os dias reais do calendário. Os gráficos incluem resíduos por faixa de valor ajustado, série histórica mensal no suporte dos modelos, frequências das contagens, histogramas e boxplots de exposição. A comparação com e sem MP nos anos reservados de 2022 a 2024 usa os mesmos dias de teste. Os resultados indicam ajuste global aceitável da distribuição de contagem e ganho preditivo pequeno e inconsistente. O uso é exploratório, com atenção à instabilidade das estimativas ao retirar o 1% de dias mais influentes.
+
+- Dunn e Smyth (1996). [Randomized quantile residuals](https://doi.org/10.1080/10618600.1996.10474708).

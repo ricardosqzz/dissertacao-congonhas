@@ -7,6 +7,8 @@ from pathlib import Path
 import shutil
 import zipfile
 
+from preparar_mapas_escuros import prepare_dark
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "visualizador"
 TABLES = ROOT / "dados/gestao-ocupacao"
@@ -22,6 +24,9 @@ TABLE_NAMES = (
     "SIM_serie_mensal.csv", "SIM_contexto_causas.csv", "Protocolo_DATASUS.md",
     "regressao_mortalidade.csv", "mortalidade_serie_resumo_anual.csv", "RR_mortalidade_particulas.svg",
     "Metodo_serie_temporal.md",
+    "resumo_diagnosticos.csv", "validacao_temporal.csv",
+    *(f"Diagnostico_{stem}.{ext}" for stem in ("residuos","serie_historica","distribuicoes","validacao_temporal")
+      for ext in ("webp","pdf")),
 )
 
 
@@ -74,7 +79,10 @@ def public_results():
         for r in main
     ]
     return dict(management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality,
-                epidemiology=epidemiology)
+                epidemiology=epidemiology,
+                validation=[{"pollutant": r["poluente"], "year": r["ano_teste"],
+                             "days": int(r["dias_teste"]), "delta": float(r["delta_dev_pct"])}
+                            for r in csv_rows("validacao_temporal.csv")])
 
 
 def prepare():
@@ -96,13 +104,14 @@ def prepare():
     assert sum(x["mode"] == "direcional" for x in data["catalog"]) == 144
     for item in data["catalog"]:
         assert (TARGET / item["src"]).is_file(), item["src"]
-    payload = json.dumps(public_results(), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    dark = prepare_dark(TARGET,data["catalog"])
+    payload = json.dumps(dict(public_results(),darkMaps=dark), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     (TARGET / "resultados.js").write_text("window.CONGONHAS_RESULTS="+payload+";\n", encoding="utf8")
     (TARGET / "dados").mkdir(exist_ok=True)
     for name in TABLE_NAMES:
         shutil.copy2(TABLES / name, TARGET / "dados" / name)
     print(f"Visualizador preparado com {len(data['catalog'])} figuras e as tabelas integradas.")
-    return [*ASSETS, "resultados.js", *(x["src"] for x in data["catalog"]), *("dados/"+x for x in TABLE_NAMES)]
+    return [*ASSETS, "resultados.js", *(x["src"] for x in data["catalog"]), *dark.values(), *("dados/"+x for x in TABLE_NAMES)]
 
 
 if __name__ == "__main__":

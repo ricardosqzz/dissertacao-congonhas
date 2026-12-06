@@ -103,3 +103,5 @@ LIU, C. et al. Ambient particulate air pollution and daily mortality in 652 citi
 RIGBY, R. A.; STASINOPOULOS, D. M. Generalized additive models for location, scale and shape. *Journal of the Royal Statistical Society: Series C*, v. 54, n. 3, p. 507–554, 2005. DOI: [10.1111/j.1467-9876.2005.00510.x](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
 
 WOOD, S. N. *Generalized additive models: an introduction with R*. 2. ed. Boca Raton: Chapman & Hall/CRC, 2017. DOI: [10.1201/9781315370279](https://doi.org/10.1201/9781315370279).
+
+DUNN, P. K.; SMYTH, G. K. Randomized quantile residuals. *Journal of Computational and Graphical Statistics*, v. 5, n. 3, p. 236–244, 1996. DOI [10.1080/10618600.1996.10474708](https://doi.org/10.1080/10618600.1996.10474708).

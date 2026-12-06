@@ -1,0 +1,3 @@
+poluente,dias,obitos,qq_rmse,qq_frac_fora,qq_p_sim,acf_p_max_sim,acf_max_abs,lag_maior_acf,rr,rr_sem_top1pct,ic95_inf_sem_top1pct,ic95_sup_sem_top1pct,n_dias_influentes
+PM10,1789,1623,0.02861101,0,0.81,0.91,0.05565796,3,1.031025,1.00806,0.9510809,1.068453,18
+PM25,1750,1617,0.03842416,0.03371429,0.44,0.72,0.06496874,24,1.050006,1.005484,0.8601881,1.175322,18

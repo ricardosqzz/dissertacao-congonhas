@@ -147,28 +147,33 @@ def correlation_at_lag(residual, index, days):
     return float(series.corr(series.rename(index=lambda day: day + pd.Timedelta(days=days))))
 
 
-def quasi(frame, response, yearly_df):
-    d = frame.copy()
-    df = yearly_df*d.index.year.nunique()
+def fit_daily_glm(frame, response, yearly_df):
+    df = yearly_df*frame.index.year.nunique()
     formula = f"{response} ~ expo + cr(tempo, df={df}, constraints='center') + C(dia_semana)"
     formula += " + cr(temp, df=4, constraints='center') + cr(ur, df=3, constraints='center')"
-    y, x = dmatrices(formula, d, return_type="dataframe", NA_action="raise")
-    ix = x.columns.get_loc("expo")
+    y, x = dmatrices(formula, frame, return_type="dataframe", NA_action="raise")
     model = sm.GLM(y, x, family=sm.families.Poisson()).fit(maxiter=100, tol=1e-9)
     if not model.converged:
         raise RuntimeError("GLM sem convergência")
+    return model, y.iloc[:,0], x, df
+
+
+def quasi(frame, response, yearly_df):
+    d = frame
+    model, y, x, df = fit_daily_glm(d,response,yearly_df)
+    ix = x.columns.get_loc("expo")
     mu = np.asarray(model.fittedvalues)
-    raw = y.iloc[:,0].to_numpy() - mu
+    raw = y.to_numpy() - mu
     phi = float(model.pearson_chi2/model.df_resid)
     se_quasi = float(model.bse["expo"]*np.sqrt(max(1,phi)))
     se_hac = float(np.sqrt(calendar_lag_covariance(x.to_numpy(), mu, raw, d.index)[ix,ix]))
     pearson = raw/np.sqrt(mu)
     return dict(beta=float(model.params["expo"]), erro_padrao=se_quasi,
-                ep_hac_7d=se_hac, phi_pearson=phi, zeros_observados_pct=float(100*y.iloc[:,0].eq(0).mean()),
+                ep_hac_7d=se_hac, phi_pearson=phi, zeros_observados_pct=float(100*y.eq(0).mean()),
                 zeros_poisson_pct=float(100*np.exp(-mu).mean()),
                 acf_1d=correlation_at_lag(pearson,d.index,1),
                 acf_7d=correlation_at_lag(pearson,d.index,7), g_l_tempo=df,
-                dias=len(d), obitos=int(y.iloc[:,0].sum()))
+                dias=len(d), obitos=int(y.sum()))
 
 
 # Poisson condicional estratificado no tempo

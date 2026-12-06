@@ -23,9 +23,8 @@
 <aside aria-label="Seleção dos resultados">
 <fieldset><legend class="label">Recorte</legend><div class="choices" id="mode"></div></fieldset>
 <fieldset id="periodControl"><legend class="label">Indicador</legend><div class="choices" id="period"></div></fieldset>
-<fieldset><legend class="label">Resultado</legend><div class="choices" id="product"></div></fieldset>
-<section class="wind" id="wind">
-<h3>Vento de origem</h3><p class="tag">WRF processado pelo AERMET · 2021–2023</p>
+<details class="wind" id="wind"><summary>Rosa dos ventos</summary>
+<p class="tag">WRF processado pelo AERMET · 2021–2023</p>
 <svg class="rose" id="rose" viewBox="0 0 320 320" role="group" aria-label="Selecionar a direção de origem do vento"></svg>
 <p class="meta">Velocidade do vento (m/s)</p><div class="speeds" id="speeds"></div>
 <div class="counts" id="counts"></div><div id="warning" class="warning" hidden></div>
@@ -33,13 +32,14 @@
 <p class="meta">A direção indica de onde o vento sopra. Máximos em locais distintos podem ocorrer em eventos diferentes. Os recortes de 24 h incluem dias com direção persistente.</p>
 <p class="meta">As faixas de concentração usam limites comuns entre direções de um mesmo poluente e duração. A barra gráfica acompanha a ampliação da imagem.</p>
 </details>
-</section>
+</details>
+<fieldset id="productControl"><legend class="label">Resultados</legend><div class="choices" id="product"></div></fieldset>
 </aside>
 <section class="panel" aria-label="Resultado selecionado">
 <div class="figure-head"><div aria-live="polite"><h2 id="figureTitle"></h2><p class="meta" id="figureSub"></p></div>
-<div class="tools" id="tools"><button class="button" type="button" id="less" aria-label="Diminuir a ampliação">−</button><span id="zoomValue">100%</span><button class="button" type="button" id="more" aria-label="Aumentar a ampliação">+</button><a id="download" download>Baixar imagem</a></div></div>
+<div class="tools" id="tools"><div class="zoom-tools"><button class="button" type="button" id="less" aria-label="Diminuir a ampliação">−</button><button class="button" type="button" id="zoomValue" aria-label="Restaurar ampliação">100%</button><button class="button" type="button" id="more" aria-label="Aumentar a ampliação">+</button></div><button class="button" type="button" id="mapPaper" hidden>Fundo claro</button><a id="download" download>Baixar imagem</a></div></div>
 <p id="status" role="status"></p>
-<div class="canvas" id="canvas"><img id="map" alt="" decoding="async"></div>
+<div class="stage" id="stage"><div class="canvas" id="canvas"><img id="map" alt="" decoding="async"></div></div>
 <p class="caption" id="caption"></p>
 <section id="results" class="results" aria-label="Resumo e dados para download" hidden></section>
 </section>

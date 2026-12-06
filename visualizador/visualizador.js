@@ -12,6 +12,9 @@ const periodNames = {"1h":"Máximo de 1 h","24h":"Máximo de 24 h",anual:"Média
 const keys = ["mode","period","product","direction"];
 const defaults = {mode:"geral",period:"anual",product:"Regioes_gestao",direction:"N"};
 const state = {...defaults, zoom:100};
+let currentMap;
+let paperMap = false;
+let previousMode;
 
 function readLink() {
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -34,6 +37,14 @@ function label(product) {
   return D.labels[product] || product.replaceAll("_"," ");
 }
 
+function productGroup(product) {
+  if (state.mode === "saude" || state.mode === "sintese") return "";
+  if (["Concentracoes","Quintis","Quintis_referencia_comum"].includes(product)) return "Concentrações";
+  if (["Regioes_gestao","Cobertura_prioridades","Grupo_predominante"].includes(product)) return "Gestão e fontes";
+  if (["Moran_local","Moran_bivariado","Emissao_concentracao","Limiares","Estabilidade_limiares"].includes(product)) return "Análise espacial";
+  return "Perfis e comparações";
+}
+
 function buttons(id, values, caption) {
   const target = $(id);
   const nodes = values.map(value => {
@@ -44,17 +55,30 @@ function buttons(id, values, caption) {
     button.textContent = caption(value);
     button.setAttribute("aria-pressed",String(state[id] === value));
     button.addEventListener("click", () => {
-      if (id === "mode" && value === "saude") state.period = "anual";
+      if (id === "mode" && value === "saude" && state.mode !== "saude") state.period = "serie";
       if (id === "mode" && value === "geral" && state.period === "resumo") state.period = "anual";
       state[id] = value;
       sync();
     });
     return button;
   });
-  target.replaceChildren(...nodes);
+  if (id !== "product") {
+    target.replaceChildren(...nodes);
+    return;
+  }
+  const groups = new Map();
+  for (const button of nodes) {
+    const group = productGroup(button.dataset.value);
+    if (!groups.has(group)) groups.set(group,[]);
+    groups.get(group).push(button);
+  }
+  target.replaceChildren(...[...groups].flatMap(([group, items]) => [
+    ...(group ? [make("span",group,{class:"result-group"})] : []), ...items,
+  ]));
 }
 
-const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, serie:{"GLM":"Partículas e mortalidade diária"}};
+const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, serie:{"GLM":"Estimativas de associação", residuos:"Resíduos e Q–Q",
+  historico:"Série histórica", distribuicoes:"Histogramas e boxplots", validacao:"Validação temporal"}};
 const managementCaption = "Classificação zonal com ocupação observada, uso previsto e contribuição dos grupos. A prioridade receptora prevalece na cor quando coincide com controle de fontes. O anual é a referência territorial.";
 
 function sync() {
@@ -73,11 +97,16 @@ function sync() {
   if (!products.includes(state.product)) state.product = products[0];
   buttons("mode",Object.keys(modes),value => modes[value]);
   buttons("period",periods,value => health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal"}[value]) : (periodNames[value] || value));
+  $("productControl").hidden = health && products.length === 1;
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
   const entry = available.find(x => x.product === state.product && (state.mode !== "direcional" || x.direction === state.direction));
   render(entry,health);
   $("wind").hidden = !["direcional","geral"].includes(state.mode);
-  if (!$("wind").hidden) renderWind();
+  if (!$("wind").hidden) {
+    if (previousMode !== state.mode) $("wind").open = state.mode === "direcional";
+    renderWind();
+  }
+  previousMode = state.mode;
   if (buttonGroup) {
     [...$(buttonGroup).children].find(b => b.dataset.value === buttonValue)?.focus({preventScroll:true});
   } else if (focusedDirection) {
@@ -150,6 +179,10 @@ function healthDetails() {
     el.append(table(["Poluente e etapa","Meta (µg/m³)","Estações","Dias-estação válidos","Dias-estação acima"],results.daily.map(row => [pollutants[row.pollutant]+" · "+row.stage,format(row.standard,1),format(row.stations),format(row.valid),format(row.exceed)])));
     el.append(files([["Cenários por estação (CSV)","cenarios_diarios_estacoes.csv"],["Padrões de referência (CSV)","referencias_conama_506.csv"]]));
   } else if (state.period === "serie") {
+    if (state.product !== "GLM") {
+      healthDiagnostics(el);
+      return;
+    }
     el.append(make("p","Congonhas, 2019–2024. Associação exploratória por aumento de 10 µg/m³ na média observada do dia de ocorrência e do anterior. A regressão considera tendência, sazonalidade, dia da semana, temperatura e umidade.",{class:"meta"}));
     const endpoints = {nao_externas:"Causas não externas",cardiorrespiratorias:"Circulatórias e respiratórias"};
     const rows = results.epidemiology.map(r => [
@@ -170,10 +203,41 @@ function healthDetails() {
   }
 }
 
+function healthDiagnostics(el) {
+  const diagnostic = {
+    residuos: ["Diagnostico_residuos","As faixas do Q–Q e da autocorrelação vêm de simulações da distribuição de Poisson. As maiores autocorrelações absolutas foram 0,056 para MP₁₀ e 0,065 para MP₂,₅."],
+    historico: ["Diagnostico_serie_historica","As médias mensais de óbitos observados e ajustados usam os mesmos dias em cada poluente. O gráfico inferior mostra a exposição usada pelo modelo. Meses com menos de 15 dias estão assinalados."],
+    distribuicoes: ["Diagnostico_distribuicoes","O gráfico de frequências compara a contagem observada com a distribuição esperada. Os histogramas e boxplots mostram como variou o material particulado na amostra utilizada."],
+    validacao: ["Diagnostico_validacao_temporal","Cada ano de teste foi avaliado com modelos treinados apenas em anos anteriores. Incluir MP trouxe mudanças pequenas no erro. Em 2024, o desvio aumentou para os dois poluentes. A série não sustenta adotar o modelo como ferramenta de previsão."],
+  }[state.product];
+  const [asset,caption] = diagnostic;
+  el.append(make("p",caption,{class:"meta"}),make("img",undefined,{
+    src:"dados/"+asset+".webp",class:"health-chart",alt:$("figureTitle").textContent,
+  }));
+  if (state.product === "validacao") {
+    el.append(table(["Poluente","Ano de teste","Dias de teste","Mudança no desvio (%)"],
+      results.validation.map(r=>[pollutants[r.pollutant],format(r.year),format(r.days),format(r.delta,2)])));
+  }
+  el.append(files([["Figura em PDF",asset+".pdf"],["Diagnósticos (CSV)","resumo_diagnosticos.csv"],
+                   ["Validação (CSV)","validacao_temporal.csv"],["Método e referências","Metodo_serie_temporal.md"]]));
+}
+
+function paintMap() {
+  if (!currentMap) return;
+  const themed = results.darkMaps[currentMap.src];
+  const dark = document.documentElement.dataset.theme === "dark";
+  const darkPreview = dark && themed && !paperMap;
+  const path = darkPreview ? themed : currentMap.src;
+  $("mapPaper").hidden = !(dark && themed);
+  $("mapPaper").textContent = paperMap ? "Fundo escuro" : "Fundo claro";
+  $("stage").classList.toggle("paper",!darkPreview);
+  if ($("map").getAttribute("src") !== path) $("map").src = path;
+}
+
 function render(entry,health) {
   $("status").textContent = "";
   $("figureTitle").textContent = health ? healthProducts[state.period][state.product] : label(state.product);
-  $("figureSub").textContent = health ? "Avaliação sanitária · Congonhas" :
+  $("figureSub").textContent = health ? ("Avaliação sanitária · Congonhas"+(state.period === "serie" ? " · 2019–2024" : "")) :
     (state.mode === "direcional" ? "Vento de "+names[dirs.indexOf(state.direction)] : modes[state.mode])+" · "+(periodNames[state.period] || state.period);
   const managed = state.mode === "geral" && state.product === "Regioes_gestao";
   const generalNetwork = state.mode === "geral" && state.product === "Cobertura_prioridades";
@@ -181,13 +245,14 @@ function render(entry,health) {
     ? "Cobertura da rede sobre a mancha do quintil superior. O diagnóstico usa entornos de 4 km das estações elegíveis."
     : D.descriptions[state.product] || "";
   $("caption").hidden = health;
-  for (const id of ["canvas","tools"]) $(id).hidden = health || !entry;
+  currentMap = health ? undefined : entry;
+  for (const id of ["stage","tools"]) $(id).hidden = health || !entry;
   const pane = $("results");
   pane.replaceChildren();
   pane.hidden = !(health || managed);
   if (health) { healthDetails(); return; }
   if (!entry) { $("status").textContent = "Resultado indisponível neste recorte."; return; }
-  if ($("map").getAttribute("src") !== entry.src) $("map").src = entry.src;
+  paintMap();
   $("map").alt = $("figureTitle").textContent+" · "+$("figureSub").textContent;
   $("download").href = entry.src;
   if (managed) management();
@@ -213,13 +278,25 @@ function renderWind() {
 
 function zoom(value) {
   state.zoom = Math.max(75,Math.min(200,value));
+  $("less").disabled = state.zoom <= 75;
+  $("more").disabled = state.zoom >= 200;
   $("zoomValue").textContent = state.zoom+"%";
   $("map").style.width = state.zoom+"%";
 }
 
 $("less").onclick = () => zoom(state.zoom-25);
 $("more").onclick = () => zoom(state.zoom+25);
-$("map").onerror = () => { $("status").textContent = "Imagem não encontrada. Para leitura sem conexão, extraia o pacote completo."; };
+$("zoomValue").onclick = () => zoom(100);
+$("mapPaper").onclick = () => {paperMap = !paperMap; paintMap();};
+new MutationObserver(paintMap).observe(document.documentElement,{attributeFilter:["data-theme"]});
+$("map").onerror = () => {
+  if (currentMap && $("map").getAttribute("src") !== currentMap.src) {
+    paperMap = true;
+    paintMap();
+    return;
+  }
+  $("status").textContent = "Imagem não encontrada. Para leitura sem conexão, extraia o pacote completo.";
+};
 ["0–0,5","0,5–1","1–2","2–3","3–5","5–10"].forEach((value,i) => {
   const span = make("span"), swatch = make("i",undefined,{class:"swatch"});
   swatch.style.background = colors[i];
