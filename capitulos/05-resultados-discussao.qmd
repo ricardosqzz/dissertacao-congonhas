@@ -103,44 +103,43 @@ Esse resultado acrescenta uma condição de interpretação à regionalização 
 
 [Inserir os mapas pareados e a síntese de recortes meteorológicos após a revisão final das figuras.]
 
-## Uso e ocupação alteram a classificação de gestão
+## Densidade populacional e regiões propostas de gestão
 
-A regra anterior ligava diretamente o quintil superior à prioridade receptora em cada célula. Após inserir a ocupação, 17 zonas de MP~10~ e 26 de MP~2,5~ que tinham pelo menos 25% da área no quintil superior ficaram fora da prioridade anual. Na direção oposta, a sobreposição com as parcelas urbanizadas permitiu identificar três e quatro zonas, respectivamente, com prioridade mesmo quando Q5 cobria menos de 25% da área zonal total. Assim, o uso de área ocupada torna visíveis manchas que atingem a concentração de moradias dentro de zonas com predominância territorial de outras classes. Esse é um efeito de mudança da unidade de decisão, coerente com o problema de suporte levantado por Openshaw (1984) e com a integração planejamento–qualidade do ar em Badach et al. (2020).
+A classificação por célula distingue a parte densamente ocupada do restante de zonas extensas. O rateio alocou 52.734 moradores dos setores de referência e conservou 156 em uma categoria sem suporte espacial suficiente. No cenário anual, 66 células de MP~10~ e 65 de MP~2,5~ foram identificadas como prioridade receptora. Elas ocupam aproximadamente 9,87 e 9,82 km² e reúnem 32,8 e 32,6 mil moradores estimados, respectivamente. Comparadas às 202 células que compunham o quintil superior de concentração na referência original de cada poluente, as prioridades se concentraram mais no tecido urbano. O resultado mostra o efeito da mudança de suporte discutida por Openshaw (1984) e permite que o zoneamento cadastral continue como referência de gestão e de planejamento, em linha com Badach et al. (2020).
 
-| Papel no cenário anual | MP~10~ | MP~2,5~ |
+| Papel no cenário anual | Células de MP~10~ | Células de MP~2,5~ |
 |---|---:|---:|
-| Prioridade receptora | 85 | 83 |
-| Controle de fontes como papel principal | 40 | 35 |
-| Acompanhamento | 91 | 103 |
-| Menor impacto relativo | 64 | 59 |
-| Informação insuficiente | 31 | 31 |
-| Total cadastral | 311 | 311 |
+| Prioridade receptora | 66 | 65 |
+| Controle de fontes como papel principal | 195 | 153 |
+| Acompanhamento | 424 | 439 |
+| Menor impacto relativo | 323 | 351 |
+| Total | 1.008 | 1.008 |
 
-Em relação ao papel anterior predominante por área, mudaram 77 zonas de MP~10~ e 78 de MP~2,5~. Entre os 25 polígonos cadastrados como industriais ou minerários, oito receberam controle como papel principal e cinco foram considerados prioritários para receptores em cada poluente. A identidade desses cinco polígonos pode variar com o poluente. A combinação de papéis também foi frequente em toda a cidade. Em 82 zonas de MP~10~ e 77 de MP~2,5~, a prioridade receptora coexistiu com o sinal de controle do inventário. A separação dos atributos permite planejar ações nas fontes sem ocultar a necessidade de acompanhar a ocupação exposta. Os 31 fragmentos de informação insuficiente coincidem com os polígonos abaixo de 1 m², que exigem conferência cadastral.
+Ao variar o corte de densidade entre aproximadamente 162 e 2.336 hab/km², as prioridades anuais variaram de 83 a 38 células para MP~10~ e de 80 a 37 para MP~2,5~. A concordância global permaneceu acima de 97%, em parte porque o teste altera apenas uma das regras. A quantidade de células e moradores incluídos é mais informativa para avaliar a sensibilidade da prioridade do que a concordância sobre toda a grade. A regra preserva o controle nas células com emissão alta e deixa visíveis as áreas prioritárias com população estimada, inclusive onde a classe do Plano Diretor abrange usos distintos. A presença rural sem evidência cartográfica suficiente requer atenção ao interpretar o mapa.
 
-A sinalização preventiva acrescentou quatro zonas em MP~10~ e cinco em MP~2,5~ com uso residencial ou misto previsto e sobreposição de Q5, embora fora da prioridade anual por ocupação atual. Essa distinção é especialmente útil para o planejamento de novas ocupações. A partir dela, uma zona pode receber acompanhamento preventivo antes que o aumento da população modifique a necessidade de proteção. Para as zonas produtivas, o vínculo com um grupo relevante qualifica a investigação sobre o processo emissor, inclusive quando a exposição se expressa em outro ponto do município.
+A ponderação por moradores nas células prioritárias modificou a leitura das contribuições. No anual, o grupo Urbano Total respondeu por 78,4% da concentração ponderada de MP~10~ e por 74,4% de MP~2,5~. Scof foi o segundo grupo em MP~10~ (9,4%) e Gerdau em MP~2,5~ (13,9%). Esses resultados descrevem o campo de contribuição calculado precisamente no suporte populacional priorizado. A leitura por área ou pelo conjunto de receptores alto-alto usa outros pesos e pode indicar grupos predominantes diferentes. Para orientar medidas na prática, a contribuição agregada do Urbano Total ainda deve ser aberta em seus componentes. A estimativa descreve o cenário de referência, enquanto o efeito de uma intervenção exige nova simulação, conforme Clappier et al. (2017).
 
-| Duração e persistência da prioridade | MP~10~ | MP~2,5~ |
-|---|---:|---:|
-| Média anual trienal | 85 | 83 |
-| Máximo de 24 h | 74 | 68 |
-| Máximo de 1 h | 61 | 53 |
-| Prioridade tanto no anual quanto em 24 h | 71 | 61 |
-| Prioridade tanto no anual quanto em 1 h | 57 | 43 |
-
-A mudança com a duração foi mais acentuada para MP~2,5~. Cerca de 52% das prioridades anuais dessa fração também aparecem no cenário horário, comparadas a 67% para MP~10~. As diferenças refletem o recálculo do quintil superior e a distribuição das manchas sobre as áreas ocupadas. O plano de gestão pode usar a coincidência dos recortes para selecionar áreas que merecem investigação continuada, enquanto a prioridade exclusiva dos máximos justifica examinar o evento, o tempo de permanência e a participação dos grupos naquele receptor. Essa comparação tem sentido mesmo quando o desempenho do modelo limita a interpretação da magnitude.
-
-Nos testes de cortes, a menor concordância com o cenário anual de referência foi de 95,2% para MP~10~ e 84,6% para MP~2,5~. As opções testadas mantiveram as contribuições regionais de referência. A amplitude evidencia maior sensibilidade da classificação de MP~2,5~ aos cortes de gestão, além das limitações já identificadas para a magnitude modelada. O resultado aconselha usar os mapas horários e diários para investigar episódios, mantendo o anual para leitura territorial persistente. A zona de menor impacto relativo continua situada dentro do campo calculado, cuja comparação ambiental depende do período, das estações e da fração.
-
-Na ABC anual para as parcelas receptoras selecionadas, Gerdau e Urbano Total representaram 51,5% e 35,2% para MP~10~, e 80,9% e 15,2% para MP~2,5~. Os percentuais qualificam o recorte protegido pela regra de ocupação e diferem das participações anteriores, calculadas no Q5 geral ou no alto-alto. O conjunto anual aponta os grupos que merecem investigação por processo. Ainda é necessário verificar a localização e a contribuição das fontes individuais. No agregado urbano, as parcelas de vias, ferrovias e núcleos urbanos podem ser tratadas separadamente para orientar medidas. Conforme Clappier et al. (2017), a contribuição do cenário de referência deve ser distinguida do resultado de uma intervenção simulada.
-
-[Inserir os mapas Geral_anual_Regioes_gestao, Geral_24h_Regioes_gestao e Geral_1h_Regioes_gestao. O primeiro é o mapa de referência. Os mapas e as tabelas de transição estão reunidos no visualizador.]
+[Inserir Geral_anual_Regioes_gestao.svg. As variantes de 1 h e 24 h e a composição interna de cada zona estão no visualizador.]
 
 ## Complementação sanitária com os padrões de concentração e o SIM
 
 Os cinco níveis da Resolução Conama nº 506/2024 foram aplicados às concentrações das partes do território caracterizadas pela rede em 2023–2025. Para MP~10~, 60 de 194 zonas com média observada atribuída teriam redução de concentração no cenário anual PI-1 e 150 no PI-2. Todas as 194 teriam redução no PI-3, PI-4 e PF. Para MP~2,5~, nas 183 zonas com média observada atribuída, as metas anuais de PI-1 até PI-3 já estavam acima das médias utilizadas. PI-4 e PF produziram reduções em todas as 183. Sob a função de risco de Pope et al. (2020), as maiores frações anuais estimadas foram 3,11% e 6,77%, respectivamente. São máximos zonais condicionais à função escolhida. A avaliação de 24 h foi realizada sobre dias válidos das estações como diferença de exposição e frequência acima das metas, em vez de combinar máximos de diferentes dias.
 
-A base oficial de mortalidade geral de 2023 registrou 348 óbitos de residentes em Congonhas após seleção de óbitos não fetais, dos quais 319 ocorreram aos 30 anos ou mais. Esses totais caracterizam a frequência basal a ser cotejada com os denominadores e períodos completos. A combinação de taxas de residentes, população elegível e exposição requer recortes correspondentes. Aplicar a fração máxima de uma zona ao total municipal de óbitos misturaria níveis de exposição e faixas etárias distintas, além de extrapolar o resultado às áreas sem caracterização pela rede. O paralelo com Andreão et al. (2020) sustenta o uso de cenários comparáveis de redução de exposição no contexto brasileiro. Em Congonhas, o principal ganho nesta etapa é mostrar para quais etapas da resolução e em que parte do suporte observado a redução de concentração teria efeito no cálculo. A estimativa de eventos só terá interpretação quando a população exposta e o desfecho basal tiverem denominadores harmonizados. A série temporal de mortalidade complementa essa etapa ao verificar se as flutuações diárias da exposição observada acompanharam as dos óbitos no município.
+A base oficial de mortalidade geral de 2023 registrou 348 óbitos de residentes em Congonhas após seleção de óbitos não fetais, dos quais 319 ocorreram aos 30 anos ou mais. Esses totais caracterizam a frequência basal a ser cotejada com os denominadores e períodos completos. A combinação de taxas de residentes, população elegível e exposição requer recortes correspondentes. Aplicar a fração máxima de uma zona ao total municipal de óbitos misturaria níveis de exposição e faixas etárias distintas, além de extrapolar o resultado às áreas sem caracterização pela rede. O paralelo com Andreão et al. (2020) sustenta o uso de cenários comparáveis de redução de exposição no contexto brasileiro. Em Congonhas, o principal ganho nesta etapa é mostrar para quais etapas da resolução e em que parte do suporte observado a redução de concentração teria efeito no cálculo. A estimativa de eventos a seguir vincula o desfecho basal e o denominador municipal ao mesmo ano de referência. A série temporal de mortalidade complementa essa etapa ao verificar se as flutuações diárias da exposição observada acompanharam as dos óbitos no município.
+
+### Impacto sanitário potencial das cinco etapas da Conama
+
+As estimativas anuais cobrem 85,6% da população estimada de 30 anos ou mais para MP~10~ e 81,0% para MP~2,5~, segundo a disponibilidade de exposição atribuída. Com a população e os óbitos basais de 2024, o cenário do padrão final resultou em 23,0 óbitos potencialmente evitáveis por causas naturais para MP~10~ e 16,1 por todas as causas para MP~2,5~. Como as definições de desfecho, a cobertura e os riscos de referência diferem, a comparação direta entre as estimativas de ambos os poluentes deve considerar essa diferença de suporte e de desfecho.
+
+| Etapa | MP~10~ anual | MP~2,5~ anual | MP~10~ 24 h | MP~2,5~ 24 h |
+|---|---:|---:|---:|---:|
+| PI-1 | 0,35 | 0,00 | 0,02 | 0,01 |
+| PI-2 | 1,68 | 0,00 | 0,08 | 0,04 |
+| PI-3 | 6,90 | 0,00 | 0,44 | 0,10 |
+| PI-4 | 17,73 | 5,13 | 1,60 | 0,34 |
+| PF | 22,98 | 16,09 | 1,97 | 0,84 |
+
+O zero nos primeiros níveis anuais de MP~2,5~ indica que as médias atribuídas às zonas observadas já estavam abaixo dessas metas. No cenário diário, o valor positivo surge da redução em dias específicos, sem extrapolar para os pares de datas ausentes. As ordens de grandeza anual e diária respondem a perguntas distintas e não devem ser somadas. Os resultados foram disponibilizados por etapa, com meta, denominador de cobertura, mortalidade basal e faixa condicionada ao risco relativo. As internações permanecem sem estimativa local. O EasySUS documentado por Piscoya Santibañez e Franco (2026) é uma ferramenta para extração do SIH/SUS, mas o acesso aos arquivos do software encontra-se restrito. Os óbitos foram obtidos pelo SIM/DATASUS oficial.
 
 ### Associação de curto prazo entre material particulado e mortalidade
 

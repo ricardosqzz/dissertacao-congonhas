@@ -72,23 +72,24 @@ LABEL={'1h':'Máximos de 1 h','24h':'Máximos de 24 h','anual':'Média anual do 
 POLLS=['PM10','PM25'];PN={'PM10':'MP₁₀','PM25':'MP₂,₅'}
 MANAGEMENT_PALETTE = {**ROLES, 'Informação insuficiente': '#e1e2df'}
 MANAGEMENT_DESCRIPTION = (
-    'Regiões propostas de gestão com ocupação observada, uso previsto e contribuição dos grupos. '
-    'A prioridade receptora prevalece na cor quando coincide com controle de fontes. '
-    'O mapa anual é a referência territorial; 1 h e 24 h mostram dependência da duração.'
+    'Classificação nas células de Voronoi; o contorno fino indica as 311 zonas do Plano Diretor. '
+    'Prioridade combina concentração no quintil superior e densidade populacional '
+    'a partir da mediana das células com população urbana. Controle indica emissão na faixa superior.'
 )
 
 
 def render_management(zones, municipality, extent, catalog):
-    assignments = gpd.read_file(ROOT/'gestao_ocupacao/classificacao_zonas.gpkg', layer='papeis_gestao')
+    assignments = gpd.read_file(ROOT/'gestao_voronoi/classificacao_celulas.gpkg', layer='papeis_gestao')
+    expected = set(gpd.read_file(ROOT/'celulas_analise.gpkg').receptor_id)
     for period in PERIODS:
         panels = [assignments[assignments.poluente.eq(pol) & assignments.periodo.eq(period)] for pol in POLLS]
         for panel in panels:
-            if len(panel) != len(zones) or set(panel.zone_index) != set(zones.zone_index):
+            if len(panel) != len(expected) or set(panel.receptor_id) != expected:
                 raise ValueError(f'Classificação incompleta ou duplicada para {period}')
         stem = f'Geral_{period}_Regioes_gestao'
         cart.render(zones, municipality, ['papel']*2, stem, [PN[p] for p in POLLS], '', extent,
                     panel_layers=panels, zone_layer=zones, palette=MANAGEMENT_PALETTE,
-                    legend_categories=list(MANAGEMENT_PALETTE), filename=stem,
+                    legend_categories=list(MANAGEMENT_PALETTE), filename=stem,legend_y=.247,
                     figure_title=LABEL[period]+' · Regiões propostas de gestão')
         catalog[stem] = MANAGEMENT_DESCRIPTION
         print('Mapa geral', stem, flush=True)

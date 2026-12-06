@@ -22,6 +22,8 @@ TABLE_NAMES = (
     "sensibilidade.csv", "ABC_receptores_protegidos.csv", "resumo_anual.csv",
     "cenarios_diarios_estacoes.csv", "referencias_conama_506.csv", "SIM_totais_idade.csv",
     "SIM_serie_mensal.csv", "SIM_contexto_causas.csv", "Protocolo_DATASUS.md",
+    "classificacao_celulas.csv", "resumo_celulas.csv", "sensibilidade_voronoi.csv",
+    "ABC_voronoi.csv", "interseccao_por_zona.csv", "Cenarios_Andreao_Conama.csv", "Protocolo_Andreao_Conama.md",
     "regressao_mortalidade.csv", "mortalidade_serie_resumo_anual.csv", "RR_mortalidade_particulas.svg",
     "Metodo_serie_temporal.md",
     "resumo_diagnosticos.csv", "validacao_temporal.csv",
@@ -37,20 +39,22 @@ def csv_rows(name):
 
 def public_results():
     management = defaultdict(dict)
-    zones = csv_rows("classificacao_zonas.csv")
-    tests = csv_rows("sensibilidade.csv")
+    cells = csv_rows("classificacao_celulas.csv")
+    tests = csv_rows("sensibilidade_voronoi.csv")
     for period in ("anual", "24h", "1h"):
         for pollutant in ("PM10", "PM25"):
-            selected = [r for r in zones if r["periodo"] == period and r["poluente"] == pollutant]
-            assert len(selected) == len({r["zone_index"] for r in selected}) == 311
+            selected = [r for r in cells if r["periodo"] == period and r["poluente"] == pollutant]
+            assert len(selected) == len({r["receptor_id"] for r in selected}) == 1008
             counts = Counter(r["papel"] for r in selected)
             assert set(counts) <= set(ROLES)
             management[period][pollutant] = {
                 "roles": counts,
-                "changed": sum(r["papel"] != r["papel_area_anterior"] for r in selected),
+                "area": {role:sum(float(r["area_km2"]) for r in selected if r["papel"] == role) for role in ROLES},
+                "pop": sum(float(r["pop"]) for r in selected if r["prioridade_receptora"] == "True"),
+                "changed": sum(r["papel"] != r["papel_anterior"] for r in selected),
                 "overlap": sum(r["prioridade_receptora"] == r["controle_concomitante"] == "True" for r in selected),
                 "min_agreement": min(float(r["concordancia_pct"]) for r in tests if
-                                     r["periodo"] == period and r["poluente"] == pollutant),
+                                      r["periodo"] == period and r["poluente"] == pollutant),
             }
 
     targets = {(r["poluente"], r["etapa"]): float(r["meta_ug_m3"])
@@ -78,7 +82,13 @@ def public_results():
          "lo": float(r["ic95_inf"]), "hi": float(r["ic95_sup"])}
         for r in main
     ]
-    return dict(management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality,
+    scenarios = csv_rows("Cenarios_Andreao_Conama.csv")
+    assert len(scenarios) == 20
+    benefits = [{"pollutant":r["poluente"],"duration":r["duracao"],"stage":r["etapa"],
+                 "goal":float(r["meta_ug_m3"]),"count":float(r["evitaveis"]),
+                 "lo":float(r["inferior_rr"]),"hi":float(r["superior_rr"]),
+                 "coverage":float(r["cobertura_pct"])} for r in scenarios]
+    return dict(management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality, benefits=benefits,
                 epidemiology=epidemiology,
                 validation=[{"pollutant": r["poluente"], "year": r["ano_teste"],
                              "days": int(r["dias_teste"]), "delta": float(r["delta_dev_pct"])}

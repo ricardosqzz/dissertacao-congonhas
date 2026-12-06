@@ -77,9 +77,9 @@ function buttons(id, values, caption) {
   ]));
 }
 
-const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, serie:{"GLM":"Estimativas de associação", residuos:"Resíduos e Q–Q",
+const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, conama:{"Andreao":"Óbitos potencialmente evitáveis por etapa"}, serie:{"GLM":"Estimativas de associação", residuos:"Resíduos e Q–Q",
   historico:"Série histórica", distribuicoes:"Histogramas e boxplots", validacao:"Validação temporal"}};
-const managementCaption = "Classificação zonal com ocupação observada, uso previsto e contribuição dos grupos. A prioridade receptora prevalece na cor quando coincide com controle de fontes. O anual é a referência territorial.";
+const managementCaption = "As cores classificam as células de Voronoi. Os limites finos mostram as 311 zonas do Plano Diretor. A prioridade combina Q5 de concentração e densidade a partir de 880 hab/km². A faixa superior de emissão indica controle de fontes e os dois papéis podem coexistir.";
 
 function sync() {
   const focus = document.activeElement;
@@ -96,7 +96,7 @@ function sync() {
   const products = health ? Object.keys(healthProducts[state.period]) : [...new Set(available.map(x => x.product))];
   if (!products.includes(state.product)) state.product = products[0];
   buttons("mode",Object.keys(modes),value => modes[value]);
-  buttons("period",periods,value => health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal"}[value]) : (periodNames[value] || value));
+  buttons("period",periods,value => health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama"}[value]) : (periodNames[value] || value));
   $("productControl").hidden = health && products.length === 1;
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
   const entry = available.find(x => x.product === state.product && (state.mode !== "direcional" || x.direction === state.direction));
@@ -152,23 +152,40 @@ function files(links) {
 function management() {
   const el = $("results");
   const data = results.management[state.period];
-  const rows = results.roles.map(role => [role,...Object.keys(pollutants).map(p => format(data[p].roles[role] || 0))]);
-  el.append(make("h3","Zonas por papel principal"),table(["Papel","MP₁₀","MP₂,₅"],rows));
+  const rows = results.roles.map(role => [role,...Object.keys(pollutants).map(p =>
+    format(data[p].roles[role] || 0)+" · "+format(data[p].area[role],1)+" km²")]);
+  el.append(make("h3","Células e área por papel de gestão"),table(["Papel","MP₁₀","MP₂,₅"],rows));
   const stats = Object.keys(pollutants).map(p => {
     const m = data[p];
-    return [pollutants[p],format(m.changed),format(m.overlap),format(m.min_agreement,1)+"%"];
+    return [pollutants[p],format(m.pop),format(m.changed),format(m.overlap),format(m.min_agreement,1)+"%"];
   });
-  el.append(table(["Poluente","Mudanças de papel","Com ambos os papéis","Concordância mínima"],stats));
-  el.append(make("p","As mudanças são medidas em relação à classe predominante na regra anterior. A concordância compara os cortes alternativos com o caso de referência.",{class:"meta"}));
+  el.append(table(["Poluente","População nas prioridades","Mudanças de papel","Com ambos os papéis","Concordância mínima"],stats));
+  el.append(make("p","As mudanças são medidas em relação à classificação inicial por célula. A concordância compara os cortes alternativos de densidade.",{class:"meta"}));
   el.append(files([
-    ["Zonas e atributos (CSV)","classificacao_zonas.csv"],["Áreas e população por uso (CSV)","resumo_por_uso.csv"],
-    ["Transições (CSV)","transicoes.csv"],["Sensibilidade dos cortes (CSV)","sensibilidade.csv"],["Contribuições ABC (CSV)","ABC_receptores_protegidos.csv"],
+    ["Classes e densidade (CSV)","classificacao_celulas.csv"],["Áreas e população (CSV)","resumo_celulas.csv"],
+    ["Interseção com as zonas (CSV)","interseccao_por_zona.csv"],["Sensibilidade (CSV)","sensibilidade_voronoi.csv"],["Contribuições ABC (CSV)","ABC_voronoi.csv"],
   ]));
+}
+
+function healthBenefits(pane) {
+  pane.append(make("p","Cenários de mortalidade com linha de base de 2024. A média anual observada de 2023–2025 foi aplicada nas zonas cobertas. A avaliação de 24 h soma benefícios apenas em pares diários elegíveis de 2024.",{class:"meta"}));
+  for (const [duration,title] of [["anual","Exposição de longo prazo · pessoas de 30 anos ou mais"],["24h","Exposição de curto prazo · todas as idades"]]) {
+    pane.append(make("h3",title));
+    const rows = results.benefits.filter(x=>x.duration===duration).map(r=>[
+      pollutants[r.pollutant]+" · "+r.stage,format(r.goal),format(r.coverage,1)+"%",
+      format(r.count,2),format(r.lo,2)+" a "+format(r.hi,2),
+    ]);
+    pane.append(table(["Poluente e etapa","Meta (µg/m³)","Cobertura","Óbitos potencialmente evitáveis","Faixa pelo risco relativo"],rows));
+  }
+  pane.append(make("p","A cobertura é a população de 30 anos ou mais com exposição atribuída no anual, ou os pares de dias no cenário de 24 h. As estimativas das etapas, dos poluentes e das durações se sobrepõem e devem ser lidas individualmente.",{class:"meta"}));
+  pane.append(files([["Cenários e parâmetros (CSV)","Cenarios_Andreao_Conama.csv"],["Método e fontes dos dados","Protocolo_Andreao_Conama.md"]]));
 }
 
 function healthDetails() {
   const el = $("results");
-  if (state.period === "anual") {
+  if (state.period === "conama") {
+    healthBenefits(el);
+  } else if (state.period === "anual") {
     el.append(make("p","Rede elegível de 2023 a 2025. A quantidade de zonas indica onde a média atribuída teria redução ao aplicar cada meta. As frações máximas de MP₂,₅ são estimativas condicionais de cenário.",{class:"meta"}));
     const rows = results.annual.map(({pollutant,stage,standard,observed,reduction,fraction}) =>
       [pollutants[pollutant]+" · "+stage,format(standard,1),format(observed),format(reduction),format(fraction,2)]);

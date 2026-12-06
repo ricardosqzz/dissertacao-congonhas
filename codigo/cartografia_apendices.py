@@ -91,7 +91,7 @@ def centered_legend(fig,handles,ncol=3,*,y=.25,fontsize=9,row_step=.045,full_wid
             fig.legend(handles=[item],loc='upper left',bbox_to_anchor=(anchor,y-row*row_step),ncol=1,frameon=False,fontsize=fontsize,borderaxespad=0,handlelength=1.6,handletextpad=.5)
 
 # Render
-def render(z,muni,fields,code,titles,note,extent,*,stations=None,eligible=None,numeric=False,hatches=None,panel_layers=None,numeric_options=None,palette=None,surfaces=None,surface_legend=None,panel_shape=None,filename=None,figure_title=None,legend_categories=None,zone_layer=None,show_zones=True,station_overlay=None,atlas_scale=None,wind_directions=None,png_dpi=None):
+def render(z,muni,fields,code,titles,note,extent,*,stations=None,eligible=None,numeric=False,hatches=None,panel_layers=None,numeric_options=None,palette=None,surfaces=None,surface_legend=None,panel_shape=None,filename=None,figure_title=None,legend_categories=None,zone_layer=None,show_zones=True,station_overlay=None,atlas_scale=None,wind_directions=None,png_dpi=None,legend_y=None):
     g=z.to_crs(4674);m=muni.to_crs(4674)
     import geopandas as gp
     ctx=gp.read_file(config.BASE/'base_regional'/'municipios_vizinhos_cache.geojson').to_crs(4674)
@@ -343,7 +343,7 @@ def render(z,muni,fields,code,titles,note,extent,*,stations=None,eligible=None,n
         elif code=='H2':
             centered_legend(fig,list(handles.values()),ncol=2,y=.205,fontsize=9,row_step=.045)
         else:
-            centered_legend(fig,list(handles.values()),ncol=ncol,y=.205 if panel_layers is not None else .265,fontsize=9)
+            centered_legend(fig,list(handles.values()),ncol=ncol,y=legend_y if legend_y is not None else (.205 if panel_layers is not None else .265),fontsize=9)
     else:fig.legend(handles=list(handles.values()),loc='center',bbox_to_anchor=(.535,.085),frameon=False,fontsize=8.5)
     if wind_directions is not None:
         from rosa_vento_seletor import add_to_figure

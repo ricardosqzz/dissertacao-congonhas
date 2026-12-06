@@ -1,0 +1,21 @@
+poluente,duracao,etapa,meta_ug_m3,desfecho,função,ano_basal,obitos_basais_municipio,suporte,unidade_suporte,cobertura_pct,evitaveis,inferior_rr,superior_rr
+PM10,anual,PI-1,40,"causas não externas, 30 anos ou mais",Chen e Hoek (2020),2024,337,27671.584,residentes de 30+,85.581404,0.35483765,0.26860932,0.52261395
+PM10,anual,PI-2,35,"causas não externas, 30 anos ou mais",Chen e Hoek (2020),2024,337,27671.584,residentes de 30+,85.581404,1.6750543,1.2661974,2.4740165
+PM10,anual,PI-3,30,"causas não externas, 30 anos ou mais",Chen e Hoek (2020),2024,337,27671.584,residentes de 30+,85.581404,6.8995324,5.2186309,10.17812
+PM10,anual,PI-4,20,"causas não externas, 30 anos ou mais",Chen e Hoek (2020),2024,337,27671.584,residentes de 30+,85.581404,17.726832,13.466904,25.927056
+PM10,anual,PF,15,"causas não externas, 30 anos ou mais",Chen e Hoek (2020),2024,337,27671.584,residentes de 30+,85.581404,22.983304,17.500508,33.464008
+PM10,24h,PI-1,120,"causas não externas, todas as idades",Liu et al. (2019),2024,352,362,pares diários elegíveis,98.907104,0.024342987,0.021589099,0.027643492
+PM10,24h,PI-2,100,"causas não externas, todas as idades",Liu et al. (2019),2024,352,362,pares diários elegíveis,98.907104,0.081674379,0.072452386,0.092720898
+PM10,24h,PI-3,75,"causas não externas, todas as idades",Liu et al. (2019),2024,352,362,pares diários elegíveis,98.907104,0.43803311,0.38859371,0.49724734
+PM10,24h,PI-4,50,"causas não externas, todas as idades",Liu et al. (2019),2024,352,362,pares diários elegíveis,98.907104,1.6004792,1.4201641,1.8163356
+PM10,24h,PF,45,"causas não externas, todas as idades",Liu et al. (2019),2024,352,362,pares diários elegíveis,98.907104,1.9742269,1.7518984,2.2403464
+PM25,anual,PI-1,20,"todas as causas, 30 anos ou mais",Pope et al. (2020),2024,365,26176.338,residentes de 30+,80.956975,0,0,0
+PM25,anual,PI-2,17,"todas as causas, 30 anos ou mais",Pope et al. (2020),2024,365,26176.338,residentes de 30+,80.956975,0,0,0
+PM25,anual,PI-3,15,"todas as causas, 30 anos ou mais",Pope et al. (2020),2024,365,26176.338,residentes de 30+,80.956975,0,0,0
+PM25,anual,PI-4,10,"todas as causas, 30 anos ou mais",Pope et al. (2020),2024,365,26176.338,residentes de 30+,80.956975,5.128502,3.8913189,6.9322904
+PM25,anual,PF,5,"todas as causas, 30 anos ou mais",Pope et al. (2020),2024,365,26176.338,residentes de 30+,80.956975,16.08963,12.264408,21.603293
+PM25,24h,PI-1,60,"causas não externas, todas as idades",Liu et al. (2019),2024,352,349,pares diários elegíveis,95.355191,0.012405554,0.010770992,0.014037887
+PM25,24h,PI-2,50,"causas não externas, todas as idades",Liu et al. (2019),2024,352,349,pares diários elegíveis,95.355191,0.036330876,0.031555233,0.041096581
+PM25,24h,PI-3,37,"causas não externas, todas as idades",Liu et al. (2019),2024,352,349,pares diários elegíveis,95.355191,0.10006672,0.08693748,0.1131613
+PM25,24h,PI-4,25,"causas não externas, todas as idades",Liu et al. (2019),2024,352,349,pares diários elegíveis,95.355191,0.33622326,0.2921045,0.38022701
+PM25,24h,PF,15,"causas não externas, todas as idades",Liu et al. (2019),2024,352,349,pares diários elegíveis,95.355191,0.83997116,0.72977957,0.949867

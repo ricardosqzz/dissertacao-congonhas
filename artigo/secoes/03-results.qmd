@@ -74,20 +74,17 @@ The reference analysis retained all 311 zoning records for each of the six conce
 
 The joint six-indicator comparison favoured k-means with two groups and an internal silhouette of 0.481. This cannot be interpreted as an improvement or deterioration relative to the four-indicator Ward solution because the features differ. The hourly reference equalled the union of the eight directional envelopes. The complete daily reference exceeded the union of persistent-direction daily envelopes at 574 PM~10~ and 749 PM~2.5~ municipal receptors. Variable-direction days therefore contributed information that would have been lost if the directional subset had been treated as the complete daily scenario.
 
-## Receiving priorities and source control after accounting for land use
+## Receiving priorities and source control after accounting for population density
 
-The annual rule identified 85 and 83 receiving priorities and identified 40 and 35 primary source-control zones for PM~10~ and PM~2.5~, respectively. Compared with the previous area-dominant roles, 77 and 78 of the 311 zoning records changed class. Of 25 industrial or mining records, eight per pollutant were assigned primary source control and five per pollutant met the receiving-priority criterion. Both management flags occurred together in 82 PM~10~ and 77 PM~2.5~ zones. The two flags describe simultaneous needs for source investigation and receptor protection. Thirty-one small cadastral fragments were flagged as insufficient.
+The annual occupancy screen identified 66 receiving-priority cells for PM~10~ and 65 for PM~2.5~. They cover 9.87 and 9.82 km² and contain an estimated 32,752 and 32,558 allocated residents, respectively. The median density cutoff was 880 inhabitants per km². At lower and higher density cutoffs of 162 and 2,336 inhabitants per km², priorities ranged from 83 to 38 cells for PM~10~ and from 80 to 37 for PM~2.5~.
 
-| Annual management role | PM~10~ | PM~2.5~ |
+| Annual management role | PM~10~ cells | PM~2.5~ cells |
 |---|---:|---:|
-| Receiving priority | 85 | 83 |
-| Primary source control | 40 | 35 |
-| Follow-up | 91 | 103 |
-| Lower relative impact | 64 | 59 |
-| Insufficient information | 31 | 31 |
+| Receiving priority | 66 | 65 |
+| Primary source control | 195 | 153 |
+| Follow-up | 424 | 439 |
+| Lower relative impact | 323 | 351 |
 
-Minimum agreement over the tested decision-threshold combinations was 95.2% for PM~10~ and 84.6% for PM~2.5~. In the selected receiving parcels, two model groups accounted for most of the annual concentration contribution. Gerdau and Urban Total contributed 51.5% and 35.2% for PM~10~, and 80.9% and 15.2% for PM~2.5~, respectively. These shares use the occupied receiving support and therefore differ from fractions calculated over the full upper quintile.
+Urban Total accounted for 78.4% and 74.4% of the population-weighted concentration in receiving-priority cells for PM~10~ and PM~2.5~, respectively. Scof was the second group for PM~10~ (9.4%), and Gerdau for PM~2.5~ (13.9%). The change in the spatial weighting helps explain the difference from shares based on the full upper quintile or the high-high clusters.
 
-The occupied receiving set also changed with averaging duration. Of the 85 annual PM~10~ priorities, 71 were also priorities in the daily maximum map and 57 in the hourly map. For PM~2.5~, the corresponding overlaps were 61 and 43 out of 83 annual priorities. A persistent priority in the annual field therefore provided a stronger basis for land-use planning, whereas priorities identified in one envelope provided targets for examining the timing and meteorology of episodes.
-
-[Insert the paired annual management map from Geral_anual_Regioes_gestao.svg. Keep hourly and daily maxima in supplementary figures.]
+[Insert the paired annual management map from Geral_anual_Regioes_gestao.svg.]
