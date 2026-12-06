@@ -40,7 +40,10 @@ execute:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
     css: estilos.css
     toc-location: right
   docx:

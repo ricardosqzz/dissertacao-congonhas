@@ -1,10 +1,9 @@
-# Caminhos: CONGONHAS_PROJECT_ROOT/codigo/caminhos_projeto.json; usar saída separada do diagnóstico histórico.
+# Caminhos: CONGONHAS_PROJECT_ROOT/codigo/caminhos_projeto.json; a classificação alimenta o encarte integrado no cenário geral.
 # Entradas: zoneamento_pos_banca (zone_index, sigla), celulas_analise (receptor_id), cenário geral anual e inventário alocado.
 # Ocupação: MapBiomas 2024 (24 área urbanizada, 30 mineração), população dasimétrica 2022 (presença, confiança e rural).
-# Saídas: CSV e GPKG das 311 zonas, ABC das parcelas receptoras, transições, sensibilidade, auditoria e encartes.
+# Saídas: CSV e GPKG das 311 zonas, ABC das parcelas receptoras, transições, sensibilidade e auditoria.
 from itertools import product
 import json
-import os
 
 import geopandas as gpd
 import numpy as np
@@ -20,14 +19,8 @@ OUT = ROOT / "gestao_ocupacao"
 POLLS = ["PM10", "PM25"]
 PLANNED = {"ZPR", "ZM1", "ZM2", "ZC", "ZEIS1", "ZEIS2", "ZMIS"}
 PRODUCTIVE = {"ZI", "ZIC", "ZMIN-r", "ZMIN-u"}
-LABELS = {
-    "Prioridade receptora": "#9a334d",
-    "Controle de fontes": "#b66d2b",
-    "Acompanhamento": "#537c9d",
-    "Menor impacto relativo": "#578672",
-    "Informação insuficiente": "#cbd0d1",
-}
-
+LABELS = ("Prioridade receptora", "Controle de fontes", "Acompanhamento",
+          "Menor impacto relativo", "Informação insuficiente")
 
 # Sobreposição da ocupação observada
 def ground_cover():
@@ -170,16 +163,6 @@ def main():
              "thresholds_reference": {"q5_pct":25,"urban_m2":900,"high_emission_area_pct":20,"group_to_receptors_pct":10},
              "annual_reference": True, "new_aermod_run": False, "attribution": "Grupo agregado, sem vínculo à fonte individual"}
     (OUT/"auditoria.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf8")
-    if os.environ.get("CONGONHAS_ZONING_MAPS") == "1":
-        import cartografia_apendices as cart
-        cart.OUT = OUT
-        extent = json.loads(caminho("output/11_integracao/apendices/resumo_figuras.json").read_text("utf8"))["bounds_degrees"]
-        muni = gpd.GeoDataFrame(geometry=[zones.geometry.union_all()],crs=zones.crs)
-        for period, title in [("anual","Média anual trienal"),("24h","Máximos de 24 h"),("1h","Máximos de 1 h")]:
-            pair = [result[result.poluente.eq(p)&result.periodo.eq(period)] for p in POLLS]
-            cart.render(zones,muni,["papel"]*2,"Gestao_"+period,["MP₁₀","MP₂,₅"],"",extent,
-                        panel_layers=pair,zone_layer=zones,palette=LABELS,legend_categories=list(LABELS),
-                        filename="Gestao_"+period,figure_title=title+" · Gestão por ocupação e contribuição",png_dpi=350)
 
 
 if __name__ == "__main__":

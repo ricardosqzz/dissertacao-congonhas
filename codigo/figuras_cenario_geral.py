@@ -70,14 +70,50 @@ DATA=ROOT/'cenario_geral';OUT=DATA/'figuras'
 PERIODS=['1h','24h','anual']
 LABEL={'1h':'Máximos de 1 h','24h':'Máximos de 24 h','anual':'Média anual do triênio'}
 POLLS=['PM10','PM25'];PN={'PM10':'MP₁₀','PM25':'MP₂,₅'}
+MANAGEMENT_PALETTE = {**ROLES, 'Informação insuficiente': '#e1e2df'}
+MANAGEMENT_DESCRIPTION = (
+    'Regiões propostas de gestão com ocupação observada, uso previsto e contribuição dos grupos. '
+    'A prioridade receptora prevalece na cor quando coincide com controle de fontes. '
+    'O mapa anual é a referência territorial; 1 h e 24 h mostram dependência da duração.'
+)
+
+
+def render_management(zones, municipality, extent, catalog):
+    assignments = gpd.read_file(ROOT/'gestao_ocupacao/classificacao_zonas.gpkg', layer='papeis_gestao')
+    for period in PERIODS:
+        panels = [assignments[assignments.poluente.eq(pol) & assignments.periodo.eq(period)] for pol in POLLS]
+        for panel in panels:
+            if len(panel) != len(zones) or set(panel.zone_index) != set(zones.zone_index):
+                raise ValueError(f'Classificação incompleta ou duplicada para {period}')
+        stem = f'Geral_{period}_Regioes_gestao'
+        cart.render(zones, municipality, ['papel']*2, stem, [PN[p] for p in POLLS], '', extent,
+                    panel_layers=panels, zone_layer=zones, palette=MANAGEMENT_PALETTE,
+                    legend_categories=list(MANAGEMENT_PALETTE), filename=stem,
+                    figure_title=LABEL[period]+' · Regiões propostas de gestão')
+        catalog[stem] = MANAGEMENT_DESCRIPTION
+        print('Mapa geral', stem, flush=True)
 
 # Run
-def run(concentrations_only=False):
+def run(concentrations_only=False, management_only=False):
     OUT.mkdir(parents=True,exist_ok=True);cart.OUT=OUT
     z=gpd.read_file(ROOT/'zoneamento_pos_banca.gpkg');cells=gpd.read_file(ROOT/'celulas_analise.gpkg')
     muni=gpd.GeoDataFrame(geometry=[z.geometry.union_all()],crs=z.crs)
     extent=json.loads((config.BASE/'output/11_integracao/apendices/resumo_figuras.json').read_text(encoding='utf8'))['bounds_degrees']
     catalog={};table={};layers={}
+    if not concentrations_only:
+        render_management(z, muni, extent, catalog)
+    if management_only:
+        legend = OUT/'legendas.json'
+        previous = json.loads(legend.read_text(encoding='utf8'))
+        for stem, caption in catalog.items():
+            old = previous[stem]
+            previous[stem] = caption
+            index = DATA/'index.html'
+            if index.is_file() and old != caption:
+                page = index.read_text(encoding='utf8')
+                index.write_text(page.replace(old, caption), encoding='utf8')
+        legend.write_text(json.dumps(previous, ensure_ascii=False, indent=2), encoding='utf8')
+        return
     for period in PERIODS:
         for pol in POLLS:
             f=pd.read_csv(DATA/f'{pol}_{period}_receptores.csv');table[pol,period]=f
@@ -96,7 +132,6 @@ def run(concentrations_only=False):
            ('Moran_local','lisa',LISA,'Moran local de log(1+C), oito vizinhos, 999 permutações condicionais bilaterais e BH nominal de 5% por campo.'),
            ('Moran_bivariado','bivariate',LISA,'Moran local bivariado entre concentração e densidade anual de emissão na vizinhança. Não representa trajetórias de transporte.'),
            ('Emissao_concentracao','matrix',MATRIX,'Alta C acima de P80. Alta E acima do corte associativo para esse alvo. O corte não constitui limite permissível de emissão.'),
-           ('Regioes_gestao','management',ROLES,'Prioridade receptora acima de P80. Controle de fontes identifica alta emissão fora dessa faixa. Menor impacto relativo combina C até P40 e E até o corte associado a P40.'),
            ('Cobertura_prioridades','network_priority',NETWORK,'Área das regiões prioritárias dentro dos entornos de 4 km das estações com dados elegíveis no triênio. A aproximação geométrica não comprova representatividade uniforme.'),
            ('Grupo_predominante','dominant_name',cart.COLORS,'Maior contribuição entre os grupos exclusivos. Nos máximos, as parcelas são consultadas no evento de ALL; no anual, usam as médias nativas dos três anos. AEX e subgrupos urbanos não são somados novamente.')]
     for period in PERIODS:
@@ -172,4 +207,5 @@ def run(concentrations_only=False):
 
 if __name__=='__main__':
     import sys
-    run(concentrations_only='--concentrations-only' in sys.argv)
+    run(concentrations_only='--concentrations-only' in sys.argv,
+        management_only='--management-only' in sys.argv)

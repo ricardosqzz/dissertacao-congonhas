@@ -20,10 +20,10 @@ from caminhos_congonhas import raiz_projeto as _cp_raiz, texto_caminho as _cp_te
 
 from matplotlib.colors import LinearSegmentedColormap
 
-CORES_CONCENTRACAO=['#cee9fa','#7cc2db','#72bc8c','#d4d96b','#f9df64','#f5a54b','#df503a','#b8182c']
+CORES_CONCENTRACAO=['#e9f3e8','#aed3b9','#82b397','#c7ce8d','#e9ce82','#e89a59','#d65749','#b1243a']
 
 # Concentration cmap
 def concentration_cmap():
-    cmap=LinearSegmentedColormap.from_list('concentracao_azul_vermelho',CORES_CONCENTRACAO)
-    cmap.set_over('#ae1325')
+    cmap=LinearSegmentedColormap.from_list('concentracao_verde_rubi',CORES_CONCENTRACAO)
+    cmap.set_over('#941f32')
     return cmap

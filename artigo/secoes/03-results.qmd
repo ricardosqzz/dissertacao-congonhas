@@ -56,7 +56,7 @@ In the concentration-and-emission baseline, each pollutant had 202 receptors abo
 
 Figure 6 - Proposed management roles from concentration and associated emission classes
 
-[Insert figure here from ../figuras/Figura_PB11.svg]
+[Insert diagnostic results for the legacy area-based rule; the integrated management map is presented in the land-use section.]
 
 The hourly directional envelopes for PM~10~ and PM~2.5~ are presented in Figures 7 and 8. They retain the maximum at each receptor within each wind-from sector, with the contributing date and hour available in the separate tables. Daily persistent-direction envelopes remain supplementary outputs.
 
@@ -88,4 +88,6 @@ The annual rule identified 85 and 83 receiving priorities and identified 40 and 
 
 Minimum agreement over the tested decision-threshold combinations was 95.2% for PM~10~ and 84.6% for PM~2.5~. In the selected receiving parcels, two model groups accounted for most of the annual concentration contribution. Gerdau and Urban Total contributed 51.5% and 35.2% for PM~10~, and 80.9% and 15.2% for PM~2.5~, respectively. These shares use the occupied receiving support and therefore differ from fractions calculated over the full upper quintile.
 
-[Insert the paired annual management map. Keep hourly and daily maxima in supplementary figures.]
+The occupied receiving set also changed with averaging duration. Of the 85 annual PM~10~ priorities, 71 were also priorities in the daily maximum map and 57 in the hourly map. For PM~2.5~, the corresponding overlaps were 61 and 43 out of 83 annual priorities. A persistent priority in the annual field therefore provided a stronger basis for land-use planning, whereas priorities identified in one envelope provided targets for examining the timing and meteorology of episodes.
+
+[Insert the paired annual management map from Geral_anual_Regioes_gestao.svg. Keep hourly and daily maxima in supplementary figures.]

@@ -1313,6 +1313,30 @@
       "period": "resumo",
       "product": "PB17_perfis_grupos",
       "src": "imagens/sintese_PB17_perfis_grupos.webp"
+    },
+    {
+      "mode": "sintese",
+      "period": "1h",
+      "product": "Figura_PB15_PM10_1h",
+      "src": "imagens/sintese_Figura_PB15_PM10_1h.webp"
+    },
+    {
+      "mode": "sintese",
+      "period": "24h",
+      "product": "Figura_PB15_PM10_24h",
+      "src": "imagens/sintese_Figura_PB15_PM10_24h.webp"
+    },
+    {
+      "mode": "sintese",
+      "period": "1h",
+      "product": "Figura_PB15_PM25_1h",
+      "src": "imagens/sintese_Figura_PB15_PM25_1h.webp"
+    },
+    {
+      "mode": "sintese",
+      "period": "24h",
+      "product": "Figura_PB15_PM25_24h",
+      "src": "imagens/sintese_Figura_PB15_PM25_24h.webp"
     }
   ],
   "labels": {
@@ -1341,13 +1365,17 @@
     "PB8_limiares_associativos": "Cortes associativos de referência",
     "PB9_contribuicoes_HH": "Contribuições nas regiões alto-alto",
     "Figura_PB10": "Matriz anual de emissão e concentração",
-    "Figura_PB11": "Papéis propostos de gestão",
+    "Figura_PB11": "Referência histórica de gestão por área",
     "PB12_cinco_faixas_emissao": "Cinco faixas associativas de emissão",
     "PB13_estabilidade_limiares": "Estabilidade espacial dos cortes anuais",
     "PB14_ABC_prioridades_PM10": "Curva ABC nas prioridades de MP10",
     "PB14_ABC_prioridades_PM25": "Curva ABC nas prioridades de MP2,5",
     "PB16_frequencia_direcional": "Frequências e velocidades por direção",
-    "PB17_perfis_grupos": "Perfis modelados dos grupos"
+    "PB17_perfis_grupos": "Perfis modelados dos grupos",
+    "Figura_PB15_PM10_1h": "Prancha de oito direções · MP₁₀",
+    "Figura_PB15_PM10_24h": "Prancha de oito direções · MP₁₀",
+    "Figura_PB15_PM25_1h": "Prancha de oito direções · MP₂,₅",
+    "Figura_PB15_PM25_24h": "Prancha de oito direções · MP₂,₅"
   },
   "descriptions": {
     "Concentracoes": "Interpolação visual dos valores nos receptores. Os máximos não são necessariamente simultâneos. Barras independentes por poluente, com limites fixos entre direções do mesmo indicador.",
@@ -1360,7 +1388,12 @@
     "Cobertura_prioridades": "Confronta prioridades relativas com a cobertura geométrica e a elegibilidade das estações. Não comprova observação válida em todos os eventos do recorte.",
     "Grupo_predominante": "Grupo com maior concentração recebida no receptor. AEX e os subgrupos urbanos não são somados novamente à partição de empresas e Urbano Total.",
     "Limiares": "Cortes empíricos que procuram separar alvos de concentração. A interpretação depende da validação espacial e da identificação de cortes distintos e crescentes.",
-    "Estabilidade_limiares": "Variação dos cortes em partições de blocos espaciais. Não são intervalos de emissões autorizáveis."
+    "Estabilidade_limiares": "Variação dos cortes em partições de blocos espaciais. Não são intervalos de emissões autorizáveis.",
+    "Figura_PB15_PM10_1h": "Envelopes máximos condicionados à direção de origem do vento. Cada painel usa a mesma escala de concentração desta prancha. Os máximos dos receptores podem ocorrer em datas diferentes.",
+    "Figura_PB15_PM10_24h": "Envelopes máximos condicionados à direção de origem do vento. Cada painel usa a mesma escala de concentração desta prancha. Os máximos dos receptores podem ocorrer em datas diferentes.",
+    "Figura_PB15_PM25_1h": "Envelopes máximos condicionados à direção de origem do vento. Cada painel usa a mesma escala de concentração desta prancha. Os máximos dos receptores podem ocorrer em datas diferentes.",
+    "Figura_PB15_PM25_24h": "Envelopes máximos condicionados à direção de origem do vento. Cada painel usa a mesma escala de concentração desta prancha. Os máximos dos receptores podem ocorrer em datas diferentes.",
+    "Figura_PB11": "Diagnóstico histórico pela classe predominante em área. O mapa de gestão incorporando ocupação e contribuição está em Meteorologia completa."
   },
   "wind": {
     "histogram": [

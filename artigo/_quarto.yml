@@ -34,6 +34,9 @@ execute:
   enabled: false
 format:
   html:
-    theme: cosmo
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
   docx:
     reference-doc: ../modelos/referencia-artigo.docx

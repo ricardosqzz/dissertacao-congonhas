@@ -1,6 +1,8 @@
-body {font-family: Arial, sans-serif; color: #243d48;}
+body {font-family: Arial, sans-serif;}
+body.quarto-light {color: #243d48;}
 .sidebar-title {font-size: 1.08rem; line-height: 1.45;}
-h1,h2,h3 {color: #18586a;}
+body.quarto-light :is(h1,h2,h3) {color: #18586a;}
+body.quarto-dark :is(h1,h2,h3) {color: #a7e2d1;}
 p {line-height: 1.75;}
 table {font-size: .92rem;}
 blockquote {border-left-color: #4d919b;}

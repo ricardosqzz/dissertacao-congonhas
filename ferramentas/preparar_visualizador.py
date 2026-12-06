@@ -1,19 +1,107 @@
-"""Prepara as prévias para o site e para a leitura sem conexão."""
+"""Prepara a versão estática e, opcionalmente, o pacote offline do visualizador."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import json
 from pathlib import Path
-import json,zipfile,shutil
-root=Path(__file__).resolve().parents[1];source=root/'visualizador';target=root/'_visualizador'
-target.mkdir(exist_ok=True)
-parts=sorted((source/'partes').glob('imagens-*.zip'))
-assert parts, 'Volumes de imagens não encontrados'
-for part in parts:
-    with zipfile.ZipFile(part) as z:
-        for item in z.infolist():
-            destination=(target/item.filename).resolve()
-            assert destination.is_relative_to(target.resolve()) and item.filename.startswith('imagens/') and item.filename.endswith('.webp'),item.filename
-            assert item.file_size<4_000_000,item.filename
-        z.extractall(target)
-for name in ['index.html','dados.js','README.md']:shutil.copy2(source/name,target/name)
-data=json.loads((source/'catalogo.json').read_text(encoding='utf8'))
-assert len([x for x in data['catalog'] if x['mode']=='direcional'])==144
-for item in data['catalog']:assert (target/item['src']).is_file(),item['src']
-print('Visualizador preparado:',len(data['catalog']),'figuras')
+import shutil
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "visualizador"
+TABLES = ROOT / "dados/gestao-ocupacao"
+TARGET = ROOT / "_visualizador"
+ASSETS = ("index.html", "dados.js", "README.md", "estilos.css", "tema.js", "visualizador.js")
+ROLES = ("Prioridade receptora", "Controle de fontes", "Acompanhamento",
+         "Menor impacto relativo", "Informação insuficiente")
+STAGES = ("PI-1", "PI-2", "PI-3", "PI-4", "PF")
+TABLE_NAMES = (
+    "classificacao_zonas.csv", "resumo_por_uso.csv", "transicoes.csv",
+    "sensibilidade.csv", "ABC_receptores_protegidos.csv", "resumo_anual.csv",
+    "cenarios_diarios_estacoes.csv", "referencias_conama_506.csv", "SIM_totais_idade.csv",
+    "SIM_serie_mensal.csv", "SIM_contexto_causas.csv", "Protocolo_DATASUS.md",
+)
+
+
+def csv_rows(name):
+    with (TABLES / name).open(encoding="utf-8-sig", newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def public_results():
+    management = defaultdict(dict)
+    zones = csv_rows("classificacao_zonas.csv")
+    tests = csv_rows("sensibilidade.csv")
+    for period in ("anual", "24h", "1h"):
+        for pollutant in ("PM10", "PM25"):
+            selected = [r for r in zones if r["periodo"] == period and r["poluente"] == pollutant]
+            assert len(selected) == len({r["zone_index"] for r in selected}) == 311
+            counts = Counter(r["papel"] for r in selected)
+            assert set(counts) <= set(ROLES)
+            management[period][pollutant] = {
+                "roles": counts,
+                "changed": sum(r["papel"] != r["papel_area_anterior"] for r in selected),
+                "overlap": sum(r["prioridade_receptora"] == r["controle_concomitante"] == "True" for r in selected),
+                "min_agreement": min(float(r["concordancia_pct"]) for r in tests if
+                                     r["periodo"] == period and r["poluente"] == pollutant),
+            }
+
+    targets = {(r["poluente"], r["etapa"]): float(r["meta_ug_m3"])
+               for r in csv_rows("referencias_conama_506.csv") if r["media"] == "anual"}
+    annual_source = {(r["poluente"], r["etapa"]): r for r in csv_rows("resumo_anual.csv")}
+    daily_source = csv_rows("cenarios_diarios_estacoes.csv")
+    annual, daily = [], []
+    for pollutant in ("PM10", "PM25"):
+        for stage in STAGES:
+            r = annual_source[pollutant, stage]
+            annual.append({"pollutant": pollutant, "stage": stage, "standard": targets[pollutant, stage],
+                           "observed": int(r["zonas_com_observacao"]), "reduction": int(r["zonas_com_reducao"]),
+                           "fraction": float(r["fracao_central_max_pct"]) if r["fracao_central_max_pct"] else None})
+            selected = [d for d in daily_source if d["poluente"] == pollutant and d["etapa"] == stage]
+            daily.append({"pollutant": pollutant, "stage": stage, "standard": float(selected[0]["meta_ug_m3"]),
+                          "stations": len({d["station_id"] for d in selected}),
+                          "valid": sum(int(d["dias_validos"]) for d in selected),
+                          "exceed": sum(int(d["dias_acima"]) for d in selected)})
+    mortality = [(r["idade_faixa"], int(r["obitos"])) for r in csv_rows("SIM_totais_idade.csv")]
+    return dict(management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality)
+
+
+def prepare():
+    TARGET.mkdir(exist_ok=True)
+    volumes = sorted((SOURCE / "partes").glob("imagens-*.zip"))
+    assert volumes, "Volumes de imagens não encontrados"
+    for part in volumes:
+        with zipfile.ZipFile(part) as archive:
+            for item in archive.infolist():
+                destination = (TARGET / item.filename).resolve()
+                assert destination.is_relative_to(TARGET.resolve())
+                assert item.filename.startswith("imagens/") and item.filename.endswith(".webp")
+                assert item.file_size < 4_000_000, item.filename
+            archive.extractall(TARGET)
+    shutil.copytree(SOURCE / "imagens", TARGET / "imagens", dirs_exist_ok=True)
+    for name in ASSETS:
+        shutil.copy2(SOURCE / name, TARGET / name)
+    data = json.loads((SOURCE / "catalogo.json").read_text(encoding="utf8"))
+    assert sum(x["mode"] == "direcional" for x in data["catalog"]) == 144
+    for item in data["catalog"]:
+        assert (TARGET / item["src"]).is_file(), item["src"]
+    payload = json.dumps(public_results(), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    (TARGET / "resultados.js").write_text("window.CONGONHAS_RESULTS="+payload+";\n", encoding="utf8")
+    (TARGET / "dados").mkdir(exist_ok=True)
+    for name in TABLE_NAMES:
+        shutil.copy2(TABLES / name, TARGET / "dados" / name)
+    print(f"Visualizador preparado com {len(data['catalog'])} figuras e as tabelas integradas.")
+    return [*ASSETS, "resultados.js", *(x["src"] for x in data["catalog"]), *("dados/"+x for x in TABLE_NAMES)]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--zip", type=Path, help="Caminho do pacote opcional para uso sem conexão")
+    options = parser.parse_args()
+    names = prepare()
+    if options.zip:
+        temporary = options.zip.with_suffix(".tmp")
+        with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as archive:
+            for name in names:
+                archive.write(TARGET / name, name)
+        temporary.replace(options.zip)
