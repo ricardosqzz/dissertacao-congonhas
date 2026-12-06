@@ -1337,6 +1337,55 @@
       "period": "24h",
       "product": "Figura_PB15_PM25_24h",
       "src": "imagens/sintese_Figura_PB15_PM25_24h.webp"
+    },
+    {
+      "mode": "saude",
+      "period": "conama",
+      "product": "Conama_mapa_PI-1",
+      "src": "imagens/Conama_anual_PI-1.webp",
+      "direction": "ALL"
+    },
+    {
+      "mode": "saude",
+      "period": "conama",
+      "product": "Conama_mapa_PI-2",
+      "src": "imagens/Conama_anual_PI-2.webp",
+      "direction": "ALL"
+    },
+    {
+      "mode": "saude",
+      "period": "conama",
+      "product": "Conama_mapa_PI-3",
+      "src": "imagens/Conama_anual_PI-3.webp",
+      "direction": "ALL"
+    },
+    {
+      "mode": "saude",
+      "period": "conama",
+      "product": "Conama_mapa_PI-4",
+      "src": "imagens/Conama_anual_PI-4.webp",
+      "direction": "ALL"
+    },
+    {
+      "mode": "saude",
+      "period": "conama",
+      "product": "Conama_mapa_PF",
+      "src": "imagens/Conama_anual_PF.webp",
+      "direction": "ALL"
+    },
+    {
+      "mode": "epa",
+      "period": "resumo",
+      "product": "EPA_PM10",
+      "src": "imagens/EPA_PM10.webp",
+      "direction": "ALL"
+    },
+    {
+      "mode": "epa",
+      "period": "resumo",
+      "product": "EPA_PM25",
+      "src": "imagens/EPA_PM25.webp",
+      "direction": "ALL"
     }
   ],
   "labels": {
@@ -1375,7 +1424,9 @@
     "Figura_PB15_PM10_1h": "Prancha de oito direções · MP₁₀",
     "Figura_PB15_PM10_24h": "Prancha de oito direções · MP₁₀",
     "Figura_PB15_PM25_1h": "Prancha de oito direções · MP₂,₅",
-    "Figura_PB15_PM25_24h": "Prancha de oito direções · MP₂,₅"
+    "Figura_PB15_PM25_24h": "Prancha de oito direções · MP₂,₅",
+    "EPA_PM10": "Atendimento integrado · MP₁₀",
+    "EPA_PM25": "Atendimento integrado · MP₂,₅"
   },
   "descriptions": {
     "Concentracoes": "Interpolação visual dos valores nos receptores. Os máximos não são necessariamente simultâneos. Barras independentes por poluente, com limites fixos entre direções do mesmo indicador.",
@@ -1393,7 +1444,9 @@
     "Figura_PB15_PM10_24h": "Envelopes máximos condicionados à direção de origem do vento. Cada painel usa a mesma escala de concentração desta prancha. Os máximos dos receptores podem ocorrer em datas diferentes.",
     "Figura_PB15_PM25_1h": "Envelopes máximos condicionados à direção de origem do vento. Cada painel usa a mesma escala de concentração desta prancha. Os máximos dos receptores podem ocorrer em datas diferentes.",
     "Figura_PB15_PM25_24h": "Envelopes máximos condicionados à direção de origem do vento. Cada painel usa a mesma escala de concentração desta prancha. Os máximos dos receptores podem ocorrer em datas diferentes.",
-    "Figura_PB11": "Diagnóstico histórico pela classe predominante em área. O mapa de gestão incorporando ocupação e contribuição está em Meteorologia completa."
+    "Figura_PB11": "Diagnóstico histórico pela classe predominante em área. O mapa de gestão incorporando ocupação e contribuição está em Meteorologia completa.",
+    "EPA_PM10": "Classificação de atendimento produzida para Seminários. O monitoramento elegível prevalece no recorte de suporte e o modelo complementa as demais zonas. Cada painel identifica a meta correspondente (PI-2 ou PF).",
+    "EPA_PM25": "Classificação histórica resultante da integração observado–modelado em relação ao PI-2 e ao padrão final. Leia em conjunto com a cobertura de monitoramento e a incerteza do modelo."
   },
   "wind": {
     "histogram": [

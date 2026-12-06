@@ -107,3 +107,11 @@ WOOD, S. N. *Generalized additive models: an introduction with R*. 2. ed. Boca R
 DUNN, P. K.; SMYTH, G. K. Randomized quantile residuals. *Journal of Computational and Graphical Statistics*, v. 5, n. 3, p. 236–244, 1996. DOI [10.1080/10618600.1996.10474708](https://doi.org/10.1080/10618600.1996.10474708).
 
 PISCOYA SANTIBAÑEZ, J. A.; DE MENEZES FRANCO, M. A. *EasySUS*. Versão 1.0.0. Zenodo, 2026. [Registro](https://doi.org/10.5281/zenodo.22919968).
+
+CARSLAW, D. C.; BEEVERS, S. D. Characterising and understanding emission sources using bivariate polar plots and k-means clustering. *Environmental Modelling & Software*, v. 40, p. 325–329, 2013. [Registro bibliográfico](https://kclpure.kcl.ac.uk/portal/en/publications/characterising-and-understanding-emission-sources-using-bivariate/).
+
+GUEVARA, M. et al. Copernicus Atmosphere Monitoring Service TEMPOral profiles (CAMS-TEMPO). *Earth System Science Data*, v. 13, p. 367–404, 2021. [DOI](https://doi.org/10.5194/essd-13-367-2021).
+
+GUEVARA, M. et al. Technical note: sensitivity of the CAMS regional air quality modelling system to anthropogenic emission temporal variability. *Atmospheric Chemistry and Physics*, v. 25, p. 13245–13278, 2025. [DOI](https://doi.org/10.5194/acp-25-13245-2025).
+
+LUHAR, A. K. et al. Quantifying methane emissions from Queensland’s Surat Basin using an inverse modelling approach. *Atmospheric Chemistry and Physics*, v. 20, p. 15487–15511, 2020. [DOI](https://doi.org/10.5194/acp-20-15487-2020).

@@ -36,7 +36,7 @@ def recolor(img):
 def prepare_dark(target, catalog):
     result={}
     for row in catalog:
-        if row["product"] not in MAPS and not row["product"].startswith("Figura_PB15_"):
+        if row["product"] not in MAPS and not row["product"].startswith(("Figura_PB15_", "Conama_mapa_", "EPA_")):
             continue
         src=row["src"]
         if src in result:

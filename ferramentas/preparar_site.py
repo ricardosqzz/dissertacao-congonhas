@@ -22,7 +22,7 @@ def run():
     (TARGET/'.nojekyll').touch()
     catalog=json.loads((ROOT/'visualizador/catalogo.json').read_text(encoding='utf8'))
     for item in catalog['catalog']:assert (TARGET/'visualizador'/item['src']).is_file(),item['src']
-    assert len(catalog['catalog'])==199
-    print('Site preparado: dissertação, artigo, 199 figuras do visualizador e dois arquivos Word.')
+    assert sum(row['mode'] == 'direcional' for row in catalog['catalog']) == 144
+    print(f"Site preparado com {len(catalog['catalog'])} figuras, dissertação, artigo e dois arquivos Word.")
 
 if __name__=='__main__':run()

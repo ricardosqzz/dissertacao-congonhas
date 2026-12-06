@@ -7,7 +7,7 @@ const dirs = ["N","NE","L","SE","S","SO","O","NO"];
 const names = ["Norte","Nordeste","Leste","Sudeste","Sul","Sudoeste","Oeste","Noroeste"];
 const colors = ["#BBDDE5","#77B8C3","#318EAA","#075A7A","#D59838","#B14739"];
 const $ = id => document.getElementById(id);
-const modes = {direcional:"Por vento", geral:"Meteorologia completa", sintese:"Síntese e testes", saude:"Avaliação sanitária"};
+const modes = {epa:"1 · Observado + modelado", geral:"2 · Modelagem-base", ajuste:"3 · Ajuste horário", direcional:"Por vento", sintese:"Síntese e testes", saude:"Avaliação sanitária"};
 const periodNames = {"1h":"Máximo de 1 h","24h":"Máximo de 24 h",anual:"Média anual trienal",conjunto:"Indicadores conjuntos",resumo:"Resumo"};
 const keys = ["mode","period","product","direction"];
 const defaults = {mode:"geral",period:"anual",product:"Regioes_gestao",direction:"N"};
@@ -38,7 +38,7 @@ function label(product) {
 }
 
 function productGroup(product) {
-  if (state.mode === "saude" || state.mode === "sintese") return "";
+  if (["saude","sintese","epa","ajuste"].includes(state.mode)) return "";
   if (["Concentracoes","Quintis","Quintis_referencia_comum"].includes(product)) return "Concentrações";
   if (["Regioes_gestao","Cobertura_prioridades","Grupo_predominante"].includes(product)) return "Gestão e fontes";
   if (["Moran_local","Moran_bivariado","Emissao_concentracao","Limiares","Estabilidade_limiares"].includes(product)) return "Análise espacial";
@@ -62,6 +62,11 @@ function buttons(id, values, caption) {
     });
     return button;
   });
+  if (id === "mode") {
+    target.replaceChildren(make("span","Cenários da avaliação",{class:"mode-heading"}),...nodes.slice(0,3),
+      make("span","Resultados complementares",{class:"mode-heading"}),...nodes.slice(3));
+    return;
+  }
   if (id !== "product") {
     target.replaceChildren(...nodes);
     return;
@@ -77,7 +82,8 @@ function buttons(id, values, caption) {
   ]));
 }
 
-const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, conama:{"Andreao":"Óbitos potencialmente evitáveis por etapa"}, serie:{"GLM":"Estimativas de associação", residuos:"Resíduos e Q–Q",
+const sanitaryStages = ["PI-1","PI-2","PI-3","PI-4","PF"];
+const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, conama:{"Andreao":"Estimativas por etapa", ...Object.fromEntries(sanitaryStages.map(s=>["Conama_mapa_"+s,"Mapa · "+s]))}, serie:{"GLM":"Estimativas de associação", residuos:"Resíduos e Q–Q",
   historico:"Série histórica", distribuicoes:"Histogramas e boxplots", validacao:"Validação temporal"}};
 const managementCaption = "As cores classificam as células de Voronoi. Os limites finos mostram as 311 zonas do Plano Diretor. A prioridade combina Q5 de concentração e densidade a partir de 880 hab/km². A faixa superior de emissão indica controle de fontes e os dois papéis podem coexistir.";
 
@@ -89,18 +95,19 @@ function sync() {
   if (!Object.hasOwn(modes,state.mode)) state.mode = defaults.mode;
   if (!dirs.includes(state.direction)) state.direction = "N";
   const health = state.mode === "saude";
+  const hourly = state.mode === "ajuste";
   const rows = D.catalog.filter(x => x.mode === state.mode);
-  const periods = health ? Object.keys(healthProducts) : [...new Set(rows.map(x => x.period))];
+  const periods = hourly ? ["PM10","PM25"] : health ? Object.keys(healthProducts) : [...new Set(rows.map(x => x.period))];
   if (!periods.includes(state.period)) state.period = periods[0];
   const available = rows.filter(x => x.period === state.period);
-  const products = health ? Object.keys(healthProducts[state.period]) : [...new Set(available.map(x => x.product))];
+  const products = hourly ? ["Perfis_horarios"] : health ? Object.keys(healthProducts[state.period]) : [...new Set(available.map(x => x.product))];
   if (!products.includes(state.product)) state.product = products[0];
   buttons("mode",Object.keys(modes),value => modes[value]);
-  buttons("period",periods,value => health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama"}[value]) : (periodNames[value] || value));
-  $("productControl").hidden = health && products.length === 1;
+  buttons("period",periods,value => hourly ? pollutants[value] : health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama"}[value]) : (periodNames[value] || value));
+  $("productControl").hidden = hourly || (health && products.length === 1);
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
   const entry = available.find(x => x.product === state.product && (state.mode !== "direcional" || x.direction === state.direction));
-  render(entry,health);
+  render(entry,health,hourly);
   $("wind").hidden = !["direcional","geral"].includes(state.mode);
   if (!$("wind").hidden) {
     if (previousMode !== state.mode) $("wind").open = state.mode === "direcional";
@@ -184,7 +191,19 @@ function healthBenefits(pane) {
 function healthDetails() {
   const el = $("results");
   if (state.period === "conama") {
-    healthBenefits(el);
+    if (state.product === "Andreao") {
+      healthBenefits(el);
+      return;
+    }
+    const stage = state.product.slice("Conama_mapa_".length);
+    el.append(make("p","Média anual observada em 2023–2025. Os trechos coloridos pertencem a zonas com população estimada e ficam no raio de 4 km de uma estação elegível para o poluente. A cor indica a fração potencialmente evitável sob a meta selecionada. A área sem preenchimento fica fora desse recorte.",{class:"meta"}));
+    const summary = results.healthMaps.filter(r=>r.stage===stage).map(r=>[
+      pollutants[r.pollutant],format(r.zones),format(r.area,1)+" km²",format(r.max,2)+"%"
+    ]);
+    el.append(table(["Poluente","Zonas elegíveis","Área recortada","Fração máxima"],summary),
+      files([["Mapa vetorial (PDF)","Conama_anual_"+stage+".pdf"],
+             ["Frações e áreas (CSV)","Fracao_conama_cobertura_4km.csv"],
+             ["Método e fontes","Protocolo_Andreao_Conama.md"]]));
   } else if (state.period === "anual") {
     el.append(make("p","Rede elegível de 2023 a 2025. A quantidade de zonas indica onde a média atribuída teria redução ao aplicar cada meta. As frações máximas de MP₂,₅ são estimativas condicionais de cenário.",{class:"meta"}));
     const rows = results.annual.map(({pollutant,stage,standard,observed,reduction,fraction}) =>
@@ -251,23 +270,25 @@ function paintMap() {
   if ($("map").getAttribute("src") !== path) $("map").src = path;
 }
 
-function render(entry,health) {
+function render(entry,health,hourly) {
   $("status").textContent = "";
-  $("figureTitle").textContent = health ? healthProducts[state.period][state.product] : label(state.product);
-  $("figureSub").textContent = health ? ("Avaliação sanitária · Congonhas"+(state.period === "serie" ? " · 2019–2024" : "")) :
+  $("figureTitle").textContent = hourly ? "Perfis horários · "+pollutants[state.period] : health ? healthProducts[state.period][state.product] : label(state.product);
+  $("figureSub").textContent = hourly ? "Cenário de ajuste · comparação nas estações" : health ? ("Avaliação sanitária · Congonhas"+(state.period === "serie" ? " · 2019–2024" : "")) :
     (state.mode === "direcional" ? "Vento de "+names[dirs.indexOf(state.direction)] : modes[state.mode])+" · "+(periodNames[state.period] || state.period);
   const managed = state.mode === "geral" && state.product === "Regioes_gestao";
   const generalNetwork = state.mode === "geral" && state.product === "Cobertura_prioridades";
   $("caption").textContent = managed ? managementCaption : generalNetwork
     ? "Cobertura da rede sobre a mancha do quintil superior. O diagnóstico usa entornos de 4 km das estações elegíveis."
     : D.descriptions[state.product] || "";
-  $("caption").hidden = health;
-  currentMap = health ? undefined : entry;
-  for (const id of ["stage","tools"]) $(id).hidden = health || !entry;
+  $("caption").hidden = health || hourly;
+  currentMap = entry;
+  for (const id of ["stage","tools"]) $(id).hidden = !entry || hourly;
   const pane = $("results");
   pane.replaceChildren();
-  pane.hidden = !(health || managed);
-  if (health) { healthDetails(); return; }
+  pane.hidden = !(health || managed || hourly);
+  if (hourly) { adjustment(pane); return; }
+  if (health) healthDetails();
+  if (health && !entry) return;
   if (!entry) { $("status").textContent = "Resultado indisponível neste recorte."; return; }
   paintMap();
   $("map").alt = $("figureTitle").textContent+" · "+$("figureSub").textContent;

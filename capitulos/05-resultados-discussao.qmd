@@ -84,6 +84,14 @@ A contribuição metodológica é demonstrar separadamente a consistência numé
 
 O cenário de sensibilidade será avaliado inicialmente na mesma grade, separando seu efeito daquele associado ao desenho dos receptores. A comparação combinará métricas de magnitude, ciclos temporais e condições direcionais em períodos reservados, verificando a redução do desvio e a representação do comportamento regional.
 
+## Ajuste noturno em receptores das estações
+
+A primeira comparação isolou as vias e os núcleos urbanos. Na etapa seguinte, executou-se o AERMOD para separar as fontes de taxa constante dos grupos nos receptores das estações. No conjunto de horas pareadas, a execução reduzida reproduziu o cenário-base com diferenças máximas de 0,00011 µg/m³ em MP~10~ e 0,00004 µg/m³ em MP~2,5~. Onze grupos apresentaram sinal suficiente para o teste em MP~10~ e oito em MP~2,5~. Os perfis e os fatores de cada grupo estão no visualizador, junto à distância às estações. Os fatores de MP~10~ para Ferro+ e Vale Fábrica atingiram o limite inferior. Nesses dois casos, a estimativa é sensível à restrição do ajuste e precisa ser cotejada com a atividade efetiva das fontes e a dispersão noturna.
+
+No ano de validação, 2023, a média do RMSE noturno entre as estações passou de 758,5 para 351,3 µg/m³ em MP~10~ e de 301,5 para 148,7 µg/m³ em MP~2,5~. Considerando todas as horas, o RMSE também diminuiu, de 500,2 para 379,6 µg/m³ e de 205,2 para 163,4 µg/m³, respectivamente. Durante o dia, entretanto, o erro aumentou de 309,4 para 391,7 µg/m³ em MP~10~ e de 135,5 para 169,7 µg/m³ em MP~2,5~. A melhora noturna indica sensibilidade à distribuição horária das emissões, enquanto a piora diurna mostra o custo da redistribuição sob conservação de massa. A redução do erro nas estações pode coexistir com erros do inventário, da camada de mistura e da dispersão em condições estáveis. A classificação territorial segue baseada na modelagem de referência até a execução da grade completa com as emissões ajustadas.
+
+[Inserir figura dos perfis horários observados, do cenário-base e do teste de ajuste em receptores das estações.]
+
 ## Cenário geral e informação acrescentada pelos recortes direcionais
 
 A avaliação com a meteorologia completa contemplou os 1.008 receptores municipais e as 311 zonas em cada campo. Os resultados mostraram associação espacial positiva nas três durações, com diferenças entre os poluentes e entre as escalas de exposição. A síntese abaixo compara os indicadores obtidos com o mesmo suporte. Os agrupamentos alto-alto permanecem evidência complementar à posição relativa de concentração, sem redefinir as áreas cinzas como ausentes de poluição.
@@ -140,6 +148,10 @@ As estimativas anuais cobrem 85,6% da população estimada de 30 anos ou mais pa
 | PF | 22,98 | 16,09 | 1,97 | 0,84 |
 
 O zero nos primeiros níveis anuais de MP~2,5~ indica que as médias atribuídas às zonas observadas já estavam abaixo dessas metas. No cenário diário, o valor positivo surge da redução em dias específicos, sem extrapolar para os pares de datas ausentes. As ordens de grandeza anual e diária respondem a perguntas distintas e não devem ser somadas. Os resultados foram disponibilizados por etapa, com meta, denominador de cobertura, mortalidade basal e faixa condicionada ao risco relativo. As internações permanecem sem estimativa local. O EasySUS documentado por Piscoya Santibañez e Franco (2026) é uma ferramenta para extração do SIH/SUS, mas o acesso aos arquivos do software encontra-se restrito. Os óbitos foram obtidos pelo SIM/DATASUS oficial.
+
+Os mapas anuais abrangem 131 zonas povoadas de MP~10~, que somam 68,0 km² no interior do raio de cobertura, e 127 zonas de MP~2,5~, com 45,5 km². Para o padrão final, as maiores frações potenciais foram 15,74% em MP~10~ e 6,77% em MP~2,5~. Para MP~2,5~, a exposição anual atribuída à área elegível só produz redução no quarto padrão intermediário e no padrão final. Essa diferença entre poluentes é específica às concentrações observadas, às metas e à função de risco de cada cálculo. A faixa sem preenchimento fica fora do suporte cartográfico da análise.
+
+[Inserir mapas da fração potencialmente evitável por etapa da Conama em zonas povoadas dentro da cobertura das estações.]
 
 ### Associação de curto prazo entre material particulado e mortalidade
 

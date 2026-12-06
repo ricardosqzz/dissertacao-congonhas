@@ -1,7 +1,9 @@
 # Visualizador dos resultados
 
-[Abrir no GitHub Pages](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/).
+A avaliação apresenta três etapas. **Observado + modelado** contém os mapas de atendimento preparados para Seminários. **Modelagem-base** reúne os resultados territoriais com a meteorologia completa. **Ajuste horário** apresenta os perfis de referência, o teste por grupo emissor e a comparação fora do ajuste nas estações.
 
-Os botões laterais selecionam recorte, indicador e resultado. A rosa dos ventos altera a direção de origem. Em Meteorologia completa, o mapa de regiões propostas de gestão reúne ocupação, contribuição e tabelas por zona. A avaliação sanitária apresenta resultados agregados e as tabelas para download. O seletor do cabeçalho alterna os modos claro e escuro.
+**Avaliação sanitária → Cenários Conama** reúne as estimativas agregadas e os cinco mapas anuais em zonas povoadas dentro dos raios de 4 km da rede elegível. Os controles de ampliação permitem ler a cartografia e abrir as versões para download. A rosa dos ventos altera a direção de origem nas análises direcionais. O seletor no cabeçalho muda o tema.
 
-Para leitura sem conexão, execute `python ferramentas/preparar_visualizador.py --zip Visualizador_Congonhas.zip`, extraia o ZIP e abra o índice. As 199 figuras são preparadas a partir dos volumes em `partes/` e dos mapas atualizados em `imagens/`. Os arquivos POST, EMI e dados individuais de saúde ficam fora da publicação.
+Para preparar a versão sem conexão, execute `python ferramentas/preparar_visualizador.py --zip Visualizador_Congonhas.zip`, extraia o ZIP e abra o índice. Os gráficos por estação usam médias agregadas e os diagnósticos usam estatísticas pareadas. As séries horárias originais de saúde e os arquivos integrais POST e EMI permanecem nas pastas de trabalho.
+
+[Versão publicada](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/)

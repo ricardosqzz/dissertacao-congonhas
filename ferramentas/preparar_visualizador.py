@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "visualizador"
 TABLES = ROOT / "dados/gestao-ocupacao"
 TARGET = ROOT / "_visualizador"
-ASSETS = ("index.html", "dados.js", "README.md", "estilos.css", "tema.js", "visualizador.js")
+ASSETS = ("index.html", "dados.js", "README.md", "estilos.css", "tema.js", "perfis.js", "visualizador.js")
 ROLES = ("Prioridade receptora", "Controle de fontes", "Acompanhamento",
          "Menor impacto relativo", "Informação insuficiente")
 STAGES = ("PI-1", "PI-2", "PI-3", "PI-4", "PF")
@@ -27,6 +27,9 @@ TABLE_NAMES = (
     "regressao_mortalidade.csv", "mortalidade_serie_resumo_anual.csv", "RR_mortalidade_particulas.svg",
     "Metodo_serie_temporal.md",
     "resumo_diagnosticos.csv", "validacao_temporal.csv",
+    "Fracao_conama_cobertura_4km.csv", "Fatores_ajuste.csv", "Validacao_ajuste.csv",
+    "Nota_ajuste_horario.md",
+    *(f"Conama_anual_{stage}.pdf" for stage in STAGES),
     *(f"Diagnostico_{stem}.{ext}" for stem in ("residuos","serie_historica","distribuicoes","validacao_temporal")
       for ext in ("webp","pdf")),
 )
@@ -88,7 +91,16 @@ def public_results():
                  "goal":float(r["meta_ug_m3"]),"count":float(r["evitaveis"]),
                  "lo":float(r["inferior_rr"]),"hi":float(r["superior_rr"]),
                  "coverage":float(r["cobertura_pct"])} for r in scenarios]
-    return dict(management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality, benefits=benefits,
+    spatial = csv_rows("Fracao_conama_cobertura_4km.csv")
+    health_maps = []
+    for pollutant in ("PM10","PM25"):
+        for stage in STAGES:
+            selected = [r for r in spatial if r["poluente"] == pollutant and r["etapa"] == stage]
+            health_maps.append(dict(pollutant=pollutant,stage=stage,zones=len(selected),
+                                    area=sum(float(r["area_elegivel_km2"]) for r in selected),
+                                    max=max(float(r["fracao_pct"]) for r in selected)))
+    adjustment = json.loads((TABLES/"Perfis_ajuste.json").read_text("utf8"))
+    return dict(healthMaps=health_maps,adjustment=adjustment,management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality, benefits=benefits,
                 epidemiology=epidemiology,
                 validation=[{"pollutant": r["poluente"], "year": r["ano_teste"],
                              "days": int(r["dias_teste"]), "delta": float(r["delta_dev_pct"])}

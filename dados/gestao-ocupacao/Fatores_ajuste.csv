@@ -1,0 +1,59 @@
+pollutant,group,name,sources,night,day,status,nearest,nearestKm,distanceBasis
+PM10,AEX,Áreas Expostas,0,1.0,1.0,fora_do_ajuste_direto,j-prof,0.266,referencia_aermod
+PM10,ALL,ALL,0,1.0,1.0,fora_do_ajuste_direto,,,
+PM10,BVC,BVC Transportes,32,1.0,1.0,sinal_insuficiente,matriz,2.056,geometria_inventario
+PM10,CDA,CDA Logística,78,0.992238,1.003881,testado,j-prof,2.876,geometria_inventario
+PM10,COC,Concrelagos Concreto,15,1.0,1.0,sinal_insuficiente,n-plat,2.189,geometria_inventario
+PM10,COOPERA,Cooperauto,5,1.0,1.0,sinal_insuficiente,j-prof,3.206,geometria_inventario
+PM10,CSN-CDP,CSN – Casa de Pedra,1254,0.314632,1.342684,testado,n-plat,2.196,geometria_inventario
+PM10,CSN-PIR,CSN – Namisa/Pires,294,0.564937,1.217532,testado,motas,0.421,geometria_inventario
+PM10,ECOMIN,Ecomining América,34,1.0,1.0,sinal_insuficiente,lobo-leite,1.19,geometria_inventario
+PM10,FERRO,Ferro+,304,0.25,1.375,testado,pires,2.116,geometria_inventario
+PM10,GERDAU,Gerdau Ouro Branco,2595,0.417838,1.291081,testado,lobo-leite,2.093,geometria_inventario
+PM10,LGA,LGA Mineração,392,0.970023,1.014988,testado,lobo-leite,0.59,geometria_inventario
+PM10,LL-TRANS,LL Transportes,16,1.0,1.0,sinal_insuficiente,j-prof,0.266,geometria_inventario
+PM10,LM-MIN,LM Mining Company Eireli,23,1.0,1.0,sinal_insuficiente,lobo-leite,0.813,geometria_inventario
+PM10,MONT-MIN,Monteminas Minérios,11,1.0,1.0,sinal_insuficiente,pires,2.934,geometria_inventario
+PM10,NOGD,Nogueira Duarte,157,1.0,1.0,sinal_insuficiente,n-plat,9.667,geometria_inventario
+PM10,RODEIRO,Rodeiro,4,1.0,1.0,sinal_insuficiente,pires,1.188,geometria_inventario
+PM10,SAPPORO,Sapporo Indústria e Comércio,79,1.0,1.0,sinal_insuficiente,j-prof,2.396,geometria_inventario
+PM10,SCOF,SCOF,62,0.320085,1.339957,testado,j-prof,4.65,geometria_inventario
+PM10,SILVANO,Silvano Transportes,3,1.0,1.0,sinal_insuficiente,lobo-leite,0.445,geometria_inventario
+PM10,TERRA-MI,Terra Minas,5,1.0,1.0,sinal_insuficiente,j-prof,1.905,geometria_inventario
+PM10,TERRAMAR,Terramares,17,1.0,1.0,sinal_insuficiente,matriz,1.995,geometria_inventario
+PM10,URB,Urbano Total,0,1.0,1.0,fora_do_ajuste_direto,basilica,0.0,geometria_inventario
+PM10,URB-FER,Ferrovias Urbanas,6667,1.0,1.0,sinal_insuficiente,pires,0.165,referencia_aermod
+PM10,URB-NUC,Núcleo Urbano,10,0.591071,1.204464,testado,lobo-leite,0.49,referencia_aermod
+PM10,URB-VIA,Ressuspensão urbana,3223,0.486274,1.256863,testado,matriz,0.008,referencia_aermod
+PM10,VALE_FAB,Vale – Fábrica,1591,0.25,1.375,testado,pires,1.477,geometria_inventario
+PM10,VALE_VIG,Vale – Viga,646,0.9394,1.0303,testado,n-plat,5.439,geometria_inventario
+PM10,WGM,WG Mineração,44,1.0,1.0,sinal_insuficiente,lobo-leite,3.003,geometria_inventario
+PM25,AEX,Áreas Expostas,0,1.0,1.0,fora_do_ajuste_direto,lobo-leite,0.512,referencia_aermod
+PM25,ALL,ALL,0,1.0,1.0,fora_do_ajuste_direto,,,
+PM25,BVC,BVC Transportes,32,1.0,1.0,sinal_insuficiente,matriz,2.056,geometria_inventario
+PM25,CDA,CDA Logística,78,1.0,1.0,sinal_insuficiente,lobo-leite,3.023,geometria_inventario
+PM25,COC,Concrelagos Concreto,15,1.0,1.0,sinal_insuficiente,n-plat,2.189,geometria_inventario
+PM25,COOPERA,Cooperauto,5,1.0,1.0,sinal_insuficiente,lobo-leite,3.233,geometria_inventario
+PM25,CSN-CDP,CSN – Casa de Pedra,1254,0.599141,1.200429,testado,n-plat,2.196,geometria_inventario
+PM25,CSN-PIR,CSN – Namisa/Pires,294,1.0,1.0,sinal_insuficiente,n-plat,4.764,geometria_inventario
+PM25,ECOMIN,Ecomining América,34,1.0,1.0,sinal_insuficiente,lobo-leite,1.19,geometria_inventario
+PM25,FERRO,Ferro+,304,0.807463,1.096269,testado,n-plat,5.044,geometria_inventario
+PM25,GERDAU,Gerdau Ouro Branco,2595,0.430533,1.284734,testado,lobo-leite,2.093,geometria_inventario
+PM25,LGA,LGA Mineração,392,1.011383,0.994309,testado,lobo-leite,0.59,geometria_inventario
+PM25,LL-TRANS,LL Transportes,16,1.0,1.0,sinal_insuficiente,basilica,3.309,geometria_inventario
+PM25,LM-MIN,LM Mining Company Eireli,23,1.0,1.0,sinal_insuficiente,lobo-leite,0.813,geometria_inventario
+PM25,MONT-MIN,Monteminas Minérios,11,1.0,1.0,sinal_insuficiente,n-plat,2.987,geometria_inventario
+PM25,NOGD,Nogueira Duarte,159,1.0,1.0,sinal_insuficiente,n-plat,9.667,geometria_inventario
+PM25,RODEIRO,Rodeiro,4,1.0,1.0,sinal_insuficiente,n-plat,5.747,geometria_inventario
+PM25,SAPPORO,Sapporo Indústria e Comércio,79,1.0,1.0,sinal_insuficiente,lobo-leite,2.945,geometria_inventario
+PM25,SCOF,SCOF,62,1.0,1.0,sinal_insuficiente,lobo-leite,4.776,geometria_inventario
+PM25,SILVANO,Silvano Transportes,3,1.0,1.0,sinal_insuficiente,lobo-leite,0.445,geometria_inventario
+PM25,TERRA-MI,Terra Minas,5,1.0,1.0,sinal_insuficiente,lobo-leite,3.202,geometria_inventario
+PM25,TERRAMAR,Terramares,17,1.0,1.0,sinal_insuficiente,matriz,1.995,geometria_inventario
+PM25,URB,Urbano Total,0,1.0,1.0,fora_do_ajuste_direto,basilica,0.0,geometria_inventario
+PM25,URB-FER,Ferrovias Urbanas,6667,1.0,1.0,sinal_insuficiente,lobo-leite,0.387,referencia_aermod
+PM25,URB-NUC,Núcleo Urbano,10,0.567008,1.216496,testado,lobo-leite,0.49,referencia_aermod
+PM25,URB-VIA,Ressuspensão urbana,3223,0.68185,1.159075,testado,matriz,0.008,referencia_aermod
+PM25,VALE_FAB,Vale – Fábrica,1591,0.817633,1.091183,testado,n-plat,5.392,geometria_inventario
+PM25,VALE_VIG,Vale – Viga,646,0.912246,1.043877,testado,n-plat,5.439,geometria_inventario
+PM25,WGM,WG Mineração,44,1.0,1.0,sinal_insuficiente,lobo-leite,3.003,geometria_inventario
