@@ -34,3 +34,7 @@ Morawiec, T. et al. (2026). Air pollution macro-regions identification using mac
 Vardag, S. N. and Maiwald, R. (2024). Optimising urban measurement networks for CO~2~ flux estimation. Geoscientific Model Development, 17, 1885-1902. https://doi.org/10.5194/gmd-17-1885-2024
 
 Brazil (2026). Resolução Conama nº 513, de 7 de abril de 2026. Diário Oficial da União. https://conama.mma.gov.br/index.php?id=850&option=com_sisconama&task=arquivo.download
+
+Mennis, J. (2003). Generating surface models of population using dasymetric mapping. The Professional Geographer, 55, 31–42. https://doi.org/10.1111/0033-0124.10042
+
+MapBiomas Brazil. Collection 10.1 annual land use and land cover maps, 2024 Congonhas extract. https://brasil.mapbiomas.org/

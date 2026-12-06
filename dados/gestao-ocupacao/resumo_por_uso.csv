@@ -1,0 +1,81 @@
+poluente,periodo,uso_previsto,papel,zonas,area_km2,pop_estimativa
+PM10,1h,Produtivo industrial ou minerário,Acompanhamento,9,5.039104440960123,344.63963195873146
+PM10,1h,Produtivo industrial ou minerário,Controle de fontes,7,12.173855408927377,0.4229181506429091
+PM10,1h,Produtivo industrial ou minerário,Informação insuficiente,1,9.456210560756517e-10,0.0
+PM10,1h,Produtivo industrial ou minerário,Menor impacto relativo,3,1.1828435187136448,173.02306481543383
+PM10,1h,Produtivo industrial ou minerário,Prioridade receptora,5,27.026848607756406,2492.9985893812045
+PM10,1h,Receptor residencial ou misto,Acompanhamento,47,7.523710139296576,4698.568874451329
+PM10,1h,Receptor residencial ou misto,Controle de fontes,23,3.796658821908984,11838.637142082442
+PM10,1h,Receptor residencial ou misto,Informação insuficiente,3,2.9573812153829737e-07,1.2401673992057164e-11
+PM10,1h,Receptor residencial ou misto,Prioridade receptora,35,9.997683565263689,25412.990624941125
+PM10,1h,"Rural, cultural ou ambiental",Acompanhamento,49,50.14342903710669,750.3150209602194
+PM10,1h,"Rural, cultural ou ambiental",Controle de fontes,13,6.83315347411659,2981.648229106714
+PM10,1h,"Rural, cultural ou ambiental",Informação insuficiente,27,1.5906507057454943e-06,0.0
+PM10,1h,"Rural, cultural ou ambiental",Menor impacto relativo,68,26.50747177457882,758.8913898278759
+PM10,1h,"Rural, cultural ou ambiental",Prioridade receptora,21,153.8565448236933,3281.864514324264
+PM10,24h,Produtivo industrial ou minerário,Acompanhamento,10,5.852093176411815,345.9110811015206
+PM10,24h,Produtivo industrial ou minerário,Controle de fontes,7,12.173855408927377,0.4229181506429091
+PM10,24h,Produtivo industrial ou minerário,Informação insuficiente,1,9.456210560756517e-10,0.0
+PM10,24h,Produtivo industrial ou minerário,Menor impacto relativo,2,0.369854783261952,171.75161567264468
+PM10,24h,Produtivo industrial ou minerário,Prioridade receptora,5,27.026848607756406,2492.9985893812045
+PM10,24h,Receptor residencial ou misto,Acompanhamento,46,7.35296449916499,3340.2466327770117
+PM10,24h,Receptor residencial ou misto,Controle de fontes,19,2.6899220569127245,6015.592199301126
+PM10,24h,Receptor residencial ou misto,Informação insuficiente,3,2.9573812153829737e-07,1.2401673992057164e-11
+PM10,24h,Receptor residencial ou misto,Prioridade receptora,40,11.275165970391534,32594.357809396766
+PM10,24h,"Rural, cultural ou ambiental",Acompanhamento,44,39.40952702655683,105.99114607946028
+PM10,24h,"Rural, cultural ou ambiental",Controle de fontes,7,6.19235792990454,206.93417939406586
+PM10,24h,"Rural, cultural ou ambiental",Informação insuficiente,27,1.5906507057454943e-06,0.0
+PM10,24h,"Rural, cultural ou ambiental",Menor impacto relativo,71,26.239454804338383,788.1554583668295
+PM10,24h,"Rural, cultural ou ambiental",Prioridade receptora,29,165.4992593486957,6671.638370378717
+PM10,anual,Produtivo industrial ou minerário,Acompanhamento,8,3.8294857320126634,517.5802509907421
+PM10,anual,Produtivo industrial ou minerário,Controle de fontes,8,12.334425798144064,0.4229181506429091
+PM10,anual,Produtivo industrial ou minerário,Informação insuficiente,1,9.456210560756517e-10,0.0
+PM10,anual,Produtivo industrial ou minerário,Menor impacto relativo,3,2.2318918384444135,0.0824457834231662
+PM10,anual,Produtivo industrial ou minerário,Prioridade receptora,5,27.026848607756406,2492.9985893812045
+PM10,anual,Receptor residencial ou misto,Acompanhamento,35,6.198691577688853,2587.1754575735968
+PM10,anual,Receptor residencial ou misto,Controle de fontes,20,1.6567857807000315,1756.7707094383895
+PM10,anual,Receptor residencial ou misto,Informação insuficiente,3,2.9573812153829737e-07,1.2401673992057164e-11
+PM10,anual,Receptor residencial ou misto,Prioridade receptora,50,13.462575168080365,37606.25047446292
+PM10,anual,"Rural, cultural ou ambiental",Acompanhamento,48,101.73092420332756,756.3651455246453
+PM10,anual,"Rural, cultural ou ambiental",Controle de fontes,12,7.0087188649093,170.84236369704686
+PM10,anual,"Rural, cultural ou ambiental",Informação insuficiente,27,1.5906507057454943e-06,0.0
+PM10,anual,"Rural, cultural ou ambiental",Menor impacto relativo,61,24.809436962157598,737.5766476133635
+PM10,anual,"Rural, cultural ou ambiental",Prioridade receptora,30,103.79151907910092,6107.934997384017
+PM25,1h,Produtivo industrial ou minerário,Acompanhamento,16,30.979660657663736,1063.807261870264
+PM25,1h,Produtivo industrial ou minerário,Informação insuficiente,1,9.456210560756517e-10,0.0
+PM25,1h,Produtivo industrial ou minerário,Menor impacto relativo,3,0.35285884958808844,0.0
+PM25,1h,Produtivo industrial ou minerário,Prioridade receptora,5,14.090132469105722,1947.2769424357489
+PM25,1h,Receptor residencial ou misto,Acompanhamento,72,12.539544159020222,22758.851894973686
+PM25,1h,Receptor residencial ou misto,Informação insuficiente,3,2.9573812153829737e-07,1.2401673992057164e-11
+PM25,1h,Receptor residencial ou misto,Prioridade receptora,33,8.778508367449028,19191.34474650121
+PM25,1h,"Rural, cultural ou ambiental",Acompanhamento,91,55.62353003793336,5580.510774025639
+PM25,1h,"Rural, cultural ou ambiental",Controle de fontes,1,0.9321602721597846,0.0
+PM25,1h,"Rural, cultural ou ambiental",Informação insuficiente,27,1.5906507057454943e-06,0.0
+PM25,1h,"Rural, cultural ou ambiental",Menor impacto relativo,44,76.14122342191244,269.83247535919935
+PM25,1h,"Rural, cultural ou ambiental",Prioridade receptora,15,104.6436853774898,1922.3759048342356
+PM25,24h,Produtivo industrial ou minerário,Acompanhamento,18,31.198904758235773,1063.807261870264
+PM25,24h,Produtivo industrial ou minerário,Informação insuficiente,1,9.456210560756517e-10,0.0
+PM25,24h,Produtivo industrial ou minerário,Menor impacto relativo,1,0.1336147490160487,0.0
+PM25,24h,Produtivo industrial ou minerário,Prioridade receptora,5,14.090132469105722,1947.2769424357489
+PM25,24h,Receptor residencial ou misto,Acompanhamento,67,10.327438995236031,12380.948714116425
+PM25,24h,Receptor residencial ou misto,Informação insuficiente,3,2.9573812153829737e-07,1.2401673992057164e-11
+PM25,24h,Receptor residencial ou misto,Prioridade receptora,38,10.990613531233219,29569.247927358476
+PM25,24h,"Rural, cultural ou ambiental",Acompanhamento,83,64.94533673375895,1630.2376752423368
+PM25,24h,"Rural, cultural ou ambiental",Controle de fontes,1,0.9321602721597846,0.0
+PM25,24h,"Rural, cultural ou ambiental",Informação insuficiente,27,1.5906507057454943e-06,0.0
+PM25,24h,"Rural, cultural ou ambiental",Menor impacto relativo,42,63.866324533228806,276.67155481773034
+PM25,24h,"Rural, cultural ou ambiental",Prioridade receptora,25,107.59677757034785,5865.809924159007
+PM25,anual,Produtivo industrial ou minerário,Acompanhamento,9,5.084742040258192,516.3912476313761
+PM25,anual,Produtivo industrial ou minerário,Controle de fontes,8,27.329344351979028,8.901898103286516
+PM25,anual,Produtivo industrial ou minerário,Informação insuficiente,1,9.456210560756517e-10,0.0
+PM25,anual,Produtivo industrial ou minerário,Menor impacto relativo,2,0.32421718396388116,0.0
+PM25,anual,Produtivo industrial ou minerário,Prioridade receptora,5,12.684348400156447,2485.7910585713503
+PM25,anual,Receptor residencial ou misto,Acompanhamento,37,7.055974158012447,2862.1582717249926
+PM25,anual,Receptor residencial ou misto,Controle de fontes,21,1.8597454607896067,5100.412489650037
+PM25,anual,Receptor residencial ou misto,Informação insuficiente,3,2.9573812153829737e-07,1.2401673992057164e-11
+PM25,anual,Receptor residencial ou misto,Prioridade receptora,47,12.402332907667198,33987.62588009988
+PM25,anual,"Rural, cultural ou ambiental",Acompanhamento,57,36.143031287500385,525.9726568358603
+PM25,anual,"Rural, cultural ou ambiental",Controle de fontes,6,6.1377198587533215,134.5222211152525
+PM25,anual,"Rural, cultural ou ambiental",Informação insuficiente,27,1.5906507057454943e-06,0.0
+PM25,anual,"Rural, cultural ou ambiental",Menor impacto relativo,57,90.82013857245852,1004.2642422682017
+PM25,anual,"Rural, cultural ou ambiental",Prioridade receptora,31,104.23970939078318,6107.960033999759

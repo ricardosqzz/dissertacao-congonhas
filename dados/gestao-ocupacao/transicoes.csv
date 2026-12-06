@@ -1,0 +1,98 @@
+poluente,periodo,papel_area_anterior,papel,zonas
+PM10,1h,Acompanhamento,Acompanhamento,86
+PM10,1h,Acompanhamento,Controle de fontes,3
+PM10,1h,Acompanhamento,Informação insuficiente,10
+PM10,1h,Acompanhamento,Menor impacto relativo,14
+PM10,1h,Acompanhamento,Prioridade receptora,6
+PM10,1h,Controle de fontes,Acompanhamento,9
+PM10,1h,Controle de fontes,Controle de fontes,33
+PM10,1h,Controle de fontes,Prioridade receptora,10
+PM10,1h,Menor impacto relativo,Acompanhamento,5
+PM10,1h,Menor impacto relativo,Informação insuficiente,18
+PM10,1h,Menor impacto relativo,Menor impacto relativo,57
+PM10,1h,Menor impacto relativo,Prioridade receptora,1
+PM10,1h,Prioridade receptora,Acompanhamento,5
+PM10,1h,Prioridade receptora,Controle de fontes,7
+PM10,1h,Prioridade receptora,Informação insuficiente,3
+PM10,1h,Prioridade receptora,Prioridade receptora,44
+PM10,24h,Acompanhamento,Acompanhamento,80
+PM10,24h,Acompanhamento,Controle de fontes,2
+PM10,24h,Acompanhamento,Informação insuficiente,13
+PM10,24h,Acompanhamento,Menor impacto relativo,16
+PM10,24h,Acompanhamento,Prioridade receptora,7
+PM10,24h,Controle de fontes,Acompanhamento,12
+PM10,24h,Controle de fontes,Controle de fontes,24
+PM10,24h,Controle de fontes,Informação insuficiente,1
+PM10,24h,Controle de fontes,Prioridade receptora,6
+PM10,24h,Menor impacto relativo,Acompanhamento,6
+PM10,24h,Menor impacto relativo,Informação insuficiente,14
+PM10,24h,Menor impacto relativo,Menor impacto relativo,57
+PM10,24h,Menor impacto relativo,Prioridade receptora,2
+PM10,24h,Prioridade receptora,Acompanhamento,2
+PM10,24h,Prioridade receptora,Controle de fontes,7
+PM10,24h,Prioridade receptora,Informação insuficiente,3
+PM10,24h,Prioridade receptora,Prioridade receptora,59
+PM10,anual,Acompanhamento,Acompanhamento,81
+PM10,anual,Acompanhamento,Controle de fontes,3
+PM10,anual,Acompanhamento,Informação insuficiente,13
+PM10,anual,Acompanhamento,Menor impacto relativo,11
+PM10,anual,Acompanhamento,Prioridade receptora,5
+PM10,anual,Controle de fontes,Acompanhamento,1
+PM10,anual,Controle de fontes,Controle de fontes,29
+PM10,anual,Controle de fontes,Informação insuficiente,1
+PM10,anual,Controle de fontes,Prioridade receptora,8
+PM10,anual,Menor impacto relativo,Acompanhamento,6
+PM10,anual,Menor impacto relativo,Controle de fontes,2
+PM10,anual,Menor impacto relativo,Informação insuficiente,14
+PM10,anual,Menor impacto relativo,Menor impacto relativo,53
+PM10,anual,Menor impacto relativo,Prioridade receptora,1
+PM10,anual,Prioridade receptora,Acompanhamento,3
+PM10,anual,Prioridade receptora,Controle de fontes,6
+PM10,anual,Prioridade receptora,Informação insuficiente,3
+PM10,anual,Prioridade receptora,Prioridade receptora,71
+PM25,1h,Acompanhamento,Acompanhamento,100
+PM25,1h,Acompanhamento,Informação insuficiente,12
+PM25,1h,Acompanhamento,Menor impacto relativo,3
+PM25,1h,Controle de fontes,Acompanhamento,56
+PM25,1h,Controle de fontes,Informação insuficiente,1
+PM25,1h,Controle de fontes,Prioridade receptora,4
+PM25,1h,Menor impacto relativo,Acompanhamento,3
+PM25,1h,Menor impacto relativo,Informação insuficiente,15
+PM25,1h,Menor impacto relativo,Menor impacto relativo,44
+PM25,1h,Menor impacto relativo,Prioridade receptora,3
+PM25,1h,Prioridade receptora,Acompanhamento,20
+PM25,1h,Prioridade receptora,Controle de fontes,1
+PM25,1h,Prioridade receptora,Informação insuficiente,3
+PM25,1h,Prioridade receptora,Prioridade receptora,46
+PM25,24h,Acompanhamento,Acompanhamento,130
+PM25,24h,Acompanhamento,Informação insuficiente,20
+PM25,24h,Acompanhamento,Menor impacto relativo,5
+PM25,24h,Acompanhamento,Prioridade receptora,9
+PM25,24h,Controle de fontes,Acompanhamento,18
+PM25,24h,Controle de fontes,Prioridade receptora,6
+PM25,24h,Menor impacto relativo,Acompanhamento,4
+PM25,24h,Menor impacto relativo,Informação insuficiente,8
+PM25,24h,Menor impacto relativo,Menor impacto relativo,38
+PM25,24h,Menor impacto relativo,Prioridade receptora,3
+PM25,24h,Prioridade receptora,Acompanhamento,16
+PM25,24h,Prioridade receptora,Controle de fontes,1
+PM25,24h,Prioridade receptora,Informação insuficiente,3
+PM25,24h,Prioridade receptora,Prioridade receptora,50
+PM25,anual,Acompanhamento,Acompanhamento,82
+PM25,anual,Acompanhamento,Controle de fontes,4
+PM25,anual,Acompanhamento,Informação insuficiente,11
+PM25,anual,Acompanhamento,Menor impacto relativo,5
+PM25,anual,Acompanhamento,Prioridade receptora,9
+PM25,anual,Controle de fontes,Acompanhamento,1
+PM25,anual,Controle de fontes,Controle de fontes,26
+PM25,anual,Controle de fontes,Informação insuficiente,1
+PM25,anual,Controle de fontes,Prioridade receptora,2
+PM25,anual,Menor impacto relativo,Acompanhamento,6
+PM25,anual,Menor impacto relativo,Controle de fontes,1
+PM25,anual,Menor impacto relativo,Informação insuficiente,15
+PM25,anual,Menor impacto relativo,Menor impacto relativo,54
+PM25,anual,Menor impacto relativo,Prioridade receptora,1
+PM25,anual,Prioridade receptora,Acompanhamento,14
+PM25,anual,Prioridade receptora,Controle de fontes,4
+PM25,anual,Prioridade receptora,Informação insuficiente,4
+PM25,anual,Prioridade receptora,Prioridade receptora,71

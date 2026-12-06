@@ -4,33 +4,63 @@ AKHTAR, N.; HAN, J. Y. Machine learning-driven reclassification of air quality z
 
 ANDREÃO, W. L. et al. Quantifying the impact of particle matter on mortality and hospitalizations in four Brazilian metropolitan areas. Journal of Environmental Management, v. 270, 110840, 2020. https://doi.org/10.1016/j.jenvman.2020.110840
 
+ANDREÃO, W. L.; ALBUQUERQUE, T. T. A.; KUMAR, P. Excess deaths associated with fine particulate matter in Brazilian cities. Atmospheric Environment, 2018. https://www.sciencedirect.com/science/article/pii/S1352231018306289
+
 ANSELIN, L. Local Indicators of Spatial Association LISA. Geographical Analysis, v. 27, p. 93-115, 1995. https://doi.org/10.1111/j.1538-4632.1995.tb00338.x
 
 BADACH, J. et al. A framework for Air Quality Management Zones. Building and Environment, v. 174, 106743, 2020. https://doi.org/10.1016/j.buildenv.2020.106743
 
 BENJAMINI, Y.; HOCHBERG, Y. Controlling the False Discovery Rate. Journal of the Royal Statistical Society Series B, v. 57, p. 289-300, 1995. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
 
-BRASIL. Lei nº 10.257, de 10 de julho de 2001. Estatuto da Cidade. Diário Oficial da União, 2001.
-
-BRASIL. Lei nº 14.850, de 2 de maio de 2024. Institui a Política Nacional de Qualidade do Ar. Diário Oficial da União, 2024a.
-
 BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 506, de 5 de julho de 2024. Diário Oficial da União, 2024b. https://conama.mma.gov.br/?id=827&option=com_sisconama&task=arquivo.download
 
 BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 513, de 7 de abril de 2026. Reestrutura o Programa Nacional de Controle da Qualidade do Ar. Diário Oficial da União, 9 abr. 2026. https://conama.mma.gov.br/index.php?id=850&option=com_sisconama&task=arquivo.download
 
+BRASIL. Lei nº 10.257, de 10 de julho de 2001. Estatuto da Cidade. Diário Oficial da União, 2001.
+
+BRASIL. Lei nº 14.850, de 2 de maio de 2024. Institui a Política Nacional de Qualidade do Ar. Diário Oficial da União, 2024a.
+
+BRASIL. Ministério da Saúde. Morbidade Hospitalar do SUS, por local de residência. Departamento de Informática do SUS. https://datasus.saude.gov.br/acesso-a-informacao/morbidade-hospitalar-do-sus-sih-sus
+
+BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade. Base de mortalidade geral de 2023. https://dadosabertos.saude.gov.br/dataset/sim/resource/2a7269c5-91b2-4569-8b36-3ab775328555
+
+BRASIL. Ministério do Meio Ambiente e Mudança do Clima. Relatório Anual de Acompanhamento da Qualidade do Ar 2025. https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/relatorio-anual-qualidade-do-ar-2025.pdf
+
+BRASIL. Ministério do Meio Ambiente. Guia técnico para o monitoramento e avaliação da qualidade do ar. 2020. https://conama.mma.gov.br/conama-em-pauta/91-guia-tecnicopara-o-monitoramento-e-avaliacao-da-qualidade-do-ar
+
+CARSLAW, D. C.; BEEVERS, S. D. Characterising and understanding emission sources using bivariate polar plots and k-means clustering. Environmental Modelling & Software, v. 40, p. 325–329, 2013. https://doi.org/10.1016/j.envsoft.2012.09.005
+
 CHEN, J.; HOEK, G. Long-term exposure to PM and all-cause and cause-specific mortality. Environment International, v. 143, 105974, 2020. https://doi.org/10.1016/j.envint.2020.105974
+
+CIMORELLI, A. J. et al. AERMOD: A dispersion model for industrial source applications. Part I. General model formulation and boundary layer characterization. Journal of Applied Meteorology, v. 44, p. 682–693, 2005. https://doi.org/10.1175/JAM2227.1
 
 CLAPPIER, A. et al. Source apportionment and sensitivity analysis two methodologies with two different purposes. Geoscientific Model Development, v. 10, p. 4245-4256, 2017. https://doi.org/10.5194/gmd-10-4245-2017
 
+DI, Q. et al. Air pollution and mortality in the Medicare population. New England Journal of Medicine, v. 376, p. 2513–2522, 2017. https://doi.org/10.1056/NEJMoa1702747
+
+GASPARRINI, A.; ARMSTRONG, B.; KENWARD, M. G. Distributed lag non-linear models. Statistics in Medicine, v. 29, p. 2224–2234, 2010. https://doi.org/10.1002/sim.3940
+
+LIU, C. et al. Ambient particulate air pollution and daily mortality in 652 cities. New England Journal of Medicine, v. 381, p. 705–715, 2019. https://doi.org/10.1056/NEJMoa1817364
+
 LIU, J.; LI, W.; WU, J. A framework for delineating the regional boundaries of PM~2.5~ pollution. Environmental Pollution, v. 235, p. 642-651, 2018. https://doi.org/10.1016/j.envpol.2017.12.064
+
+MAPBIOMAS BRASIL. Coleção 10.1 da série de mapas anuais de cobertura e uso da terra do Brasil. Recorte de 2024 para Congonhas. https://brasil.mapbiomas.org/
+
+MENNIS, J. Generating surface models of population using dasymetric mapping. The Professional Geographer, v. 55, p. 31–42, 2003. https://doi.org/10.1111/0033-0124.10042
 
 MORAWIEC, T. et al. Air pollution macro-regions identification using machine learning and spatio-temporal analysis. PLoS One, v. 21, e0340191, 2026. https://doi.org/10.1371/journal.pone.0340191
 
-ORGANIZAÇÃO MUNDIAL DA SAÚDE. WHO global air quality guidelines. Geneva, 2021. https://www.who.int/publications/i/item/9789240034228
+OPENSHAW, S. The modifiable areal unit problem. Concepts and Techniques in Modern Geography, n. 38. Norwich, Geo Books, 1984. https://www.restore.ac.uk/geo-refer/91023cwors00y00000000.php
 
 ORGANIZAÇÃO MUNDIAL DA SAÚDE. Ambient outdoor air pollution. 2024. https://www.who.int/news-room/fact-sheets/detail/ambient-%28outdoor%29-air-quality-and-health
 
+ORGANIZAÇÃO MUNDIAL DA SAÚDE. Health risks of air pollution in Europe: HRAPIE-2 project. Updated guidance on concentration–response functions. 2025. https://www.who.int/europe/publications/i/item/9789289062633
+
+ORGANIZAÇÃO MUNDIAL DA SAÚDE. WHO global air quality guidelines. Geneva, 2021. https://www.who.int/publications/i/item/9789240034228
+
 PAINE, R.; WARREN, L. L.; MOORE, G. E. Source characterization refinements for routine modeling applications. Atmospheric Environment, 2016. https://doi.org/10.1016/j.atmosenv.2016.01.003
+
+POPE, C. A. III et al. Fine particulate air pollution and human mortality: 25+ years of cohort studies. Environmental Research, v. 183, 108924, 2020. https://doi.org/10.1016/j.envres.2019.108924
 
 QUALITYAMB; DESA UFMG. Inventário de Emissões Atmosféricas da Região de Congonhas ano-base 2023. 2025.
 
@@ -40,11 +70,19 @@ ROBERTS, D. R. et al. Cross-validation strategies for data with temporal spatial
 
 ROUSSEEUW, P. J. Silhouettes a graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, v. 20, p. 53-65, 1987. https://doi.org/10.1016/0377-0427(87)90125-7
 
+SILVA, I. Materiais de estudo. Análise de dados e modelagem estatística aplicada à saúde. Módulos sobre contagens, regressão e projeto prático. https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=cronograma
+
 SOOKTAWEE, S. et al. Characterising particulate matter source contributions in the pollution control zone of mining and related industries using bivariate statistical techniques. Scientific Reports, v. 10, 21372, 2020. https://doi.org/10.1038/s41598-020-78445-5
+
+SOUTH COAST AIR QUALITY MANAGEMENT DISTRICT. Guidance document for addressing air quality issues in general plans and local planning. Chapter 2, Air quality issues regarding land use. 2005. https://www.aqmd.gov/docs/default-source/planning/air-quality-guidance/chapter-2---air-quality-issues-regarding-land-use.pdf
+
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. AP-42. Compilation of Air Emissions Factors from Stationary Sources. https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-compilation-air-emissions-factors-stationary-sources
 
 UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. Integrated Science Assessment for Particulate Matter. EPA/600/R-19/188, 2019. https://www.epa.gov/isa/integrated-science-assessment-isa-particulate-matter
 
 UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. User guide for the AERMOD meteorological and dispersion modeling system. Version 26135, 2026.
+
+VARA-VELA, A. et al. Impact of vehicular emissions on the formation of fine particles in the Sao Paulo Metropolitan Area: a numerical study with the WRF-Chem model. Atmospheric Chemistry and Physics, v. 16, p. 777–797, 2016. https://doi.org/10.5194/acp-16-777-2016
 
 VARDAG, S. N.; MAIWALD, R. Optimising urban measurement networks for CO~2~ flux estimation. Geoscientific Model Development, v. 17, p. 1885-1902, 2024. https://doi.org/10.5194/gmd-17-1885-2024
 
