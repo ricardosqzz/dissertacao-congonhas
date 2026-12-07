@@ -90,6 +90,8 @@ A primeira comparação isolou as vias e os núcleos urbanos. Na etapa seguinte,
 
 No ano de validação, 2023, a média do RMSE noturno entre as estações passou de 758,5 para 351,3 µg/m³ em MP~10~ e de 301,5 para 148,7 µg/m³ em MP~2,5~. Considerando todas as horas, o RMSE também diminuiu, de 500,2 para 379,6 µg/m³ e de 205,2 para 163,4 µg/m³, respectivamente. Durante o dia, entretanto, o erro aumentou de 309,4 para 391,7 µg/m³ em MP~10~ e de 135,5 para 169,7 µg/m³ em MP~2,5~. A melhora noturna indica sensibilidade à distribuição horária das emissões, enquanto a piora diurna mostra o custo da redistribuição sob conservação de massa. A redução do erro nas estações pode coexistir com erros do inventário, da camada de mistura e da dispersão em condições estáveis. A classificação territorial segue baseada na modelagem de referência até a execução da grade completa com as emissões ajustadas.
 
+A execução independente de 2023 nos receptores das estações reproduziu a recomposição horária, com diferenças máximas inferiores a 0,00012 µg/m³ nos dois poluentes. Isso confirma que os fatores de entrada produziram as alterações calculadas nos pontos de monitoramento. A confirmação do perfil das estações antecede a comparação territorial nos 1.497 receptores.
+
 [Inserir figura dos perfis horários observados, do cenário-base e do teste de ajuste em receptores das estações.]
 
 ## Cenário geral e informação acrescentada pelos recortes direcionais
@@ -183,5 +185,24 @@ O Q–Q encontrou desvios pequenos em relação à distribuição de referência
 A estimativa de associação continuou sensível à composição da amostra. Na checagem que retirou temporariamente os 18 dias de maior influência em cada poluente, o RR mudou de 1,031 para 1,008 em MP~10~ e de 1,050 para 1,005 em MP~2,5~. Os intervalos ainda incluíram 1. Esses dias foram mantidos no ajuste principal. Distância de Cook identifica influência na regressão e, por si só, não caracteriza erro de medição.
 
 Na validação retrospectiva, a inclusão da concentração alterou o desvio médio de Poisson entre −1,67% e +1,23% nas seis combinações de poluente e ano. Em 2024, o desvio aumentou 1,23% para MP~10~ e 0,24% para MP~2,5~, e o erro absoluto médio também aumentou para os dois poluentes. Assim, o ganho resultante da inclusão de material particulado foi pequeno e inconsistente. O resultado justifica descartar o uso preditivo nesta etapa e manter o modelo como diagnóstico exploratório da associação. Os gráficos de Q–Q, resíduos, série histórica, distribuições e validação estão disponíveis no painel sanitário.
+
+### Comparação com o exemplo didático e com outras famílias
+
+A binomial negativa teve comportamento distinto do exemplo simulado de Silva (s.d.), que inclui sobredispersão. No GLM, o parâmetro adicional aproximou-se de zero. Houve advertências de convergência no ajuste completo e nas rodadas temporais, o que impediu usar seu AIC para seleção. O GAM binomial negativo convergiu, mas a dispersão adicional estimada no ajuste completo foi de 0,00052 em MP~10~ e 0,00009 em MP~2,5~. Seus escores temporais ficaram muito próximos dos do GAM Poisson. Essa comparação reforça a leitura dos diagnósticos de resíduos e de zeros da especificação de referência.
+
+Entre os ajustes estáveis, o GAM Poisson apresentou o menor AIC. Em MP~10~, o valor passou de 4.487,82 para 4.475,75 e, em MP~2,5~, de 4.418,25 para 4.409,03 em relação ao GLM Poisson auxiliar. Não houve sinal de dimensão insuficiente das bases suaves no diagnóstico aplicado. Nos anos reservados, a redução do desvio médio de Poisson chegou a 1,48% em MP~10~ e a 1,62% em MP~2,5~. Em 2023, o desvio subiu ligeiramente, embora o erro absoluto médio tenha diminuído nos dois poluentes. Assim, a flexibilidade melhorou parte do ajuste e da validação, com efeito modesto sobre a aproximação das contagens. A informação incremental do MP continuou variável na comparação com e sem concentração.
+
+| Poluente | Mudança do desvio em 2022 (%) | Mudança em 2023 (%) | Mudança em 2024 (%) |
+|---|---:|---:|---:|
+| MP~10~ | −1,23 | +0,01 | −1,48 |
+| MP~2,5~ | −0,66 | +0,17 | −1,62 |
+
+A variação indica o desempenho do GAM Poisson frente ao GLM Poisson auxiliar. Valores negativos indicam menor erro. A comparação usa os mesmos dias em cada combinação de ano e poluente.
+
+O GAM Poisson estimou RR de 1,036 (IC 95% de 0,991–1,082) para MP~10~ e de 1,122 (IC 95% de 1,001–1,257) para MP~2,5~. O GLM auxiliar com harmônicos também apresentou associação positiva para MP~2,5~, com RR de 1,156 (IC 95% de 1,018–1,312). Essas duas especificações usam controle temporal diferente do modelo principal. A diferença de estimativas, a proximidade do limite inferior do GAM a 1 e a sensibilidade à defasagem, aos dias influentes e ao desenho condicional impedem interpretar esse sinal como evidência local consistente. A capacidade de reproduzir a distribuição das contagens e a precisão do efeito de exposição são resultados distintos.
+
+A estabilidade da família Poisson e a ausência de ganho com a dispersão adicional reduzem, nesta amostra, a justificativa para permitir que outros parâmetros distributivos variem, como no GAMLSS de Rigby e Stasinopoulos (2005). A comparação de janelas sugere investigar defasagens quando houver uma série mais informativa. Uma abordagem hierárquica poderia compartilhar informação entre municípios com exposição e registro de óbitos comparáveis. Mantém-se a regressão de referência como diagnóstico exploratório e as funções externas como base dos cenários sanitários.
+
+[Guia de leitura dos modelos e das tabelas agregadas](https://github.com/ricardosqzz/dissertacao-congonhas/blob/main/dados/gestao-ocupacao/Guia_modelos_sanitarios.md).
 
 A contribuição desta etapa é explicitar a precisão alcançada com as séries locais e mostrar quais escolhas influenciam a estimativa. O indicador de rede resume a variação temporal observada e não atribui exposição pessoal ou setorial. Permanecem possíveis diferenças por cobertura espacial e período, além de confundimento por outros poluentes, variações epidêmicas e fatores diários não medidos. Com os dados atuais, a estimativa municipal tem utilidade exploratória e não sustenta a calibração da função de risco crônico nem a contagem de mortes evitáveis por etapa da Conama. Um modelo hierárquico bayesiano passa a ter uma justificativa mais clara se houver séries comparáveis de outros municípios e interesse em compartilhar informação entre eles, como em Dominici, Samet e Zeger (2000). Para Congonhas isoladamente, uma estimativa mais estreita obtida com um prior informativo refletiria também a evidência colocada no modelo a partir de outros locais.

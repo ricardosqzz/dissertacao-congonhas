@@ -115,3 +115,5 @@ GUEVARA, M. et al. Copernicus Atmosphere Monitoring Service TEMPOral profiles (C
 GUEVARA, M. et al. Technical note: sensitivity of the CAMS regional air quality modelling system to anthropogenic emission temporal variability. *Atmospheric Chemistry and Physics*, v. 25, p. 13245–13278, 2025. [DOI](https://doi.org/10.5194/acp-25-13245-2025).
 
 LUHAR, A. K. et al. Quantifying methane emissions from Queensland’s Surat Basin using an inverse modelling approach. *Atmospheric Chemistry and Physics*, v. 20, p. 15487–15511, 2020. [DOI](https://doi.org/10.5194/acp-20-15487-2020).
+
+WOOD, S. N. Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, v. 73, n. 1, p. 3–36, 2011. [DOI](https://doi.org/10.1111/j.1467-9868.2010.00749.x).
