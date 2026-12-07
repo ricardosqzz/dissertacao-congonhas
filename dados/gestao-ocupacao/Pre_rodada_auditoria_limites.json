@@ -1,0 +1,11 @@
+{
+  "ano_malha": 2024,
+  "cd_mun": "3118007",
+  "area_ibge_reprojetada_km2": 303.92945261940054,
+  "area_suporte_km2": 304.07015796974895,
+  "intersecao_km2": 303.8187637901469,
+  "suporte_fora_ibge_km2": 0.25139417960094734,
+  "ibge_fora_suporte_km2": 0.11068882925232362,
+  "geometrias_zonais_menores_1m2": 31,
+  "area_geometrias_menores_1m2_m2": 1.887334448339867
+}

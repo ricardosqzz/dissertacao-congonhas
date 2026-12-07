@@ -117,3 +117,9 @@ GUEVARA, M. et al. Technical note: sensitivity of the CAMS regional air quality 
 LUHAR, A. K. et al. Quantifying methane emissions from Queensland’s Surat Basin using an inverse modelling approach. *Atmospheric Chemistry and Physics*, v. 20, p. 15487–15511, 2020. [DOI](https://doi.org/10.5194/acp-20-15487-2020).
 
 WOOD, S. N. Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, v. 73, n. 1, p. 3–36, 2011. [DOI](https://doi.org/10.1111/j.1467-9868.2010.00749.x).
+
+IBGE. *Malha Municipal 2024*. Minas Gerais. [Arquivos oficiais](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/UFs/MG/).
+
+NOAA GLOBAL MONITORING DIVISION. *General Solar Position Calculations*. [Equações](https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF).
+
+ROBERTS, D. R. et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, v. 40, n. 8, p. 913–929, 2017. [DOI](https://doi.org/10.1111/ecog.02881).

@@ -1,0 +1,169 @@
+transicao,poluente,periodo,comparacao,situacao,celulas,area_km2,moradores_estimados
+Mantida,PM10,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Incluída,PM10,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Retirada,PM10,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Fora nos dois,PM10,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Mantida,PM10,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Incluída,PM10,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Retirada,PM10,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Fora nos dois,PM10,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Mantida,PM10,1h,Concentração → concentração + emissão,Calculada,202.0,57.82231564399436,17360.989423287538
+Incluída,PM10,1h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Retirada,PM10,1h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Fora nos dois,PM10,1h,Concentração → concentração + emissão,Calculada,806.0,246.2478423257546,35373.01057671246
+Mantida,PM10,1h,Concentração + emissão → inclusão da ocupação,Calculada,42.0,5.888870160311383,15891.951452482377
+Incluída,PM10,1h,Concentração + emissão → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM10,1h,Concentração + emissão → inclusão da ocupação,Calculada,160.0,51.93344548368298,1469.03797080516
+Fora nos dois,PM10,1h,Concentração + emissão → inclusão da ocupação,Calculada,806.0,246.2478423257546,35373.01057671246
+Mantida,PM10,1h,Concentração → inclusão da ocupação,Calculada,42.0,5.888870160311383,15891.951452482377
+Incluída,PM10,1h,Concentração → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM10,1h,Concentração → inclusão da ocupação,Calculada,160.0,51.93344548368298,1469.03797080516
+Fora nos dois,PM10,1h,Concentração → inclusão da ocupação,Calculada,806.0,246.2478423257546,35373.01057671246
+Mantida,PM10,1h,Densidade mediana → P25,Calculada,42.0,5.888870160311383,15891.951452482377
+Incluída,PM10,1h,Densidade mediana → P25,Calculada,13.0,2.8281092198084545,1263.4288529667026
+Retirada,PM10,1h,Densidade mediana → P25,Calculada,0.0,0.0,0.0
+Fora nos dois,PM10,1h,Densidade mediana → P25,Calculada,953.0,295.3531785896291,35578.61969455092
+Mantida,PM10,1h,Densidade mediana → P75,Calculada,19.0,2.3215915214563663,10516.051074107392
+Incluída,PM10,1h,Densidade mediana → P75,Calculada,0.0,0.0,0.0
+Retirada,PM10,1h,Densidade mediana → P75,Calculada,23.0,3.5672786388550164,5375.900378374986
+Fora nos dois,PM10,1h,Densidade mediana → P75,Calculada,966.0,298.18128780943755,36842.048547517625
+Mantida,PM10,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Incluída,PM10,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Retirada,PM10,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Fora nos dois,PM10,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Mantida,PM10,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Incluída,PM10,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Retirada,PM10,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Fora nos dois,PM10,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Mantida,PM10,24h,Concentração → concentração + emissão,Calculada,202.0,54.91961759204129,29002.011632211488
+Incluída,PM10,24h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Retirada,PM10,24h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Fora nos dois,PM10,24h,Concentração → concentração + emissão,Calculada,806.0,249.15054037770767,23731.988367788512
+Mantida,PM10,24h,Concentração + emissão → inclusão da ocupação,Calculada,58.0,8.473371616871187,27647.334452692805
+Incluída,PM10,24h,Concentração + emissão → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM10,24h,Concentração + emissão → inclusão da ocupação,Calculada,144.0,46.4462459751701,1354.6771795186824
+Fora nos dois,PM10,24h,Concentração + emissão → inclusão da ocupação,Calculada,806.0,249.15054037770767,23731.988367788512
+Mantida,PM10,24h,Concentração → inclusão da ocupação,Calculada,58.0,8.473371616871187,27647.334452692805
+Incluída,PM10,24h,Concentração → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM10,24h,Concentração → inclusão da ocupação,Calculada,144.0,46.4462459751701,1354.6771795186824
+Fora nos dois,PM10,24h,Concentração → inclusão da ocupação,Calculada,806.0,249.15054037770767,23731.988367788512
+Mantida,PM10,24h,Densidade mediana → P25,Calculada,58.0,8.473371616871187,27647.334452692805
+Incluída,PM10,24h,Densidade mediana → P25,Calculada,12.0,2.4527240224427658,1185.41486888178
+Retirada,PM10,24h,Densidade mediana → P25,Calculada,0.0,0.0,0.0
+Fora nos dois,PM10,24h,Densidade mediana → P25,Calculada,938.0,293.144062330435,23901.250678425415
+Mantida,PM10,24h,Densidade mediana → P75,Calculada,33.0,4.643047914370452,21554.13247696508
+Incluída,PM10,24h,Densidade mediana → P75,Calculada,0.0,0.0,0.0
+Retirada,PM10,24h,Densidade mediana → P75,Calculada,25.0,3.830323702500735,6093.201975727725
+Fora nos dois,PM10,24h,Densidade mediana → P75,Calculada,950.0,295.59678635287776,25086.665547307195
+Mantida,PM10,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Incluída,PM10,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Retirada,PM10,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Fora nos dois,PM10,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Mantida,PM10,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Incluída,PM10,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Retirada,PM10,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Fora nos dois,PM10,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Mantida,PM10,anual,Concentração → concentração + emissão,Calculada,202.0,52.468156081935824,34330.36267025362
+Incluída,PM10,anual,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Retirada,PM10,anual,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Fora nos dois,PM10,anual,Concentração → concentração + emissão,Calculada,806.0,251.60200188781312,18403.63732974638
+Mantida,PM10,anual,Concentração + emissão → inclusão da ocupação,Calculada,66.0,9.873188584560612,32752.256619372663
+Incluída,PM10,anual,Concentração + emissão → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM10,anual,Concentração + emissão → inclusão da ocupação,Calculada,136.0,42.594967497375215,1578.1060508809592
+Fora nos dois,PM10,anual,Concentração + emissão → inclusão da ocupação,Calculada,806.0,251.60200188781312,18403.63732974638
+Mantida,PM10,anual,Concentração → inclusão da ocupação,Calculada,66.0,9.873188584560612,32752.256619372663
+Incluída,PM10,anual,Concentração → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM10,anual,Concentração → inclusão da ocupação,Calculada,136.0,42.594967497375215,1578.1060508809592
+Fora nos dois,PM10,anual,Concentração → inclusão da ocupação,Calculada,806.0,251.60200188781312,18403.63732974638
+Mantida,PM10,anual,Densidade mediana → P25,Calculada,66.0,9.873188584560612,32752.256619372663
+Incluída,PM10,anual,Densidade mediana → P25,Calculada,17.0,3.249320589157758,1421.3504898068843
+Retirada,PM10,anual,Densidade mediana → P25,Calculada,0.0,0.0,0.0
+Fora nos dois,PM10,anual,Densidade mediana → P25,Calculada,925.0,290.9476487960306,18560.392890820454
+Mantida,PM10,anual,Densidade mediana → P75,Calculada,38.0,5.4123527566209635,25709.99316672226
+Incluída,PM10,anual,Densidade mediana → P75,Calculada,0.0,0.0,0.0
+Retirada,PM10,anual,Densidade mediana → P75,Calculada,28.0,4.460835827939648,7042.2634526504025
+Fora nos dois,PM10,anual,Densidade mediana → P75,Calculada,942.0,294.19696938518837,19981.743380627337
+Mantida,PM25,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Incluída,PM25,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Retirada,PM25,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Fora nos dois,PM25,1h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Mantida,PM25,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Incluída,PM25,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Retirada,PM25,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Fora nos dois,PM25,1h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Mantida,PM25,1h,Concentração → concentração + emissão,Calculada,202.0,56.17570758226845,15372.081823409973
+Incluída,PM25,1h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Retirada,PM25,1h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Fora nos dois,PM25,1h,Concentração → concentração + emissão,Calculada,806.0,247.8944503874805,37361.91817659003
+Mantida,PM25,1h,Concentração + emissão → inclusão da ocupação,Calculada,34.0,4.626168042533412,14134.212211411837
+Incluída,PM25,1h,Concentração + emissão → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM25,1h,Concentração + emissão → inclusão da ocupação,Calculada,168.0,51.549539539735036,1237.8696119981362
+Fora nos dois,PM25,1h,Concentração + emissão → inclusão da ocupação,Calculada,806.0,247.8944503874805,37361.91817659003
+Mantida,PM25,1h,Concentração → inclusão da ocupação,Calculada,34.0,4.626168042533412,14134.212211411837
+Incluída,PM25,1h,Concentração → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM25,1h,Concentração → inclusão da ocupação,Calculada,168.0,51.549539539735036,1237.8696119981362
+Fora nos dois,PM25,1h,Concentração → inclusão da ocupação,Calculada,806.0,247.8944503874805,37361.91817659003
+Mantida,PM25,1h,Densidade mediana → P25,Calculada,34.0,4.626168042533412,14134.212211411837
+Incluída,PM25,1h,Densidade mediana → P25,Calculada,13.0,2.667182229699895,943.3594145544887
+Retirada,PM25,1h,Densidade mediana → P25,Calculada,0.0,0.0,0.0
+Fora nos dois,PM25,1h,Densidade mediana → P25,Calculada,961.0,296.77680769751566,37656.428374033676
+Mantida,PM25,1h,Densidade mediana → P75,Calculada,16.0,1.9813239762924055,9829.384577961271
+Incluída,PM25,1h,Densidade mediana → P75,Calculada,0.0,0.0,0.0
+Retirada,PM25,1h,Densidade mediana → P75,Calculada,18.0,2.644844066241006,4304.827633450565
+Fora nos dois,PM25,1h,Densidade mediana → P75,Calculada,974.0,299.44398992721557,38599.78778858816
+Mantida,PM25,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Incluída,PM25,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Retirada,PM25,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Fora nos dois,PM25,24h,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Mantida,PM25,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Incluída,PM25,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Retirada,PM25,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Fora nos dois,PM25,24h,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Mantida,PM25,24h,Concentração → concentração + emissão,Calculada,202.0,55.57284836733941,22200.346946511985
+Incluída,PM25,24h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Retirada,PM25,24h,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Fora nos dois,PM25,24h,Concentração → concentração + emissão,Calculada,806.0,248.49730960240953,30533.653053488015
+Mantida,PM25,24h,Concentração + emissão → inclusão da ocupação,Calculada,43.0,6.3343591927178355,21237.323233816995
+Incluída,PM25,24h,Concentração + emissão → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM25,24h,Concentração + emissão → inclusão da ocupação,Calculada,159.0,49.23848917462158,963.0237126949887
+Fora nos dois,PM25,24h,Concentração + emissão → inclusão da ocupação,Calculada,806.0,248.49730960240953,30533.653053488015
+Mantida,PM25,24h,Concentração → inclusão da ocupação,Calculada,43.0,6.3343591927178355,21237.323233816995
+Incluída,PM25,24h,Concentração → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM25,24h,Concentração → inclusão da ocupação,Calculada,159.0,49.23848917462158,963.0237126949887
+Fora nos dois,PM25,24h,Concentração → inclusão da ocupação,Calculada,806.0,248.49730960240953,30533.653053488015
+Mantida,PM25,24h,Densidade mediana → P25,Calculada,43.0,6.3343591927178355,21237.323233816995
+Incluída,PM25,24h,Densidade mediana → P25,Calculada,11.0,1.9184586164145803,767.7996754684477
+Retirada,PM25,24h,Densidade mediana → P25,Calculada,0.0,0.0,0.0
+Fora nos dois,PM25,24h,Densidade mediana → P25,Calculada,954.0,295.81734016061654,30728.877090714555
+Mantida,PM25,24h,Densidade mediana → P75,Calculada,24.0,3.489582681231019,16636.344990681715
+Incluída,PM25,24h,Densidade mediana → P75,Calculada,0.0,0.0,0.0
+Retirada,PM25,24h,Densidade mediana → P75,Calculada,19.0,2.844776511486816,4600.9782431352805
+Fora nos dois,PM25,24h,Densidade mediana → P75,Calculada,965.0,297.7357987770311,31496.676766183005
+Mantida,PM25,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Incluída,PM25,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Retirada,PM25,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Fora nos dois,PM25,anual,Base → ajustado com cortes fixos,Aguarda a grade completa,,,
+Mantida,PM25,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Incluída,PM25,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Retirada,PM25,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Fora nos dois,PM25,anual,Base → ajustado com quintis recalculados,Aguarda a grade completa,,,
+Mantida,PM25,anual,Concentração → concentração + emissão,Calculada,202.0,52.38987046027681,33750.110272603015
+Incluída,PM25,anual,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Retirada,PM25,anual,Concentração → concentração + emissão,Calculada,0.0,0.0,0.0
+Fora nos dois,PM25,anual,Concentração → concentração + emissão,Calculada,806.0,251.68028750947215,18983.88972739699
+Mantida,PM25,anual,Concentração + emissão → inclusão da ocupação,Calculada,65.0,9.824585909976308,32558.00949466754
+Incluída,PM25,anual,Concentração + emissão → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM25,anual,Concentração + emissão → inclusão da ocupação,Calculada,137.0,42.5652845503005,1192.1007779354725
+Fora nos dois,PM25,anual,Concentração + emissão → inclusão da ocupação,Calculada,806.0,251.68028750947215,18983.88972739699
+Mantida,PM25,anual,Concentração → inclusão da ocupação,Calculada,65.0,9.824585909976308,32558.00949466754
+Incluída,PM25,anual,Concentração → inclusão da ocupação,Calculada,0.0,0.0,0.0
+Retirada,PM25,anual,Concentração → inclusão da ocupação,Calculada,137.0,42.5652845503005,1192.1007779354725
+Fora nos dois,PM25,anual,Concentração → inclusão da ocupação,Calculada,806.0,251.68028750947215,18983.88972739699
+Mantida,PM25,anual,Densidade mediana → P25,Calculada,65.0,9.824585909976308,32558.00949466754
+Incluída,PM25,anual,Densidade mediana → P25,Calculada,15.0,2.610373278874065,1054.472653930316
+Retirada,PM25,anual,Densidade mediana → P25,Calculada,0.0,0.0,0.0
+Fora nos dois,PM25,anual,Densidade mediana → P25,Calculada,928.0,291.6351987808986,19121.517851402143
+Mantida,PM25,anual,Densidade mediana → P75,Calculada,37.0,5.36375008203666,25515.746042017137
+Incluída,PM25,anual,Densidade mediana → P75,Calculada,0.0,0.0,0.0
+Retirada,PM25,anual,Densidade mediana → P75,Calculada,28.0,4.460835827939648,7042.2634526504025
+Fora nos dois,PM25,anual,Densidade mediana → P75,Calculada,943.0,294.24557205977266,20175.99050533246
