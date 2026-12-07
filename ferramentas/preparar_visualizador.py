@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "visualizador"
 TABLES = ROOT / "dados/gestao-ocupacao"
 TARGET = ROOT / "_visualizador"
-ASSETS = ("index.html", "dados.js", "README.md", "estilos.css", "tema.js", "perfis.js", "visualizador.js")
+ASSETS = ("index.html", "dados.js", "README.md", "estilos.css", "tema.js", "perfis.js", "objetivos.js", "saude_modelos.js", "visualizador.js")
 ROLES = ("Prioridade receptora", "Controle de fontes", "Acompanhamento",
          "Menor impacto relativo", "Informação insuficiente")
 STAGES = ("PI-1", "PI-2", "PI-3", "PI-4", "PF")
@@ -25,7 +25,9 @@ TABLE_NAMES = (
     "classificacao_celulas.csv", "resumo_celulas.csv", "sensibilidade_voronoi.csv",
     "ABC_voronoi.csv", "interseccao_por_zona.csv", "Cenarios_Andreao_Conama.csv", "Protocolo_Andreao_Conama.md",
     "regressao_mortalidade.csv", "mortalidade_serie_resumo_anual.csv", "RR_mortalidade_particulas.svg",
-    "Metodo_serie_temporal.md",
+    "Metodo_serie_temporal.md", "Guia_modelos_sanitarios.md",
+    "Comparacao_modelos_ajuste.csv", "Comparacao_modelos_validacao.csv", "Comparacao_modelos_GAM_diagnostico.csv",
+    "Comparacao_modelos_series_mensais.csv",
     "resumo_diagnosticos.csv", "validacao_temporal.csv",
     "Fracao_conama_cobertura_4km.csv", "Fatores_ajuste.csv", "Validacao_ajuste.csv",
     "Nota_ajuste_horario.md",
@@ -38,6 +40,31 @@ TABLE_NAMES = (
 def csv_rows(name):
     with (TABLES / name).open(encoding="utf-8-sig", newline="") as file:
         return list(csv.DictReader(file))
+
+
+def health_models():
+    fit = csv_rows("Comparacao_modelos_ajuste.csv")
+    validation = csv_rows("Comparacao_modelos_validacao.csv")
+    month = csv_rows("Comparacao_modelos_series_mensais.csv")
+    overview = {"guide": (TABLES / "Trecho_guia_modelos_sanitarios.html").read_text("utf8")}
+    def number(row, key):
+        return float(row[key]) if row[key] else None
+    for pollutant in ("PM10","PM25"):
+        select = [row for row in fit if row["poluente"] == pollutant]
+        verify = [row for row in validation if row["poluente"] == pollutant]
+        series = [row for row in month if row["poluente"] == pollutant]
+        assert len(select) == 4 and len(verify) == 12 and all(int(row["dias"]) >= 15 for row in series)
+        overview[pollutant] = {
+            "fit": [{"model":row["modelo"],"stable":row["estavel"]=="TRUE","days":int(row["dias"]),
+                     "aic":number(row,"aic"),"rr":number(row,"rr"),"lo":number(row,"ic95_inf"),
+                     "hi":number(row,"ic95_sup"),"alpha":number(row,"alpha")} for row in select],
+            "validation": [{"model":row["modelo"],"year":int(row["ano_teste"]),"stable":row["estavel"]=="TRUE",
+                            "deviance":number(row,"desvio_poisson"),"mae":number(row,"mae")} for row in verify],
+            "monthly": [{"model":row["modelo"],"month":row["mes"],"phase":row["fase"],"stable":row["estavel"]=="TRUE",
+                         "observed":round(float(row["observado"]),5),"fitted":round(float(row["estimado"]),5)}
+                        for row in series],
+        }
+    return overview
 
 
 def public_results():
@@ -100,7 +127,7 @@ def public_results():
                                     area=sum(float(r["area_elegivel_km2"]) for r in selected),
                                     max=max(float(r["fracao_pct"]) for r in selected)))
     adjustment = json.loads((TABLES/"Perfis_ajuste.json").read_text("utf8"))
-    return dict(healthMaps=health_maps,adjustment=adjustment,management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality, benefits=benefits,
+    return dict(healthModels=health_models(),healthMaps=health_maps,adjustment=adjustment,management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality, benefits=benefits,
                 epidemiology=epidemiology,
                 validation=[{"pollutant": r["poluente"], "year": r["ano_teste"],
                              "days": int(r["dias_teste"]), "delta": float(r["delta_dev_pct"])}

@@ -10,7 +10,7 @@ const $ = id => document.getElementById(id);
 const modes = {epa:"1 · Observado + modelado", geral:"2 · Modelagem-base", ajuste:"3 · Ajuste horário", direcional:"Por vento", sintese:"Síntese e testes", saude:"Avaliação sanitária"};
 const periodNames = {"1h":"Máximo de 1 h","24h":"Máximo de 24 h",anual:"Média anual trienal",conjunto:"Indicadores conjuntos",resumo:"Resumo"};
 const keys = ["mode","period","product","direction"];
-const defaults = {mode:"geral",period:"anual",product:"Regioes_gestao",direction:"N"};
+const defaults = {mode:"geral",period:"anual",product:"Concentracoes",direction:"N"};
 const state = {...defaults, zoom:100};
 let currentMap;
 let paperMap = false;
@@ -23,7 +23,7 @@ function readLink() {
 function node(tag,attrs={},text){const el=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el}
 function xy(a,r){return [160+Math.sin(a*Math.PI/180)*r,160-Math.cos(a*Math.PI/180)*r]}
 function wedge(a,b,r0,r1){const p=xy(a,r1),q=xy(b,r1),s=xy(b,r0),t=xy(a,r0);return `M ${p} A ${r1} ${r1} 0 0 1 ${q} L ${s} A ${r0||.001} ${r0||.001} 0 0 0 ${t} Z`}
-function selectDirection(i){state.mode='direcional';state.direction=dirs[i];if(state.period==='anual'||state.period==='conjunto'||state.period==='resumo')state.period='24h';sync()}
+function selectDirection(i){state.mode='direcional';state.direction=dirs[i];if(state.period==='anual'||state.period==='conjunto'||state.period==='resumo')state.period='24h';sync(true)}
 function rose(){const svg=$('rose');svg.replaceChildren();const max=Math.ceil(Math.max(...D.wind.histogram.map(r=>r.reduce((a,b)=>a+b,0)))/D.wind.valid_hours*100/5)*5,r=115,scale=r/max,chosen=state.mode==='direcional'?dirs.indexOf(state.direction):-1;
 for(let v=5;v<=max;v+=5)svg.append(node('circle',{cx:160,cy:160,r:v*scale,fill:'none',stroke:'var(--line)','stroke-width':.8}));
 for(let i=0;i<12;i++){const lo=i*30-15,hi=i*30+15,cuts=[lo,hi];if(chosen>=0)for(const offset of [-360,0,360])for(const edge of [chosen*45-22.5+offset,chosen*45+22.5+offset])if(edge>lo&&edge<hi)cuts.push(edge);cuts.sort((a,b)=>a-b);for(let k=0;k<cuts.length-1;k++){let sum=0;const a=cuts[k],b=cuts[k+1],active=chosen<0||Math.abs(((((a+b)/2-chosen*45)+540)%360)-180)<22.50001;for(let j=0;j<6;j++){const val=D.wind.histogram[i][j]/D.wind.valid_hours*100;svg.append(node('path',{d:wedge(a,b,sum*scale,(sum+val)*scale),fill:active?colors[j]:'var(--rose-off)',stroke:'var(--surface)','stroke-width':.6}));sum+=val}}}
@@ -58,7 +58,7 @@ function buttons(id, values, caption) {
       if (id === "mode" && value === "saude" && state.mode !== "saude") state.period = "serie";
       if (id === "mode" && value === "geral" && state.period === "resumo") state.period = "anual";
       state[id] = value;
-      sync();
+      sync(true);
     });
     return button;
   });
@@ -84,10 +84,10 @@ function buttons(id, values, caption) {
 
 const sanitaryStages = ["PI-1","PI-2","PI-3","PI-4","PF"];
 const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, conama:{"Andreao":"Estimativas por etapa", ...Object.fromEntries(sanitaryStages.map(s=>["Conama_mapa_"+s,"Mapa · "+s]))}, serie:{"GLM":"Estimativas de associação", residuos:"Resíduos e Q–Q",
-  historico:"Série histórica", distribuicoes:"Histogramas e boxplots", validacao:"Validação temporal"}};
+  historico:"Série histórica", distribuicoes:"Histogramas e boxplots", validacao:"Validação da série"}, modelos:{Ajuste_modelos:"Ajuste dos modelos", Validacao_modelos:"Validação por ano", Guia_modelos:"Guia de leitura"}};
 const managementCaption = "As cores classificam as células de Voronoi. Os limites finos mostram as 311 zonas do Plano Diretor. A prioridade combina Q5 de concentração e densidade a partir de 880 hab/km². A faixa superior de emissão indica controle de fontes e os dois papéis podem coexistir.";
 
-function sync() {
+function sync(remember=false) {
   const focus = document.activeElement;
   const buttonGroup = focus?.dataset.value && focus.parentElement.id;
   const buttonValue = focus?.dataset.value;
@@ -103,11 +103,12 @@ function sync() {
   const products = hourly ? ["Perfis_horarios"] : health ? Object.keys(healthProducts[state.period]) : [...new Set(available.map(x => x.product))];
   if (!products.includes(state.product)) state.product = products[0];
   buttons("mode",Object.keys(modes),value => modes[value]);
-  buttons("period",periods,value => hourly ? pollutants[value] : health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama"}[value]) : (periodNames[value] || value));
+  buttons("period",periods,value => hourly ? pollutants[value] : health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama", modelos:"Comparar modelos"}[value]) : (periodNames[value] || value));
   $("productControl").hidden = hourly || (health && products.length === 1);
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
   const entry = available.find(x => x.product === state.product && (state.mode !== "direcional" || x.direction === state.direction));
   render(entry,health,hourly);
+  renderReading();
   $("wind").hidden = !["direcional","geral"].includes(state.mode);
   if (!$("wind").hidden) {
     if (previousMode !== state.mode) $("wind").open = state.mode === "direcional";
@@ -120,7 +121,13 @@ function sync() {
     $("rose").querySelector(`[data-direction="${focusedDirection}"]`)?.focus({preventScroll:true});
   }
   const params = new URLSearchParams(Object.fromEntries(keys.map(key => [key,state[key]])));
-  try { history.replaceState(null,"","#"+params); } catch {}
+  const hash="#"+params;
+  try {
+    if (hash!==location.hash) {
+      if (remember) history.pushState(null,"",hash);
+      else history.replaceState(null,"",hash);
+    }
+  } catch {}
 }
 
 const format = (n, digits = 0) => typeof n === "number"
@@ -190,7 +197,9 @@ function healthBenefits(pane) {
 
 function healthDetails() {
   const el = $("results");
-  if (state.period === "conama") {
+  if (state.period === "modelos") {
+    renderHealthModels(el);
+  } else if (state.period === "conama") {
     if (state.product === "Andreao") {
       healthBenefits(el);
       return;
@@ -273,7 +282,7 @@ function paintMap() {
 function render(entry,health,hourly) {
   $("status").textContent = "";
   $("figureTitle").textContent = hourly ? "Perfis horários · "+pollutants[state.period] : health ? healthProducts[state.period][state.product] : label(state.product);
-  $("figureSub").textContent = hourly ? "Cenário de ajuste · comparação nas estações" : health ? ("Avaliação sanitária · Congonhas"+(state.period === "serie" ? " · 2019–2024" : "")) :
+  $("figureSub").textContent = hourly ? "Cenário de ajuste · comparação nas estações" : health ? ("Avaliação sanitária · Congonhas"+(["serie","modelos"].includes(state.period) ? " · Mortalidade de residentes, 2019–2024" : "")) :
     (state.mode === "direcional" ? "Vento de "+names[dirs.indexOf(state.direction)] : modes[state.mode])+" · "+(periodNames[state.period] || state.period);
   const managed = state.mode === "geral" && state.product === "Regioes_gestao";
   const generalNetwork = state.mode === "geral" && state.product === "Cobertura_prioridades";

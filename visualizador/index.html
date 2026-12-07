@@ -19,8 +19,15 @@
 <a href="https://github.com/ricardosqzz/dissertacao-congonhas">Repositório</a>
 </nav>
 </div></header>
-<main class="shell layout">
-<aside aria-label="Seleção dos resultados">
+<main class="shell">
+<section class="reading" aria-labelledby="readingTitle">
+  <div class="reading-head"><h2 id="readingTitle">Objetivos do estudo</h2><a href="https://ricardosqzz.github.io/dissertacao-congonhas/capitulos/02-objetivos.html">Ver objetivos na dissertação</a></div>
+  <nav id="objectives" aria-label="Percurso por objetivos"></nav>
+</section>
+<div class="layout">
+<aside aria-label="Filtros e resultados">
+<details id="filterPanel" open><summary>Filtros e resultados <span id="filterSummary"></span></summary>
+<div class="filter-heading">Explorar resultados</div>
 <fieldset><legend class="label">Seleção de conteúdo</legend><div class="choices" id="mode"></div></fieldset>
 <fieldset id="periodControl"><legend class="label">Indicador</legend><div class="choices" id="period"></div></fieldset>
 <details class="wind" id="wind"><summary>Rosa dos ventos</summary>
@@ -34,8 +41,15 @@
 </details>
 </details>
 <fieldset id="productControl"><legend class="label">Resultados</legend><div class="choices" id="product"></div></fieldset>
+</details>
 </aside>
 <section class="panel" aria-label="Resultado selecionado">
+<section class="objective-context" aria-labelledby="objectiveQuestion">
+  <p id="objectiveLabel" class="objective-label"></p>
+  <h2 id="objectiveQuestion"></h2>
+  <p id="objectiveReading"></p>
+  <nav id="relatedResults" aria-label="Resultados deste objetivo"></nav>
+</section>
 <div class="figure-head"><div aria-live="polite"><h2 id="figureTitle"></h2><p class="meta" id="figureSub"></p></div>
 <div class="tools" id="tools"><div class="zoom-tools"><button class="button" type="button" id="less" aria-label="Diminuir a ampliação">−</button><button class="button" type="button" id="zoomValue" aria-label="Restaurar ampliação">100%</button><button class="button" type="button" id="more" aria-label="Aumentar a ampliação">+</button></div><button class="button" type="button" id="mapPaper" hidden>Fundo claro</button><a id="download" download>Baixar imagem</a></div></div>
 <p id="status" role="status"></p>
@@ -43,10 +57,13 @@
 <p class="caption" id="caption"></p>
 <section id="results" class="results" aria-label="Resumo e dados para download" hidden></section>
 </section>
+</div>
 </main><footer class="shell">Projeto Congonhas · Visualizador de resultados com suporte à leitura sem conexão.</footer>
 <script src="dados.js"></script>
 <script src="resultados.js"></script>
 <script src="perfis.js"></script>
+<script src="objetivos.js"></script>
+<script src="saude_modelos.js"></script>
 <script src="visualizador.js"></script>
 </body>
 </html>

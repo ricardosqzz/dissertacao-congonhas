@@ -62,7 +62,18 @@ score <- function(y, mu) {
   c(deviance=2*mean(term-y+mu),mae=mean(abs(y-mu)),bias=mean(mu-y))
 }
 
+monthly_block <- function(data, mean_value, poll, model, phase, stable) {
+  part <- data.frame(mes=format(data$data, "%Y-%m"), observado=data$nao_externas,
+                     estimado=mean_value, dias=1L)
+  monthly <- aggregate(cbind(observado,estimado,dias) ~ mes, data=part, FUN=sum)
+  monthly <- monthly[monthly$dias>=15L,]
+  monthly$observado <- monthly$observado/monthly$dias
+  monthly$estimado <- monthly$estimado/monthly$dias
+  data.frame(poluente=poll, modelo=model, fase=phase, estavel=stable, monthly)
+}
+
 fits <- list()
+monthly <- list()
 checks <- list()
 validation <- list()
 for (poll in c("PM10", "PM25")) {
@@ -77,6 +88,7 @@ for (poll in c("PM10", "PM25")) {
       rr <- coef(m)[["expo"]]
       se <- sqrt(vcov(m)["expo","expo"])
       mean_value <- fitted(m)
+      monthly[[length(monthly)+1L]] <- monthly_block(data,mean_value,poll,name,"ajuste",full$stable)
       poisson_phi <- sum((data$nao_externas-mean_value)^2/mean_value)/df.residual(m)
       p0 <- if (full$alpha>0) dnbinom(0,mu=mean_value,size=1/full$alpha) else exp(-mean_value)
       fits[[length(fits)+1L]] <- data.frame(poluente=poll,modelo=name,dias=nrow(data),
@@ -104,6 +116,7 @@ for (poll in c("PM10", "PM25")) {
         forecast <- predict(trial$fit,newdata=test,type="response")
         stopifnot(length(forecast)==nrow(test), all(is.finite(forecast)), all(forecast>0))
         values <- score(test$nao_externas,forecast)
+        monthly[[length(monthly)+1L]] <- monthly_block(test,forecast,poll,name,"validacao",trial$stable)
       }
       validation[[length(validation)+1L]] <- data.frame(poluente=poll,modelo=name,ano_teste=year,
         dias_treino=nrow(train),dias_teste=nrow(test),desvio_poisson=unname(values["deviance"]),
@@ -115,3 +128,5 @@ for (poll in c("PM10", "PM25")) {
 write.csv(do.call(rbind,fits),file.path(output,"Comparacao_modelos_ajuste.csv"),row.names=FALSE,na="")
 write.csv(do.call(rbind,validation),file.path(output,"Comparacao_modelos_validacao.csv"),row.names=FALSE,na="")
 write.csv(do.call(rbind,checks),file.path(output,"Comparacao_modelos_GAM_diagnostico.csv"),row.names=FALSE,na="")
+
+write.csv(do.call(rbind,monthly),file.path(output,"Comparacao_modelos_series_mensais.csv"),row.names=FALSE,na="")

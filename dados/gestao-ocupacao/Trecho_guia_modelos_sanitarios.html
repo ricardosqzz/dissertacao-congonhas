@@ -1,0 +1,135 @@
+<h1>Guia de leitura dos modelos sanitários</h1>
+<p>Os modelos investigam se os dias com maior concentração observada de material particulado estiveram associados a mais óbitos de residentes em Congonhas. Use o painel de ajuste para comparar as contagens observadas e estimadas no conjunto analisado. Em seguida, consulte a validação para ver como cada modelo se comportou em anos reservados. A estimativa de benefícios por etapa da Conama está no painel <a href="#mode=saude&amp;period=conama&amp;product=Andreao">Cenários Conama</a>.</p>
+<h2 id="2-regressão-local-dos-óbitos-diários">1. Regressão local dos óbitos diários</h2>
+<p>A unidade é o dia no município. A base reúne os óbitos não fetais de residentes de 2019–2024, inclusive quando ocorreram fora de Congonhas. O desfecho principal é a contagem de causas não externas e o secundário reúne causas circulatórias e respiratórias. A exposição de referência combina Basílica, Lobo Leite e Matriz quando há pelo menos duas séries válidas, após ajuste de nível com os dias comuns. Entra a média do material particulado do dia do óbito e do dia anterior. A temperatura e a umidade relativa correspondem à média do dia de ocorrência e dos três anteriores, principalmente a partir de Casa de Pedra. A análise preserva os dias sem exposição suficiente como lacunas. <a href="dados/Metodo_serie_temporal.md">Método e preparação da base</a></p>
+<h3 id="modelo-linear-generalizado-de-poisson">Modelo linear generalizado de Poisson</h3>
+<p>O modelo linear generalizado (GLM) de Poisson estima a contagem média esperada em cada dia. Sua ligação log faz com que as covariáveis atuem multiplicativamente sobre essa média. A tendência temporal, a temperatura e a umidade entram com curvas cúbicas naturais, que permitem respostas curvadas. A flexibilidade tem valores predefinidos. O dia da semana entra como categoria e o efeito do poluente é linear na escala logarítmica. O ajuste de Pearson multiplica apenas os erros-padrão quando a dispersão estimada passa de um. Também foram calculados intervalos robustos à heterocedasticidade e à autocorrelação de calendário até sete dias. <a href="https://doi.org/10.1093/ije/dyt092">Bhaskaran et al. (2013)</a></p>
+<p>O risco relativo (RR) é a razão entre as contagens diárias esperadas para níveis que diferem em 10 µg/m³, mantendo as covariáveis do modelo. RR = 1,05 corresponde a 5% a mais na contagem média estimada. Um intervalo de confiança que inclui 1 é compatível com efeitos em ambas as direções na precisão disponível.</p>
+<table>
+<thead>
+<tr>
+<th>Poluente e desfecho</th>
+<th style="text-align: right;">Dias</th>
+<th style="text-align: right;">Óbitos</th>
+<th style="text-align: right;">RR por 10 µg/m³</th>
+<th style="text-align: right;">IC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MP₁₀, causas não externas</td>
+<td style="text-align: right;">1.789</td>
+<td style="text-align: right;">1.623</td>
+<td style="text-align: right;">1,031</td>
+<td style="text-align: right;">0,975–1,091</td>
+</tr>
+<tr>
+<td>MP₂,₅, causas não externas</td>
+<td style="text-align: right;">1.750</td>
+<td style="text-align: right;">1.617</td>
+<td style="text-align: right;">1,050</td>
+<td style="text-align: right;">0,905–1,218</td>
+</tr>
+<tr>
+<td>MP₁₀, circulatórias e respiratórias</td>
+<td style="text-align: right;">1.789</td>
+<td style="text-align: right;">642</td>
+<td style="text-align: right;">1,045</td>
+<td style="text-align: right;">0,955–1,143</td>
+</tr>
+<tr>
+<td>MP₂,₅, circulatórias e respiratórias</td>
+<td style="text-align: right;">1.750</td>
+<td style="text-align: right;">642</td>
+<td style="text-align: right;">1,152</td>
+<td style="text-align: right;">0,916–1,450</td>
+</tr>
+</tbody>
+</table>
+<p>Os quatro intervalos incluem 1. A amplitude é maior em MP₂,₅ e no desfecho secundário. A análise descreve associação em nível municipal. Seus coeficientes permanecem separados dos riscos publicados usados na avaliação de cenários.</p>
+<h3 id="poisson-condicional-e-testes-de-sensibilidade">Poisson condicional e testes de sensibilidade</h3>
+<p>O Poisson condicional compara dias do mesmo ano, mês e dia da semana. Por exemplo, uma segunda-feira de maio entra no mesmo grupo que as demais segundas-feiras de maio daquele ano. A comparação dentro de grupos ajuda a controlar a sazonalidade e a tendência sem depender da curva temporal principal. Entraram estratos com pelo menos dois dias completos e algum óbito. No desfecho principal, os RR foram 1,033 (0,968–1,103) para MP₁₀ e 1,001 (0,841–1,193) para MP₂,₅. <a href="https://doi.org/10.1186/1471-2288-14-122">Armstrong, Gasparrini e Tobias (2014)</a></p>
+<p>Os testes alteraram a flexibilidade temporal, a janela de exposição, a composição da rede, a origem das variáveis meteorológicas e o recorte sem 2020–2022. Em MP₂,₅, quando se comparam as duas janelas exatamente nos mesmos 1.695 dias, o RR passou de 1,010 para 0,905 ao ampliar de dois para quatro dias. Ao retirar temporariamente os 18 dias mais influentes de cada poluente, os RR passaram de 1,031 para 1,008 e de 1,050 para 1,005. Os resultados são sensíveis à escolha da janela e a dias de alta influência. Esses dias permanecem no ajuste de referência.</p>
+<h3 id="como-ler-os-diagnósticos">Como ler os diagnósticos</h3>
+<table>
+<thead>
+<tr>
+<th>Diagnóstico</th>
+<th>O que ele pergunta</th>
+<th>Resultado em Congonhas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dispersão de Pearson</td>
+<td>A variabilidade residual excede a esperada para a contagem?</td>
+<td>0,98 para MP₁₀ e 0,97 para MP₂,₅ no desfecho principal.</td>
+</tr>
+<tr>
+<td>Frequência de zeros</td>
+<td>Os dias sem óbitos são muito mais comuns que o esperado?</td>
+<td>40,5% e 39,5% observados. O Poisson esperava 41,2% e 40,5%.</td>
+</tr>
+<tr>
+<td>Gráfico Q–Q</td>
+<td>Os resíduos quantílicos seguem aproximadamente a distribuição de referência?</td>
+<td>Teste global simulado de 0,81 e 0,44. Os envelopes foram obtidos com 199 séries simuladas com reestimação.</td>
+</tr>
+<tr>
+<td>Autocorrelação</td>
+<td>Os erros estão associados entre dias separados pela mesma defasagem?</td>
+<td>Máximas absolutas de 0,056 e 0,065 até 30 dias.</td>
+</tr>
+<tr>
+<td>Série histórica e distribuição</td>
+<td>O modelo acompanha a evolução mensal e a frequência de contagens? Mudou a faixa de exposição?</td>
+<td>A série compara os mesmos dias do ajuste. Histogramas e boxplots permitem identificar distribuição, extremos e mudanças de cobertura.</td>
+</tr>
+<tr>
+<td>Distância de Cook</td>
+<td>Poucos dias mudam substancialmente a estimativa?</td>
+<td>O RR aproxima-se de 1 quando se retira o 1% mais influente, em ambos os poluentes.</td>
+</tr>
+</tbody>
+</table>
+<p>O Q–Q e a dispersão favorecem o uso de Poisson para descrever a distribuição das contagens. Esses testes avaliam os resíduos e sozinhos não determinam se o coeficiente de material particulado é estável. <a href="https://doi.org/10.1080/10618600.1996.10474708">Dunn e Smyth (1996)</a> · <a href="#mode=saude&amp;period=serie&amp;product=residuos">Gráficos no visualizador</a></p>
+<h2 id="3-o-que-mudou-ao-testar-os-modelos-da-iara">2. O que mudou ao testar os modelos da Iara</h2>
+<p>O exemplo didático da Iara cria uma série mensal simulada com sazonalidade e sobredispersão. Ele compara um GLM Poisson, um GLM binomial negativo e um modelo aditivo generalizado (GAM) binomial negativo. Repetimos essa lógica na série <strong>diária e observada</strong> de Congonhas, incluindo também o GAM Poisson para verificar separadamente o efeito de usar suavização penalizada. Todos os candidatos de cada poluente usaram os mesmos dias e a mesma janela de exposição. Os ajustes foram feitos em R com MASS, splines e mgcv. <a href="https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson5">Módulo de regressão da Iara</a></p>
+<p>A binomial negativa permite que a variância cresça mais do que a média, pela expressão μ + αμ². Quando α se aproxima de zero, o modelo se aproxima de Poisson. O GLM binomial negativo retornou estimativas no limite, com avisos de convergência e falhas em alguns anos de treino. O GAM binomial negativo convergiu, mas estimou α muito próximo de zero e teve desempenho praticamente igual ao GAM Poisson. Nesta série, os dados oferecem pouca evidência para modelar sobredispersão adicional. <a href="dados/Comparacao_modelos_ajuste.csv">Resultados dos ajustes</a></p>
+<p>O GAM escolhe a suavidade das curvas por meio de penalidades, estimadas por máxima verossimilhança restrita (REML). Na comparação, o ciclo anual teve uma curva periódica, e os termos de temperatura e umidade foram estimados suavemente. O componente de concentração foi mantido linear. O critério de informação de Akaike (AIC) diminuiu de 4.487,82 para 4.475,75 em MP₁₀ e de 4.418,25 para 4.409,03 em MP₂,₅ com o GAM Poisson. A verificação da dimensão das bases suaves não indicou necessidade de ampliá-las. O AIC avalia ajuste e complexidade no conjunto analisado. A capacidade de prever em anos reservados foi verificada separadamente. <a href="https://doi.org/10.1111/j.1467-9868.2010.00749.x">Wood (2011)</a> · <a href="dados/Comparacao_modelos_GAM_diagnostico.csv">Diagnóstico das curvas</a></p>
+<table>
+<thead>
+<tr>
+<th>Mudança do desvio médio do GAM Poisson em relação ao GLM Poisson</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MP₁₀</td>
+<td style="text-align: right;">−1,23%</td>
+<td style="text-align: right;">+0,01%</td>
+<td style="text-align: right;">−1,48%</td>
+</tr>
+<tr>
+<td>MP₂,₅</td>
+<td style="text-align: right;">−0,66%</td>
+<td style="text-align: right;">+0,17%</td>
+<td style="text-align: right;">−1,62%</td>
+</tr>
+</tbody>
+</table>
+<p>Valores negativos indicam redução do erro. O teste usa anos anteriores ao teste para ajustar os modelos, com as concentrações e a meteorologia já observadas nos dias avaliados. A melhora é pequena, com resultados mistos em 2023. Em outro teste independente, compararam-se modelos de Poisson com e sem concentração. Incluir material particulado aumentou o desvio em 2024 nos dois poluentes. Em 2022 e 2023 os resultados variaram. O conjunto de evidências sustenta o uso exploratório, com utilidade preditiva ainda incerta. <a href="dados/Comparacao_modelos_validacao.csv">Validação das famílias</a> · <a href="dados/validacao_temporal.csv">Teste com e sem material particulado</a></p>
+<p>O GAM Poisson estimou RR de 1,122 (1,001–1,257) para MP₂,₅. O GLM auxiliar com harmônicos também produziu uma associação positiva, com RR de 1,156 (1,018–1,312). Ambos mudam o controle da tendência em relação ao ajuste principal. O intervalo do GAM fica muito próximo de 1 e a associação se reduz ao alterar a janela, ao limitar a influência de alguns dias ou ao usar Poisson condicional. Esses resultados foram mantidos como sensibilidade. A evidência local ainda é insuficiente para substituir a função de risco externa.</p>
+<h2 id="4-outros-modelos-que-poderiam-ser-aplicados">3. Outros modelos que poderiam ser aplicados</h2>
+<ul>
+<li><strong>GAMLSS</strong> estima como covariáveis mudam a localização, a escala e, quando a distribuição tem esses parâmetros, a forma. As contagens de Congonhas apresentaram dispersão próxima de Poisson e quantidade de zeros compatível com a distribuição. Um modelo com mais parâmetros distributivos precisaria justificar qual problema resolveria e demonstrar ganho fora do ajuste. O GAMLSS não foi ajustado nesta etapa. <a href="https://doi.org/10.1111/j.1467-9876.2005.00510.x">Rigby e Stasinopoulos (2005)</a></li>
+<li><strong>Modelo não linear de defasagens distribuídas</strong> permite estimar ao mesmo tempo a curva de exposição e a evolução da resposta ao longo dos dias posteriores. Os testes de médias móveis feitos aqui localizam a sensibilidade à janela e não estimam a resposta de cada dia de defasagem. Uma ampliação da série ou um desenho multicêntrico ajudaria a estimar essa estrutura. <a href="https://doi.org/10.1002/sim.3940">Gasparrini, Armstrong e Kenward (2010)</a></li>
+<li><strong>Modelo hierárquico bayesiano</strong> poderia combinar municípios comparáveis e reduzir a instabilidade dos coeficientes locais mediante compartilhamento parcial de informação. A precisão em uma análise de Congonhas isolada também refletiria as hipóteses prévias escolhidas. Essa opção ficou como extensão metodológica. <a href="https://doi.org/10.1111/1467-985X.00170">Dominici, Samet e Zeger (2000)</a></li>
+</ul>
+<p>O EasySUS corresponde à extração e ao tratamento de dados hospitalares. A regressão apresentada usa óbitos de residentes do SIM/DATASUS. Para aplicar os mesmos modelos a internações, seria necessário obter a data de admissão, o diagnóstico e o município de residência do Sistema de Informações Hospitalares do SUS, auditar as AIHs de continuidade e montar um calendário diário compatível com o monitoramento. <a href="https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson0">Módulo EasySUS da Iara</a></p>
+<h2 id="5-o-que-se-pode-concluir">4. O que se pode concluir</h2>
+<p>O GLM de Poisson com curvas de flexibilidade fixada é uma representação adequada das contagens diárias no período. O GAM Poisson mostrou a melhor combinação de ajuste e desempenho retrospectivo entre as famílias comparadas, com vantagem pequena e variável entre anos. A associação de curto prazo com material particulado permaneceu sensível aos dias, à defasagem e à especificação. Por isso, o modelo principal continua como diagnóstico exploratório. Os coeficientes locais descrevem associações na série municipal e se destinam à investigação de curto prazo.</p>
+<p><a href="https://github.com/ricardosqzz/dissertacao-congonhas/blob/main/ferramentas/analises/comparar_modelos_sanitarios.R">Script de comparação em R</a> · <a href="dados/regressao_mortalidade.csv">Tabela das quatro regressões de referência e testes de sensibilidade</a>.</p>
