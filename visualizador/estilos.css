@@ -109,7 +109,22 @@ footer {color:var(--muted);font-size:.76rem;padding-block:15px}
 }
 
 .mode-heading {grid-column:1/-1;padding:4px 6px 3px;font-size:.7rem;line-height:1.2;font-weight:780;color:var(--muted)}
-#mode [data-value="ajuste"] {grid-column:1/-1}
+#mode .button:is([data-value="epa"],[data-value="geral"],[data-value="ajuste"]) {
+  grid-column:1/-1;
+  min-height:34px;
+  padding:6px 9px;
+  text-align:left;
+  font-size:.74rem;
+  border-color:var(--line);
+  background:var(--surface);
+}
+#mode .button:is([data-value="epa"],[data-value="geral"],[data-value="ajuste"]):is(:hover,[aria-pressed="true"]) {
+  border-color:var(--accent);
+  background:var(--active);
+}
+#mode .button:is([data-value="epa"],[data-value="geral"],[data-value="ajuste"])[aria-pressed="true"] {
+  box-shadow:inset 2px 0 var(--accent);
+}
 :root {--prof-obs:#155d96;--prof-base:#bd4b27;--prof-adjusted:#207851}
 :root[data-theme="dark"] {--prof-obs:#8dccff;--prof-base:#ffac83;--prof-adjusted:#8dddaf}
 .profile-controls {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
