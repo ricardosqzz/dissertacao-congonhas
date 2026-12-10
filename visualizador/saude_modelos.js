@@ -77,8 +77,9 @@ function fittedMonthly(pane, data, phase) {
   const field=phase==="ajuste"?"ajustado":"estimado";
   const candidate=data.monthly.filter(r=>r.phase===phase&&r.model===model);
   const reference=data.monthly.filter(r=>r.phase===phase&&r.model==="GLM_Poisson");
-  const first=phase==="ajuste"?2019:2022;
-  const length=12*(2025-first);
+  const first=phase==="ajuste"?2018:2022;
+  const last=2025;
+  const length=12*(last-first+1);
   const key=month=>(Number(month.slice(0,4))-first)*12+Number(month.slice(-2))-1;
   const fitting=new Map(candidate.map(r=>[key(r.month),r]));
   const actual=new Map(reference.map(r=>[key(r.month),r]));
@@ -94,7 +95,7 @@ function fittedMonthly(pane, data, phase) {
   const max=Math.max(1,...[...observed,...adjusted,...warnings].map(p=>p.value??0));
   const roof=Math.ceil(max*2)/2;
   const points=Array.from({length:5},(_,i)=>i*roof/4);
-  const axis=Array.from({length:2025-first},(_,i)=>[i*12,String(first+i)]);
+  const axis=Array.from({length:last-first+1},(_,i)=>[i*12,String(first+i)]);
   if (phase==="validacao" && !adjusted.some(p=>p.value!==null)) {
     pane.append(make("p","A validação desta família teve problemas de convergência. A linha pontilhada mostra somente as estimativas que o algoritmo chegou a produzir.",{class:"model-note"}));
   }
@@ -110,7 +111,8 @@ function fittedMonthly(pane, data, phase) {
 
 const scoreNames={deviance:"Desvio médio de Poisson",mae:"Erro absoluto médio"};
 function modelValidation(pane, data) {
-  const score=modelState.metric, names=Object.keys(familyNames), years=[2022,2023,2024];
+  const score=modelState.metric, names=Object.keys(familyNames);
+  const years=[...new Set(data.validation.map(row=>row.year))].sort();
   const values=data.validation.filter(r=>r.stable).map(r=>r[score]);
   const lo=Math.floor(Math.min(...values)*20)/20, hi=Math.ceil(Math.max(...values)*20)/20;
   const compare=names.map((name,i)=>({
@@ -122,7 +124,7 @@ function modelValidation(pane, data) {
   }));
   pane.append(make("h3",scoreNames[score]+" por ano de teste"),
     modelChart({title:scoreNames[score],description:"Ajustes estáveis em cada ano reservado. Valores menores indicam menor erro.",
-      series:compare,ticks:years.map((year,i)=>[i,String(year)]),xMax:2,yMin:lo-.01,yMax:hi+.01,
+      series:compare,ticks:years.map((year,i)=>[i,String(year)]),xMax:years.length-1,yMin:lo-.01,yMax:hi+.01,
       yTicks:Array.from({length:5},(_,j)=>lo+(hi-lo)*j/4),precision:2,
     }));
   const matrix=names.map(name=>[
@@ -170,7 +172,7 @@ function renderHealthModels(pane) {
                    modelPicker("Modelo na série mensal","family",familyNames,pane));
   if(validating) selection.append(modelPicker("Medida de erro","metric",scoreNames,pane));
   pane.append(make("p",validating
-    ?"Avaliação retrospectiva de 2022 a 2024, com poluição e meteorologia observadas nos dias de teste."
+    ?"Avaliação retrospectiva de 2022 a 2025, com poluição e meteorologia observadas nos dias de teste. O SIM de 2025 é preliminar."
     :"Causas não externas entre residentes. Os quatro modelos usam os mesmos dias para cada poluente, com a exposição do dia e do anterior.",{class:"meta"}),
     selection);
   const data=all[modelState.pollutant];

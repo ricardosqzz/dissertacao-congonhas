@@ -1,39 +1,29 @@
-# Série temporal de mortalidade e material particulado
+# Série temporal de mortalidade em Congonhas, 2018–2025
 
-## Dados e reprodução
+## 1. Obtenção dos dados
 
-- [SIM/DATASUS](https://dadosabertos.saude.gov.br/dataset/sim), Mortalidade Geral, arquivos nacionais anuais em CSV compactado de 2019 a 2024. Salvar cada arquivo como SIM_AAAA.zip. O código seleciona o município de residência 3118007 (ou o código de seis dígitos 311800), óbitos não fetais, data de ocorrência e causa básica. São desfechos as causas não externas (A–R e U) e o conjunto circulatório e respiratório (I e J).
-- Monitoramento observado. O CSV diário contém data, identificador da estação, poluente, concentração e validade do dia. Utiliza Basílica, Lobo Leite e Matriz, com ajuste do nível de cada estação por dias comuns e média diária de pelo menos duas estações. A temperatura e a umidade relativas provêm da série horária previamente tratada da estação Casa de Pedra, com Lobo Leite como alternativa. As lacunas são preservadas.
-- O código fica em `codigo/avaliar_mortalidade_particulas.py`. Caminhos do projeto podem ser configurados no arquivo habitual ou por `--sim-dir`, `--exposicao`, `--meteorologia` e `--saida`. O arquivo meteorológico é o cache consolidado de `codigo/monitoramento_mma.py`, com `datetime`, `station_id`, `T` e `UR`. O argumento `--serie-local` prepara a série ligada para auditoria interna.
-- Dependências do módulo em `codigo/requirements-saude.txt`. O script gera a tabela de modelos, a síntese anual, a figura vetorial e a auditoria com as assinaturas das entradas. O visualizador recebe somente tabelas agregadas e a figura.
+O primeiro módulo de Silva apresenta o EasySUS, que extrai dados hospitalares do SIH/SUS. A versão 1.0.0 tem acesso restrito no Zenodo. Para o desfecho de mortalidade usaram-se os arquivos nacionais de mortalidade geral do SIM/DATASUS, baixados diretamente da fonte oficial e guardados localmente como SIM_AAAA.zip. A seleção usou município de residência 311800 ou 3118007, óbitos não fetais, data de ocorrência e causa básica. Os registros preliminares de 2025 entraram no ajuste principal e foram retirados em uma sensibilidade. [Módulo de obtenção](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson0) · [EasySUS](https://zenodo.org/records/22919968) · [SIM/DATASUS](https://dadosabertos.saude.gov.br/dataset/sim)
 
-```bash
-python -m pip install -r codigo/requirements-saude.txt
-python codigo/avaliar_mortalidade_particulas.py --sim-dir DIRETORIO_SIM --exposicao SERIE_DIARIA_REDE.csv --meteorologia HORAS_REDE.pkl.gz --saida DIRETORIO_DE_RESULTADOS
-```
+## 2. Exploração e cobertura
 
-## Especificação e leitura
+A série é diária, com 2.922 datas. Um dia sem óbito elegível recebe contagem zero. Um dia sem exposição ou meteorologia permanece com lacuna. Para o particulado, verificaram-se pelo menos 16 médias horárias válidas no dia e pelo menos metade dos dias válidos em cada quadrimestre para representar o ano de uma estação. A exposição municipal de análise combina pelo menos duas entre Basílica, Lobo Leite e Matriz, com diferenças de nível calibradas no período até 2021. Foi usada a média do dia corrente e do anterior. Temperatura e umidade de Casa de Pedra entram como média do dia e dos três dias antecedentes. Os anos reservados para validação são 2022–2025. [Módulo de exploração](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson1) · [Guia do MMA, seção 6.4 e Quadro 16](https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/guia-tecnico-monitoramento-avaliacao-qualidade-do-ar-2026.pdf)
 
-A regressão de Poisson com ligação log usa ajuste de dispersão por Pearson com piso de um. A exposição de referência é a média do poluente no dia do óbito e no anterior, expressa por incremento de 10 µg/m³. A tendência e a sazonalidade são controladas por splines cúbicos naturais de seis graus de liberdade por ano, além do ajuste por dia da semana. As curvas para temperatura e umidade usam as médias do dia de ocorrência e dos três dias anteriores. Cada poluente é ajustado separadamente.
+## 3. Estatística descritiva
 
-A tabela de resultados contém a razão de risco (RR), seus intervalos de confiança de 95%, o número de dias e de óbitos no ajuste, a dispersão de Pearson, a proporção de zeros observada e esperada pelo modelo Poisson e a autocorrelação residual de um e sete dias. Para os GLMs, inclui também intervalos robustos via covariância HAC de calendário, com ponderação de Bartlett até sete dias. Os testes examinam tendências temporais com quatro e oito graus de liberdade por ano, três janelas de exposição, mesmas datas para a comparação de janelas, estações e exclusão de 2020–2022. O Poisson condicional compara dias do mesmo dia da semana no mesmo mês e ano e constitui uma checagem independente da suavização temporal.
+Os produtos mostram número de dados válidos e ausentes, média, desvio-padrão, variância, mediana, quartis, P98, extremos e proporção de zeros para o calendário e para as amostras de cada poluente. No calendário, ocorreram 2.660 óbitos por causas não externas e 1.095 por causas circulatórias e respiratórias. As amostras de regressão tiveram 2.351 dias para MP₁₀ e 2.205 para MP₂,₅. [Módulo descritivo](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson2) · [Estatística descritiva](Saude_estatistica_descritiva.csv) · [Contagens anuais](mortalidade_serie_resumo_anual.csv)
 
-No ajuste principal por causas não externas, o RR foi 1,031 (IC 95% 0,975–1,091) para MP10 e 1,050 (0,905–1,218) para MP2,5. Os intervalos incluem 1 para ambos. A sensibilidade de MP2,5 à janela de exposição reforça o uso exploratório da estimativa local. A análise de curto prazo permanece separada dos cenários crônicos da Resolução Conama nº 506/2024.
+## 4. Visualização
 
-## Referências metodológicas
+A figura exploratória separa totais mensais de mortalidade, concentração média e dias que entraram no modelo. A média mensal de concentração só é exibida com dois terços dos dias válidos. Histogramas e boxplots descrevem a distribuição dos dias analisados, e as séries observadas e ajustadas usam o mesmo suporte em cada poluente. [Módulo de visualização](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson3) · [Exploração](Saude_exploracao_2018_2025.pdf) · [Série de ajuste](Diagnostico_serie_historica.pdf)
 
-- Silva, I. [Modelos de regressão: do GLM ao GAM](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson5). Material didático.
-- Bhaskaran et al. (2013). [Time series regression studies in environmental epidemiology](https://doi.org/10.1093/ije/dyt092).
-- Armstrong, Gasparrini e Tobias (2014). [Conditional Poisson models](https://doi.org/10.1186/1471-2288-14-122).
-- Gasparrini, Armstrong e Kenward (2010). [Distributed lag non-linear models](https://doi.org/10.1002/sim.3940).
-- Gouveia e Fletcher (2000). [Time series analysis of air pollution and mortality](https://doi.org/10.1136/jech.54.10.750).
-- Liu et al. (2019). [Ambient particulate air pollution and daily mortality in 652 cities](https://doi.org/10.1056/NEJMoa1817364).
-- Wood (2017). [Generalized additive models: an introduction with R](https://doi.org/10.1201/9781315370279).
-- Rigby e Stasinopoulos (2005). [Generalized additive models for location, scale and shape](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
-- Dominici, Samet e Zeger (2000). [Combining evidence on air pollution and daily mortality from the 20 largest US cities](https://doi.org/10.1111/1467-985X.00170).
+## 5. Dados de contagem
 
-## Diagnósticos da regressão e validação
+No desfecho principal, média e variância diárias foram 0,91 e 0,93 no calendário completo. O Poisson reproduziu aproximadamente a proporção de dias com contagem zero. Foram avaliados Q–Q com resíduos quantílicos aleatorizados, autocorrelação pelo calendário, resíduos por valor ajustado e influência. A remoção temporária do 1% dos dias mais influentes reduziu o sinal para ambos os poluentes. As medidas são diagnósticas, e a remoção não foi usada para declarar observações inválidas. [Módulo de contagens](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson4) · [Resíduos](Diagnostico_residuos.pdf) · [Distribuições](Diagnostico_distribuicoes.pdf) · [Dunn e Smyth (1996)](https://doi.org/10.1080/10618600.1996.10474708)
 
-Execute `python codigo/diagnosticar_mortalidade_particulas.py --serie SERIE_DIARIA_LOCAL.csv --saida DIRETORIO_DIAGNOSTICOS` após gerar a série ligada com `avaliar_mortalidade_particulas.py --serie-local`. O script reaproveita o ajuste de referência. O Q–Q usa resíduos quantílicos aleatorizados e faixas pontuais de 95% de 199 simulações de Poisson com reestimação. A autocorrelação dos resíduos de Pearson usa os dias reais do calendário. Os gráficos incluem resíduos por faixa de valor ajustado, série histórica mensal no suporte dos modelos, frequências das contagens, histogramas e boxplots de exposição. A comparação com e sem MP nos anos reservados de 2022 a 2024 usa os mesmos dias de teste. Os resultados indicam ajuste global aceitável da distribuição de contagem e ganho preditivo pequeno e inconsistente. O uso é exploratório, com atenção à instabilidade das estimativas ao retirar o 1% de dias mais influentes.
+## 6. Regressão e validação
 
-- Dunn e Smyth (1996). [Randomized quantile residuals](https://doi.org/10.1080/10618600.1996.10474708).
+O GLM Poisson de referência controlou tendência temporal, dia da semana, temperatura e umidade. O incremento de exposição foi de 10 µg/m³. No desfecho principal, os RR foram 1,063 (IC 95% robusto de 1,014 a 1,114) para MP₁₀ e 1,077 (0,945 a 1,226) para MP₂,₅. Excluindo 2025, os intervalos de ambos incluíram 1. A comparação complementar incluiu GLM e GAM com Poisson e binomial negativa. O GAM Poisson teve menor AIC, com ganho variável na validação temporal. Foram usados os mesmos dias e os anos de treino precederam cada ano de teste. [Módulo de regressão](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson5) · [Associação e sensibilidades](regressao_mortalidade.csv) · [Validação das famílias](Comparacao_modelos_validacao.csv)
+
+## 7. Leitura epidemiológica e referências
+
+Os cenários de Andreão estimam benefícios condicionais sob as cinco metas da Conama. A regressão local mede associação de curto prazo e informa sua sensibilidade a escolhas analíticas. A discussão compara as duas escalas e considera como sazonalidade, composição da rede, disponibilidade de covariáveis e dias influentes limitam a interpretação. A reprodução usa os scripts de ajuste, diagnóstico e exploração no repositório. As tabelas disponibilizadas são agregadas, e a série diária ligada permanece no projeto local. [Referências de Silva](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=referencias) · [Bhaskaran et al. (2013)](https://doi.org/10.1093/ije/dyt092) · [Wood (2011)](https://doi.org/10.1111/j.1467-9868.2010.00749.x) · [Liu et al. (2019)](https://doi.org/10.1056/NEJMoa1817364) · [Cenários de Andreão](Protocolo_Andreao_Conama.md)

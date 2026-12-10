@@ -22,6 +22,8 @@ Joanna Badach; Dimitri Voordeckers; Lucyna Nyka; Maarten Van Acker (2020). A fra
 
 Brazil (2024). Resolução Conama nº 506, de 5 de julho de 2024. Diário Oficial da União.
 
+Ministry of the Environment and Climate Change (MMA, 2026). *Guia Técnico para o Monitoramento e Avaliação da Qualidade do Ar*, atualização 2026. Brasília. [Official edition](https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/guia-tecnico-monitoramento-avaliacao-qualidade-do-ar-2026.pdf).
+
 QualityAmb and DESA UFMG (2025). Inventário de Emissões Atmosféricas da Região de Congonhas, ano-base 2023. Municipal project input.
 
 

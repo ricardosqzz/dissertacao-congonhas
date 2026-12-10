@@ -24,6 +24,7 @@ import statsmodels.api as sm
 from caminhos_congonhas import caminho
 
 NETWORK = ("basilica", "lobo-leite", "matriz")
+CALIBRATION_END = 2021
 POLLS = ("PM10", "PM25")
 ENDPOINTS = ("nao_externas", "cardiorrespiratorias")
 URL = "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SIM/csv/Mortalidade_Geral_{}_csv.zip"
@@ -34,9 +35,11 @@ LABELS = {
     "lag_0": "Exposição no próprio dia",
     "lag_0_3": "Média de 0–3 dias",
     "rede_completa": "Somente dias com as três estações",
+    "rede_fixa": "Lobo Leite e Matriz nos mesmos dias",
     "lobo_leite": "Exposição em Lobo Leite",
     "met_lobo_leite": "Meteorologia de Lobo Leite",
     "fora_2020_2022": "Exclusão de 2020–2022",
+    "sem_2025": "Exclusão de 2025 (SIM preliminar)",
     "estratos": "Poisson condicional · mês e dia da semana",
 }
 
@@ -100,7 +103,7 @@ def exposures(path, calendar):
         panel = raw[raw.pollutant.eq(pol)].pivot(index="date", columns="station_id", values="value")
         panel = panel.reindex(index=calendar, columns=NETWORK)
         count = panel.notna().sum(axis=1)
-        overlap = panel[count.eq(len(NETWORK))]
+        overlap = panel[count.eq(len(NETWORK)) & (panel.index.year <= CALIBRATION_END)]
         if len(overlap) < 30:
             raise ValueError(f"Amostra comum insuficiente para harmonizar as estações: {pol}")
         bias = overlap.mean() - overlap.mean().mean()
@@ -110,6 +113,7 @@ def exposures(path, calendar):
         result[f"{pol}_lag01"] = lag(composite, 2)
         result[f"{pol}_lag03"] = lag(composite, 4)
         result[f"{pol}_completa"] = lag(panel.mean(axis=1).where(count.eq(len(NETWORK))),2)
+        result[f"{pol}_fixa"] = lag(panel[["lobo-leite", "matriz"]].mean(axis=1, skipna=False), 2)
         result[f"{pol}_lobo"] = lag(panel["lobo-leite"],2)
     return result
 
@@ -232,8 +236,8 @@ def run_models(frame):
         ("primario","lag01",6,""), ("tempo_4","lag01",4,""), ("tempo_8","lag01",8,""),
         ("lag_0","ref",6,""), ("lag_0_3","lag03",6,""),
         ("lag01_em_dias_lag03","lag01",6,""), ("rede_completa","completa",6,""),
-        ("lobo_leite","lobo",6,""), ("met_lobo_leite","lag01",6,"_ll"),
-        ("fora_2020_2022","lag01",6,""), ("estratos","lag01",6,"")
+        ("rede_fixa","fixa",6,""), ("lobo_leite","lobo",6,""), ("met_lobo_leite","lag01",6,"_ll"),
+        ("fora_2020_2022","lag01",6,""), ("sem_2025","lag01",6,""), ("estratos","lag01",6,"")
     ]
     for pol in POLLS:
         for endpoint in ENDPOINTS:
@@ -246,6 +250,8 @@ def run_models(frame):
                     s = s[s[f"{pol}_lag03"].notna()]
                 if version=="fora_2020_2022":
                     s = s[~s.index.year.isin([2020,2021,2022])]
+                if version=="sem_2025":
+                    s = s[s.index.year != 2025]
                 fit = conditional(s,endpoint) if version=="estratos" else quasi(s,endpoint,df)
                 models.append(dict(poluente=pol,desfecho=endpoint,modelo=version,**summary(fit)))
                 print(pol,endpoint,version,round(fit["rr"],5),flush=True)
@@ -256,7 +262,7 @@ def run_models(frame):
 def figure(results, target):
     plt.rcParams.update({"font.family":"DejaVu Sans","axes.spines.top":False,"axes.spines.right":False,
                          "axes.labelcolor":"#273e39","text.color":"#273e39"})
-    fig, axes = plt.subplots(1,2,figsize=(12,5.25),sharey=True,sharex=True)
+    fig, axes = plt.subplots(1,2,figsize=(12,6.2),sharey=True,sharex=True)
     fig.subplots_adjust(left=.32,right=.97,bottom=.18,top=.85,wspace=.16)
     for ax, pol, label in zip(axes,POLLS,("MP₁₀","MP₂,₅"),strict=True):
         subset=results[(results.poluente==pol) & (results.desfecho==ENDPOINTS[0])].set_index("modelo")
@@ -283,12 +289,15 @@ def main():
     parser.add_argument("--sim-dir",type=Path,default=caminho("saude/datasus_sim"))
     parser.add_argument("--exposicao",type=Path,default=caminho("output/10_avaliacao_rede/series_diarias_estacoes.csv"))
     parser.add_argument("--meteorologia",type=Path,default=caminho("cache/monitoramento_mma/horas.pkl.gz"))
-    parser.add_argument("--saida",type=Path,default=caminho("output/16_revisao_pos_banca/avaliacao_sanitaria/serie_temporal"))
+    parser.add_argument("--saida",type=Path,default=caminho("output/16_revisao_pos_banca/avaliacao_sanitaria/serie_temporal_2018_2025"))
+    parser.add_argument("--inicio",type=int,default=2018)
+    parser.add_argument("--fim",type=int,default=2025)
     parser.add_argument("--serie-local",action="store_true",help="Grava a série de datas apenas no projeto local")
     args=parser.parse_args()
-    calendar=pd.date_range("2019-01-01","2024-12-31",name="data")
-    mortality,audit=read_sim(args.sim_dir,range(2019,2025),calendar)
-    frame=mortality.join(exposures(args.exposicao,calendar)).join(meteorology(args.meteorologia,calendar))
+    calendar=pd.date_range(f"{args.inicio}-01-01",f"{args.fim}-12-31",name="data")
+    mortality,audit=read_sim(args.sim_dir,range(args.inicio,args.fim+1),calendar)
+    spinup=pd.date_range(calendar[0]-pd.Timedelta(days=3),calendar[-1],name="data")
+    frame=mortality.join(exposures(args.exposicao,spinup)).join(meteorology(args.meteorologia,spinup))
     frame=frame.assign(tempo=(frame.index-calendar[0]).days,dia_semana=frame.index.dayofweek)
     results=run_models(frame)
     args.saida.mkdir(parents=True,exist_ok=True)
@@ -302,8 +311,9 @@ def main():
     if args.serie_local:
         frame.to_csv(args.saida/"serie_diaria_APENAS_LOCAL.csv")
     figure(results,args.saida)
-    metadata={"periodo":["2019-01-01","2024-12-31"],"dias_calendario":len(calendar),"SIM":audit,
-              "estacoes_exposicao":NETWORK,"estacao_meteorologica":"Casa de Pedra","statsmodels":statsmodels.__version__,
+    metadata={"periodo":[str(calendar[0].date()),str(calendar[-1].date())],"dias_calendario":len(calendar),"SIM":audit,
+              "estacoes_exposicao":NETWORK,"calibracao_rede_ate":CALIBRATION_END,
+              "estacao_meteorologica":"Casa de Pedra","statsmodels":statsmodels.__version__,
               "controle":"6 graus de liberdade por ano, dia da semana, temperatura e umidade em lag 0–3",
               "rr_incremento_ug_m3":10,"desfecho_principal":ENDPOINTS[0],"software": "Python/statsmodels; patsy; scipy"}
     for field, path in [("exposicao",args.exposicao),("meteorologia",args.meteorologia)]:

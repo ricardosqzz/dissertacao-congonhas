@@ -29,6 +29,9 @@ TABLE_NAMES = (
     "Comparacao_modelos_ajuste.csv", "Comparacao_modelos_validacao.csv", "Comparacao_modelos_GAM_diagnostico.csv",
     "Comparacao_modelos_series_mensais.csv",
     "resumo_diagnosticos.csv", "validacao_temporal.csv",
+    "Saude_estatistica_descritiva.csv", "Saude_exploratoria_mensal.csv",
+    "Monitoramento_quadrimestres_2018_2025.csv", "Triagem_Quadro_Conama_518.csv",
+    *(f"{stem}.{ext}" for stem in ("Saude_exploracao_2018_2025", "Andreao_etapas_Conama") for ext in ("webp", "pdf")),
     "Fracao_conama_cobertura_4km.csv", "Fatores_ajuste.csv", "Validacao_ajuste.csv",
     "Nota_ajuste_horario.md",
     *(f"Conama_anual_{stage}.pdf" for stage in STAGES),
@@ -53,7 +56,8 @@ def health_models():
         select = [row for row in fit if row["poluente"] == pollutant]
         verify = [row for row in validation if row["poluente"] == pollutant]
         series = [row for row in month if row["poluente"] == pollutant]
-        assert len(select) == 4 and len(verify) == 12 and all(int(row["dias"]) >= 15 for row in series)
+        assert len(select) == 4 and {int(row["ano_teste"]) for row in verify} == set(range(2022, 2026))
+        assert len(verify) == 16 and all(int(row["dias"]) >= 15 for row in series)
         overview[pollutant] = {
             "fit": [{"model":row["modelo"],"stable":row["estavel"]=="TRUE","days":int(row["dias"]),
                      "aic":number(row,"aic"),"rr":number(row,"rr"),"lo":number(row,"ic95_inf"),
@@ -109,7 +113,7 @@ def public_results():
     epidemiology = [
         {"pollutant": r["poluente"], "endpoint": r["desfecho"], "days": int(r["dias"]),
          "events": int(r["obitos"]), "rr": float(r["rr"]),
-         "lo": float(r["ic95_inf"]), "hi": float(r["ic95_sup"])}
+         "lo": float(r["ic95_hac_inf"]), "hi": float(r["ic95_hac_sup"])}
         for r in main
     ]
     scenarios = csv_rows("Cenarios_Andreao_Conama.csv")
@@ -127,8 +131,16 @@ def public_results():
                                     area=sum(float(r["area_elegivel_km2"]) for r in selected),
                                     max=max(float(r["fracao_pct"]) for r in selected)))
     adjustment = json.loads((TABLES/"Perfis_ajuste.json").read_text("utf8"))
+    health_years = csv_rows("mortalidade_serie_resumo_anual.csv")
+    assert [int(row["ano"]) for row in health_years] == list(range(2018, 2026))
+    descriptive = [r for r in csv_rows("Saude_estatistica_descritiva.csv") if r["amostra"] == "Calendário"]
+    episodes = defaultdict(Counter)
+    for row in csv_rows("Triagem_Quadro_Conama_518.csv"):
+        key = row["poluente"], row["nivel"], int(row["limite_ug_m3"])
+        episodes[key].update(exceed=int(row["dias_acima"]), valid=int(row["dias_validos"]))
     return dict(healthModels=health_models(),healthMaps=health_maps,adjustment=adjustment,management=management, roles=ROLES, annual=annual, daily=daily, mortality=mortality, benefits=benefits,
-                epidemiology=epidemiology,
+                epidemiology=epidemiology, healthYears=health_years, healthDescriptive=descriptive,
+                episodes=[dict(pol=p, level=l, limit=v, **counts) for (p,l,v), counts in episodes.items()],
                 validation=[{"pollutant": r["poluente"], "year": r["ano_teste"],
                              "days": int(r["dias_teste"]), "delta": float(r["delta_dev_pct"])}
                             for r in csv_rows("validacao_temporal.csv")])

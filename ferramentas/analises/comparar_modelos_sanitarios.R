@@ -3,7 +3,7 @@
 # Saídas: ajuste dos modelos, validação por ano e diagnóstico da base dos GAMs.
 args <- commandArgs(trailingOnly = TRUE)
 root <- Sys.getenv("CONGONHAS_ROOT", "E:/projeto")
-folder <- file.path(root, "output/16_revisao_pos_banca/avaliacao_sanitaria/serie_temporal")
+folder <- file.path(root, "output/16_revisao_pos_banca/avaliacao_sanitaria/serie_temporal_2018_2025")
 input <- if (length(args) > 0) args[1] else file.path(folder, "serie_diaria_APENAS_LOCAL.csv")
 output <- if (length(args) > 1) args[2] else folder
 dir.create(output, recursive = TRUE, showWarnings = FALSE)
@@ -22,7 +22,10 @@ for (k in 1:2) {
   source[[paste0("seno", k)]] <- sin(2*pi*k*source$anos)
   source[[paste0("cosseno", k)]] <- cos(2*pi*k*source$anos)
 }
-stopifnot(!anyDuplicated(source$data), setequal(2019:2024, unique(source$ano)))
+years <- sort(unique(source$ano))
+stopifnot(!anyDuplicated(source$data), length(years) >= 4L,
+          identical(years, seq.int(min(years), max(years))))
+test_years <- years[years >= 2022L]
 fixed <- nao_externas ~ expo + anos + seno1 + cosseno1 + seno2 + cosseno2 +
   dia_semana + ns(temperatura, df=4) + ns(umidade, df=3)
 smooth <- nao_externas ~ expo + anos + dia_semana + s(ciclo, bs="cc", k=8) +
@@ -80,7 +83,7 @@ for (poll in c("PM10", "PM25")) {
   data <- source
   data$expo <- data[[paste0(poll,"_lag01")]]/10
   data <- data[complete.cases(data[c("nao_externas","expo","temperatura","umidade","dia_semana")]),]
-  stopifnot(nrow(data)==if (poll=="PM10") 1789L else 1750L)
+  stopifnot(nrow(data)>0, all(test_years %in% data$ano))
   for (name in names(fitters)) {
     full <- fitter(data,name)
     m <- full$fit
@@ -107,7 +110,7 @@ for (poll in c("PM10", "PM25")) {
         aic=NA,alpha=full$alpha,phi_pearson_ref_poisson=NA,zeros_esperados_pct=NA,
         estavel=FALSE,avisos=full$warnings)
     }
-    for (year in 2022:2024) {
+    for (year in test_years) {
       train <- data[data$ano<year,]
       test <- data[data$ano==year,]
       trial <- fitter(train,name)

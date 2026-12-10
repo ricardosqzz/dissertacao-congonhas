@@ -18,7 +18,7 @@ from scipy.stats import norm, poisson
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
-OUT = "output/16_revisao_pos_banca/avaliacao_sanitaria/serie_temporal"
+OUT = "output/16_revisao_pos_banca/avaliacao_sanitaria/serie_temporal_2018_2025"
 COLORS = {"PM10":"#19736b","PM25":"#9b4763"}
 LABELS = {"PM10":"MP₁₀","PM25":"MP₂,₅"}
 RESPONSE = "nao_externas"
@@ -107,7 +107,7 @@ def forecast_checks(data, poll):
     base=f"{RESPONSE} ~ anos+seno1+cosseno1+seno2+cosseno2+C(dia_semana)"
     base+=" + cr(temp,df=4,constraints='center') + cr(ur,df=3,constraints='center')"
     rows=[]
-    for year in (2022,2023,2024):
+    for year in sorted(set(x.index.year) & set(range(2022, int(x.index.year.max())+1))):
         train=x[x.index.year<year]
         test=x[x.index.year==year]
         obs=test[RESPONSE].to_numpy()
@@ -139,8 +139,8 @@ def save(fig, output, stem):
     plt.close(fig)
 
 
-def assumptions(results, out):
-    fig, axes=sheet("Resíduos e dependência no tempo","Óbitos por causas não externas · modelos de referência de 2019 a 2024",n=3,height=10.9)
+def assumptions(results, out, period):
+    fig, axes=sheet("Resíduos e dependência no tempo",f"Óbitos por causas não externas · modelos de referência de {period}",n=3,height=10.9)
     for i,(p,d) in enumerate(results.items()):
         c=COLORS[p]
         ax=axes[0,i]
@@ -231,7 +231,7 @@ def validation_chart(rows,out):
         ax.bar(d.ano_teste+(-.18 if i==0 else .18),d.delta_dev_pct,width=.33,color=COLORS[p],label=LABELS[p],zorder=3)
     ax.axhline(0,color="#4e5d57",lw=1)
     ax.set(title="O material particulado melhora a previsão dentro de cada ano reservado?",
-           xlabel="Ano reservado para teste",ylabel="Mudança no desvio médio de Poisson (%)",xticks=[2022,2023,2024])
+           xlabel="Ano reservado para teste",ylabel="Mudança no desvio médio de Poisson (%)",xticks=sorted(rows.ano_teste.unique()))
     ax.legend(frameon=False,ncol=2)
     ax.grid(axis="y",color="#e1e9e6",zorder=0)
     save(fig,out,"Diagnostico_validacao_temporal")
@@ -257,7 +257,7 @@ def main():
     plt.rcParams.update({"font.family":"DejaVu Sans","axes.spines.top":False,"axes.spines.right":False,
                          "axes.labelcolor":"#253633","axes.titlesize":11,
                          "axes.grid":True,"grid.alpha":.24,"axes.axisbelow":True})
-    assumptions(results,out)
+    assumptions(results,out,f"{frame.index.year.min()} a {frame.index.year.max()}")
     history(results,out)
     distributions(results,out)
     val=pd.DataFrame(validation)

@@ -19,7 +19,7 @@
 # Campos/chaves gerados em r: n_valid_hourly, n_valid_hourly_historical.
 # CÓDIGO DO PROCESSAMENTO
 
-"""Leitura da rede regional e representatividade MMA 2020, Quadro 7.
+"""Leitura da rede regional e representatividade MMA 2026, Quadro 16.
 
 Dias: pelo menos 16 horas únicas. Ano: pelo menos 50% dos dias em CADA
 quadrimestre do calendário completo. Ausências não são convertidas em zero.

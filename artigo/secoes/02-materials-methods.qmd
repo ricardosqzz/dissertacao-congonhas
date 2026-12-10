@@ -4,7 +4,7 @@
 
 The case study comprises the 311 zoning records used by the Congonhas project and their combined municipal footprint, approximately 304.07 km². The existing dispersion scenario includes a regional inventory and sources outside the municipal boundary. Modelled concentrations therefore represent received contributions from the included regional sources rather than only emissions assigned to Congonhas. Inventory year 2023 was applied to meteorological years 2021–2023; these are not three independently reconstructed annual inventories.
 
-The monitoring network provides observations from seven PM~10~ stations and four PM~2.5~ stations. The previously developed monitoring–modelling integration is retained as a screening baseline. Its temporal coverage, spatial eligibility and benchmark comparisons are not replaced by the relative classes introduced here. Observed–modelled comparisons use overlapping periods where available, and the convention linking observation timestamps to the meteorological time base remains under documentary verification.
+The paired comparisons use seven PM~10~ stations and four PM~2.5~ stations. For continuous measurements, daily means require at least 16 valid hourly means and annual representativeness requires valid daily means for at least half of each four-month block, as specified in the 2026 Brazilian technical guide (MMA, 2026). The relative classes and the initial monitoring–modelling screen retain separate temporal and spatial support. Observed–modelled comparisons use overlapping periods, and the observation time convention is still being verified against station records.
 
 ## Concentration indicators and spatial support
 

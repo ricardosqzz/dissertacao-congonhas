@@ -50,7 +50,8 @@ const objectives = [
     reading:"Use os cenários Conama para avaliar benefícios potenciais segundo riscos publicados. Consulte a série temporal e a comparação de modelos para entender o que os dados locais de mortalidade permitem concluir.",
     entry:["saude","conama","Andreao"],
     links:[
-      ["Cenários Conama","saude","conama","Andreao"],
+      ["Andreão por etapa","saude","conama","Andreao"],
+      ["Dados e exploração","saude","resumo","Exploracao"],
       ["Série temporal","saude","serie","GLM"],
       ["Comparação de modelos","saude","modelos","Ajuste_modelos"],
       ["Guia de leitura","saude","modelos","Guia_modelos"],

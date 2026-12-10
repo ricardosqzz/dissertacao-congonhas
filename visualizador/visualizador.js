@@ -85,8 +85,16 @@ function buttons(id, values, caption) {
 }
 
 const sanitaryStages = ["PI-1","PI-2","PI-3","PI-4","PF"];
-const healthProducts = {anual:{"Metas":"Metas anuais e fração evitável"}, "24h":{"Metas_diarias":"Metas diárias por estação"}, resumo:{"SIM":"Mortalidade de residentes"}, conama:{"Andreao":"Estimativas por etapa", ...Object.fromEntries(sanitaryStages.map(s=>["Conama_mapa_"+s,"Mapa · "+s]))}, serie:{"GLM":"Estimativas de associação", residuos:"Resíduos e Q–Q",
-  historico:"Série histórica", distribuicoes:"Histogramas e boxplots", validacao:"Validação da série"}, modelos:{Ajuste_modelos:"Ajuste dos modelos", Validacao_modelos:"Validação por ano", Guia_modelos:"Guia de leitura"}};
+const healthProducts = {
+  conama:{Andreao:"Estimativas por etapa", ...Object.fromEntries(sanitaryStages.map(s=>["Conama_mapa_"+s,"Mapa · "+s]))},
+  resumo:{Exploracao:"Série bruta e cobertura", Descritiva:"Estatística descritiva", SIM:"Contagens anuais"},
+  serie:{distribuicoes:"Histogramas e boxplots", residuos:"Resíduos e Q–Q", historico:"Série ajustada", GLM:"Estimativas de associação", validacao:"Ganho com a exposição"},
+  modelos:{Ajuste_modelos:"Ajuste dos modelos", Validacao_modelos:"Validação por ano", Guia_modelos:"Guia de leitura"},
+  anual:{Metas:"Metas anuais e fração evitável"},
+  "24h":{Metas_diarias:"Metas diárias por estação", Episodios518:"Triagem pela Resolução 518"},
+};
+const healthTabs = {conama:"Andreão · etapas da Conama",resumo:"Dados e exploração",serie:"Contagens e associação",
+  modelos:"Comparar modelos",anual:"Cobertura anual","24h":"Metas diárias e episódios"};
 const managementCaption = "As cores classificam as células de Voronoi. Os limites finos mostram as 311 zonas do Plano Diretor. A prioridade combina Q5 de concentração e densidade a partir de 880 hab/km². A faixa superior de emissão indica controle de fontes e os dois papéis podem coexistir.";
 
 function sync(remember=false) {
@@ -105,7 +113,7 @@ function sync(remember=false) {
   const products = hourly ? ["Perfis_horarios"] : health ? Object.keys(healthProducts[state.period]) : [...new Set(available.map(x => x.product))];
   if (!products.includes(state.product)) state.product = products[0];
   buttons("mode",["epa","geral","ajuste"],value => modes[value]);
-  buttons("period",periods,value => hourly ? pollutants[value] : health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama", modelos:"Comparar modelos"}[value]) : (periodButtons[value] || periodNames[value] || value));
+  buttons("period",periods,value => hourly ? pollutants[value] : health ? healthTabs[value] : (periodButtons[value] || periodNames[value] || value));
   $("periodControl").hidden = periods.length === 1;
   $("productControl").hidden = hourly || (health && products.length === 1);
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
@@ -186,6 +194,8 @@ function management() {
 
 function healthBenefits(pane) {
   pane.append(make("p","Cenários de mortalidade com linha de base de 2024. A média anual observada de 2023–2025 foi aplicada nas zonas cobertas. A avaliação de 24 h soma benefícios apenas em pares diários elegíveis de 2024.",{class:"meta"}));
+  pane.append(make("img",undefined,{src:"dados/Andreao_etapas_Conama.webp",class:"health-chart",
+    alt:"Estimativas de óbitos potencialmente evitáveis em todas as cinco etapas, separadas por duração e poluente."}));
   for (const [duration,title] of [["anual","Exposição de longo prazo · pessoas de 30 anos ou mais"],["24h","Exposição de curto prazo · todas as idades"]]) {
     pane.append(make("h3",title));
     const rows = results.benefits.filter(x=>x.duration===duration).map(r=>[
@@ -195,7 +205,30 @@ function healthBenefits(pane) {
     pane.append(table(["Poluente e etapa","Meta (µg/m³)","Cobertura","Óbitos potencialmente evitáveis","Faixa pelo risco relativo"],rows));
   }
   pane.append(make("p","A cobertura é a população de 30 anos ou mais com exposição atribuída no anual, ou os pares de dias no cenário de 24 h. As estimativas das etapas, dos poluentes e das durações se sobrepõem e devem ser lidas individualmente.",{class:"meta"}));
-  pane.append(files([["Cenários e parâmetros (CSV)","Cenarios_Andreao_Conama.csv"],["Método e fontes dos dados","Protocolo_Andreao_Conama.md"]]));
+  pane.append(files([["Cenários e parâmetros (CSV)","Cenarios_Andreao_Conama.csv"],["Figura (PDF)","Andreao_etapas_Conama.pdf"],
+    ["Método e fontes dos dados","Protocolo_Andreao_Conama.md"]]));
+}
+
+function healthExploration(el) {
+  el.append(make("p","Congonhas, 2018–2025. Óbitos não fetais por residência e data de ocorrência, extraídos do SIM/DATASUS. O arquivo de 2025 é preliminar. O EasySUS trata de internações do SIH/SUS e seu software está com acesso restrito.",{class:"meta"}));
+  if (state.product === "Exploracao") {
+    el.append(make("img",undefined,{src:"dados/Saude_exploracao_2018_2025.webp",class:"health-chart",
+      alt:"Série mensal de mortalidade, médias de concentração e cobertura da amostra dos modelos entre 2018 e 2025."}));
+    el.append(make("p","A faixa bege identifica 2025. As médias de concentração são exibidas com pelo menos dois terços dos dias elegíveis no mês. Lacunas foram mantidas. O painel inferior mostra a cobertura efetiva da regressão.",{class:"meta"}));
+  } else if (state.product === "Descritiva") {
+    const rows=results.healthDescriptive.map(r=>[r.variavel,format(Number(r.n)),format(Number(r.ausentes)),
+      format(Number(r.media),2)+" ± "+format(Number(r.dp),2),format(Number(r.mediana),2),
+      [r.p25,r.p75].map(v=>format(Number(v),2)).join(" a "),format(Number(r.maximo),2)]);
+    el.append(table(["Variável · calendário completo","N","Ausentes","Média ± DP","Mediana","P25 a P75","Máximo"],rows));
+  } else {
+    el.append(table(["Ano","Óbitos não fetais","Causas não externas","Circulatórias/respiratórias","Dias no ajuste MP₁₀","Dias no ajuste MP₂,₅"],
+      results.healthYears.map(r=>[r.ano+(r.ano==="2025"?" (preliminar)":""),
+        ...[r.nao_fetais,r.nao_externas,r.cardiorrespiratorias,r.dias_analise_PM10,r.dias_analise_PM25].map(n=>format(Number(n)))])));
+  }
+  el.append(files([["Estatística descritiva (CSV)","Saude_estatistica_descritiva.csv"],
+    ["Séries mensais (CSV)","Saude_exploratoria_mensal.csv"],["Contagens anuais (CSV)","mortalidade_serie_resumo_anual.csv"],
+    ["Disponibilidade por estação (CSV)","Monitoramento_quadrimestres_2018_2025.csv"],
+    ["Figura exploratória (PDF)","Saude_exploracao_2018_2025.pdf"],["Método e referências","Metodo_serie_temporal.md"]]));
 }
 
 function healthDetails() {
@@ -222,6 +255,15 @@ function healthDetails() {
       [pollutants[pollutant]+" · "+stage,format(standard,1),format(observed),format(reduction),format(fraction,2)]);
     el.append(table(["Poluente e etapa","Meta (µg/m³)","Zonas observadas","Com redução","Fração máx. (%)"],rows));
     el.append(files([["Resumo anual (CSV)","resumo_anual.csv"],["Padrões de referência (CSV)","referencias_conama_506.csv"],["Protocolo DATASUS","Protocolo_DATASUS.md"]]));
+  } else if (state.period === "24h" && state.product === "Episodios518") {
+    const rows=Object.keys(pollutants).flatMap(p=>["Atenção","Alerta","Emergência"].map(level=>{
+      const r=results.episodes.find(x=>x.pol===p && x.level===level);
+      return [pollutants[p]+" · "+r.level,format(r.limit),format(r.valid),format(r.exceed)];
+    }));
+    el.append(make("p","Triagem retrospectiva de 2018 a 2025. A contagem é de dias-estação acima de cada referência de 24 h e é cumulativa entre níveis. A declaração oficial exige as condições do art. 5º, incluindo a previsão para as 24 h seguintes e a elegibilidade espacial da estação.",{class:"meta"}),
+      table(["Poluente e nível","Referência (µg/m³)","Dias-estação válidos","Dias-estação acima"],rows),
+      files([["Por estação e ano (CSV)","Triagem_Quadro_Conama_518.csv"]]),
+      make("a","Resolução Conama nº 518/2026",{href:"https://conama.mma.gov.br/index.php?option=com_sisconama&task=arquivo.download&id=864"}));
   } else if (state.period === "24h") {
     el.append(make("p","Cada linha soma dias-estação acima da meta de 24 h. Um mesmo dia pode aparecer em várias estações. Cada comparação usa as médias diárias válidas." ,{class:"meta"}));
     el.append(table(["Poluente e etapa","Meta (µg/m³)","Estações","Dias-estação válidos","Dias-estação acima"],results.daily.map(row => [pollutants[row.pollutant]+" · "+row.stage,format(row.standard,1),format(row.stations),format(row.valid),format(row.exceed)])));
@@ -231,32 +273,28 @@ function healthDetails() {
       healthDiagnostics(el);
       return;
     }
-    el.append(make("p","Congonhas, 2019–2024. Associação exploratória por aumento de 10 µg/m³ na média observada do dia de ocorrência e do anterior. A regressão considera tendência, sazonalidade, dia da semana, temperatura e umidade.",{class:"meta"}));
+    el.append(make("p","Congonhas, 2018–2025. Associação exploratória por aumento de 10 µg/m³ na média observada do dia de ocorrência e do anterior. A regressão considera tendência, sazonalidade, dia da semana, temperatura e umidade.",{class:"meta"}));
     const endpoints = {nao_externas:"Causas não externas",cardiorrespiratorias:"Circulatórias e respiratórias"};
     const rows = results.epidemiology.map(r => [
       pollutants[r.pollutant]+" · "+endpoints[r.endpoint],format(r.days),format(r.events),
       format(r.rr,3),format(r.lo,3)+" a "+format(r.hi,3),
     ]);
-    el.append(table(["Poluente e desfecho","Dias","Óbitos","RR","IC 95%"],rows));
-    el.append(make("p","Os intervalos incluem RR = 1 em todos os ajustes de referência. O resultado é impreciso para quantificar um efeito municipal ou estimar eventos evitáveis.",{class:"meta"}));
+    el.append(table(["Poluente e desfecho","Dias","Óbitos","RR","IC 95% robusto"],rows));
+    el.append(make("p","Avalie o intervalo de confiança e a estabilidade entre especificações. Ao excluir 2025, os intervalos dos dois poluentes incluem RR = 1. As estimativas locais ficam separadas dos cenários de óbitos evitáveis.",{class:"meta"}));
     el.append(make("img",undefined,{src:"dados/RR_mortalidade_particulas.svg",class:"health-chart",
-      alt:"Razões de risco e intervalos por poluente e especificação. As estimativas variam e os intervalos cruzam a linha de referência no valor um."}));
+      alt:"Razões de risco e intervalos por poluente e especificação, com linha de referência em um."}));
     el.append(files([["Modelos e diagnósticos (CSV)","regressao_mortalidade.csv"],
       ["Contagens anuais (CSV)","mortalidade_serie_resumo_anual.csv"],
       ["Figura (SVG)","RR_mortalidade_particulas.svg"],["Método e referências","Metodo_serie_temporal.md"]]));
-  } else {
-    el.append(make("p","Óbitos não fetais de residentes em Congonhas em 2023, segundo o Sistema de Informações sobre Mortalidade. São contagens basais por idade.",{class:"meta"}));
-    el.append(table(["Faixa etária","Óbitos de residentes"],results.mortality.map(([age,total]) => [age,format(total)])));
-    el.append(files([["Totais por idade (CSV)","SIM_totais_idade.csv"],["Série mensal (CSV)","SIM_serie_mensal.csv"],["Causas agrupadas (CSV)","SIM_contexto_causas.csv"],["Protocolo DATASUS","Protocolo_DATASUS.md"]]));
-  }
+  } else healthExploration(el);
 }
 
 function healthDiagnostics(el) {
   const diagnostic = {
-    residuos: ["Diagnostico_residuos","As faixas do Q–Q e da autocorrelação vêm de simulações da distribuição de Poisson. As maiores autocorrelações absolutas foram 0,056 para MP₁₀ e 0,065 para MP₂,₅."],
+    residuos: ["Diagnostico_residuos","As faixas do Q–Q e da autocorrelação vêm de simulações da distribuição de Poisson. Veja a tabela para a avaliação dos dias influentes e da dependência residual."],
     historico: ["Diagnostico_serie_historica","As médias mensais de óbitos observados e ajustados usam os mesmos dias em cada poluente. O gráfico inferior mostra a exposição usada pelo modelo. Meses com menos de 15 dias estão assinalados."],
     distribuicoes: ["Diagnostico_distribuicoes","O gráfico de frequências compara a contagem observada com a distribuição esperada. Os histogramas e boxplots mostram como variou o material particulado na amostra utilizada."],
-    validacao: ["Diagnostico_validacao_temporal","Cada ano de teste foi avaliado com modelos treinados apenas em anos anteriores. Incluir MP trouxe mudanças pequenas no erro. Em 2024, o desvio aumentou para os dois poluentes. A série não sustenta adotar o modelo como ferramenta de previsão."],
+    validacao: ["Diagnostico_validacao_temporal","Anos de teste de 2022 a 2025, com treino apenas nos anos anteriores. Valores negativos indicam redução do erro ao incluir MP. A melhora foi pequena e variou entre os anos. O SIM de 2025 é preliminar."],
   }[state.product];
   const [asset,caption] = diagnostic;
   el.append(make("p",caption,{class:"meta"}),make("img",undefined,{
@@ -285,7 +323,7 @@ function paintMap() {
 function render(entry,health,hourly) {
   $("status").textContent = "";
   $("figureTitle").textContent = hourly ? "Perfis horários · "+pollutants[state.period] : health ? healthProducts[state.period][state.product] : label(state.product);
-  $("figureSub").textContent = hourly ? "Cenário de ajuste · comparação nas estações" : health ? ("Avaliação sanitária · Congonhas"+(["serie","modelos"].includes(state.period) ? " · Mortalidade de residentes, 2019–2024" : "")) :
+  $("figureSub").textContent = hourly ? "Cenário de ajuste · comparação nas estações" : health ? ("Avaliação sanitária · Congonhas"+(["resumo","serie","modelos"].includes(state.period) ? " · Mortalidade de residentes, 2018–2025" : "")) :
     (state.mode === "direcional" ? "Vento de "+names[dirs.indexOf(state.direction)] : modes[state.mode])+" · "+(periodNames[state.period] || state.period);
   const managed = state.mode === "geral" && state.product === "Regioes_gestao";
   const generalNetwork = state.mode === "geral" && state.product === "Cobertura_prioridades";
