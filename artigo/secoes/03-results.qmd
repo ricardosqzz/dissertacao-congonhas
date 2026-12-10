@@ -6,13 +6,13 @@ The annual receptor quintile cutoffs were 74.74, 108.12, 140.96 and 229.73 µg/m
 
 Figure 1 — Relative annual concentration quintiles for PM~10~ and PM~2.5~
 
-[Insert figure here from ../figuras/Figura_PB1.svg]
+[Figure 1](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB1)
 
 The global Moran statistic was 0.662 for PM~10~ and 0.754 for PM~2.5~, with conditional analysis subsequently locating the patterns. Global permutation pseudo-p-values were 0.001. After false-discovery adjustment, 151 PM~10~ receptors and 126 PM~2.5~ receptors were classified as high–high. Low–low outcomes comprised 109 and 87 receptors, respectively. Most locations remained locally non-significant, a result that should not be read as absence of elevated concentrations. The local maps are presented in Figure 2.
 
 Figure 2 — Local concentration clusters and outliers after false discovery adjustment
 
-[Insert figure here from ../figuras/Figura_PB2.svg]
+[Figure 2](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB2)
 
 ## Dependence on neighbourhood and classification choice
 
@@ -22,7 +22,7 @@ Ward clustering with two groups achieved the highest mean silhouette among the t
 
 Figure 3 — Internal separation of Ward and k means solutions
 
-[Insert figure here from ../figuras/PB7_agrupamentos.svg]
+[Figure 3](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=PB7_agrupamentos)
 
 Neighbourhood choices materially affected the high–high boundaries. Jaccard overlap between the eight- and four-neighbour high–high sets was approximately 0.252 for PM~10~ and 0.333 for PM~2.5~. With twelve neighbours, overlap increased to approximately 0.766 and 0.641. These differences support retaining the sensitivity results beside the reference map. A single neighbourhood should not be selected solely because it produces the most visually coherent pattern.
 
@@ -34,19 +34,19 @@ The four full-data associative emission-density cuts were 0.00055, 0.094, 4.03 a
 
 Figure 4 - Five concentration bands and fitted emission cutoffs
 
-[Insert figure here from ../figuras/PB12_cinco_faixas_emissao.svg]
+[Figure 4](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=PB12_cinco_faixas_emissao)
 
 In PM~2.5~ high–high regions, the area-weighted contribution ratio was approximately 86.1% for Gerdau and 12.3% for Urban Total. Those percentages refer to the selected receiving regions under this scenario; they are neither company-wide emission shares nor estimates of population exposure. The principal contributions for both pollutants are presented in Figure 5.
 
 Figure 5 — Main source group contributions in high high receiving regions
 
-[Insert figure here from ../figuras/PB9_contribuicoes_HH.svg]
+[Figure 5](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=PB9_contribuicoes_HH)
 
 ## Administrative geometry and remaining model scenarios
 
-All 311 zoning identifiers were retained in the translation table. However, 31 records have area below 1 m², including 18 below 0.01 m². These records require verification against the original planning dataset. Their presence explains why preserving the number of identifiers is not sufficient evidence of a well-defined spatial support. The area-fraction fields allow extensive zones to be described by their internal pattern rather than by a single whole-polygon label.
+All 311 zoning identifiers were retained. The Voronoi cells overlap 310 records with positive area. The remaining record is a sub-square-metre cadastral fragment with no area share assigned. The partition covers 304.070 km², of which 303.819 km² lies within the official 2024 municipal boundary (IBGE). The overlap quantifies the boundary discrepancy and the zone fractions retain heterogeneity inside extended planning polygons.
 
-A candidate 500 m Cartesian grid combined with internal zone points and the existing external design contains 2,025 receptors, compared with the current 1,497. It is an input proposal requiring AERMAP and a new model execution. Likewise, the temporal emission alternatives are prepared sensitivity inputs. No improvement in concentration prediction is claimed from either preparation step.
+A 2,025-receptor design with a nominal 500 m lattice remains an input proposal. The emission-timing sensitivity uses the original receptor design, so any changes in the field can be examined on the same support. The full-grid adjusted results are pending; completed station comparisons are presented below.
 
 ## Wind-conditioned results and proposed regions
 
@@ -56,17 +56,17 @@ In the concentration-and-emission baseline, each pollutant had 202 receptors abo
 
 Figure 6 - Proposed management roles from concentration and associated emission classes
 
-[Insert diagnostic results for the legacy area-based rule; the integrated management map is presented in the land-use section.]
+[Figure 6](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB11)
 
 The hourly directional envelopes for PM~10~ and PM~2.5~ are presented in Figures 7 and 8. They retain the maximum at each receptor within each wind-from sector, with the contributing date and hour available in the separate tables. Daily persistent-direction envelopes remain supplementary outputs.
 
 Figure 7 - Wind-conditioned hourly concentration envelopes for PM~10~
 
-[Insert figure here from ../figuras/Figura_PB15_PM10_1h.svg]
+[Figure 7](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB15_PM10_1h)
 
 Figure 8 - Wind-conditioned hourly concentration envelopes for PM~2.5~
 
-[Insert figure here from ../figuras/Figura_PB15_PM25_1h.svg]
+[Figure 8](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB15_PM25_1h)
 
 ## Complete meteorology and temporal support
 
@@ -85,6 +85,10 @@ The annual occupancy screen identified 66 receiving-priority cells for PM~10~ an
 | Follow-up | 424 | 439 |
 | Lower relative impact | 323 | 351 |
 
-Urban Total accounted for 78.4% and 74.4% of the population-weighted concentration in receiving-priority cells for PM~10~ and PM~2.5~, respectively. Scof was the second group for PM~10~ (9.4%), and Gerdau for PM~2.5~ (13.9%). The change in the spatial weighting helps explain the difference from shares based on the full upper quintile or the high-high clusters.
+The density screen retained 95.4% and 96.5% of the population allocated to the upper quintile of PM~10~ and PM~2.5~, respectively. Under the same population weights, the Urban Total share changed from 77.9% to 78.4% for PM~10~ and from 73.3% to 74.4% for PM~2.5~. Scof remained the second group for PM~10~ and Gerdau for PM~2.5~. The pronounced contrast with the high–high region involves a different receiving domain and area weighting. The principal effect of the density criterion was to narrow the receiving area while retaining the leading contributors under population weighting.
 
-[Insert the paired annual management map from Geral_anual_Regioes_gestao.svg.]
+[Annual management map](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Regioes_gestao)
+
+## Agreement at monitoring receptors and timing sensitivity
+
+Base mean model-to-observation ratios ranged from 3.36 to 16.33 for PM~10~ and 2.56 to 11.82 for PM~2.5~. Daily correlations were −0.07 to 0.24 and 0.05 to 0.15, respectively. In the 2023 test, night-time RMSE decreased at all seven PM~10~ and four PM~2.5~ stations, while daytime RMSE increased at all of them. The mean night-time RMSE across stations decreased from 758.5 to 351.3 µg/m³ for PM~10~ and from 301.5 to 148.7 µg/m³ for PM~2.5~. Daytime RMSE increased from 309.4 to 391.7 and from 135.5 to 169.7 µg/m³, respectively. These changes persisted under the four time-label conventions. Solar radiation favoured local time. The start or end convention varied among stations and remains subject to documentary verification. The largest deterioration occurred close to the transitions at 06:00 and 21:00 and under weak winds. [Station diagnostics and full results](https://ricardosqzz.github.io/dissertacao-congonhas/capitulos/05-resultados-discussao.html)

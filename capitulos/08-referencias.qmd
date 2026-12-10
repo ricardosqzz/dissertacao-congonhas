@@ -66,8 +66,6 @@ QUALITYAMB; DESA UFMG. Inventário de Emissões Atmosféricas da Região de Cong
 
 RIBEIRO, C. B. et al. A data-driven approach to predicting critical TSP episodes insights from a mining-influenced area in Southeast Brazil. Environmental Technology, 2025. https://doi.org/10.1080/09593330.2025.2556349
 
-ROBERTS, D. R. et al. Cross-validation strategies for data with temporal spatial hierarchical or phylogenetic structure. Ecography, v. 40, p. 913-929, 2017. https://doi.org/10.1111/ecog.02881
-
 ROUSSEEUW, P. J. Silhouettes a graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, v. 20, p. 53-65, 1987. https://doi.org/10.1016/0377-0427(87)90125-7
 
 SILVA, I. *Modelos de regressão: do GLM ao GAM*. Módulo 06 de Análise de dados e modelagem estatística aplicada à saúde, s.d. [Material didático](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson5).

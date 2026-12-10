@@ -6,11 +6,11 @@ Os procedimentos foram organizados em duas etapas de preparação, dedicadas à 
 
 A área de estudo compreende o município de Congonhas e o inventário regional necessário para representar contribuições externas. O enquadramento reúne as camadas de limites, zoneamento, fontes, vias, uso e cobertura da terra, população e estações. Para quantificar as diferenças nas bordas, a união das células de Voronoi e a malha municipal do IBGE de 2024 para Congonhas (código 3118007) foram reprojetadas em SIRGAS 2000 / UTM 23S. Mediram-se a área comum e a área exclusiva de cada base. A conferência diferencia a geometria de referência do IBGE da união cadastral usada para classificar a grade. As comparações entre cenários conservam esta última para isolar as alterações atribuídas aos perfis de emissão.
 
-As atividades minerárias e siderúrgicas serão apresentadas em ligação com seus processos emissores e a ocupação residencial. O relevo e a meteorologia serão descritos como condições de transporte. A rosa dos ventos representa a meteorologia processada para a modelagem, e não uma climatologia municipal completa construída com todas as estações. As informações locais de monitoramento meteorológico poderão complementar essa leitura após a conferência de seus períodos e instrumentos.
+As fontes da mineração e da siderurgia são identificadas por seus processos emissores e pela posição em relação às áreas ocupadas. Relevo e meteorologia caracterizam as condições de transporte. A rosa dos ventos resume os arquivos usados pelo modelo e representa o ponto meteorológico de referência de 2021–2023. O uso das estações locais para descrever variações dentro do município depende da comparabilidade dos instrumentos, períodos e convenções de horário.
 
 Figura 1 - Área de estudo fontes estações e suporte dos receptores
 
-[Inserir Figura 1 após a revisão do cadastro territorial]
+[Mapa complementar da cobertura da rede](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Cobertura_prioridades)
 
 ## Modelagem de dispersão e avaliação do cenário de referência
 
@@ -58,7 +58,7 @@ Os valores dos receptores foram associados a células de Voronoi recortadas pelo
 
 Figura 2 - Cinco faixas relativas de concentração anual de MP~10~ e MP~2,5~
 
-[Inserir Figura 2 a partir de Figura_PB1.svg]
+[Mapa das cinco faixas anuais](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Quintis)
 
 ### Associação espacial e estabilidade
 
@@ -80,7 +80,7 @@ Na matriz binária, alta concentração corresponde a C > P80 e alta emissão ao
 
 Figura 3 - Relação entre emissão e concentração e estabilidade dos cortes
 
-[Inserir Figura 3 a partir das figuras PB10 PB12 e PB13]
+[Matriz de emissão e concentração](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Emissao_concentracao)
 
 ### Envelopes por direção do vento
 
@@ -112,11 +112,11 @@ A prioridade receptora combina concentração no quintil superior e densidade a 
 
 Figura 4 - Regiões propostas de gestão para MP~10~ e MP~2,5~ com base na densidade populacional das células
 
-[Inserir Geral_anual_Regioes_gestao.svg. Os mapas Gerais de 1 h e 24 h complementam a referência anual.]
+[Regiões propostas de gestão](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Regioes_gestao)
 
 ## Objetivo 4 Exposição e avaliação sanitária
 
-A população será relacionada ao zoneamento por meio da interseção dos setores censitários com informação residencial. Uso e cobertura da terra, domicílios e outras bases de ocupação devem restringir a distribuição a locais em que exista evidência de residência. Uma zona rural não será automaticamente excluída, pois pode conter população. Da mesma forma, uma zona industrial não receberá moradores apenas por intersectar um setor censitário extenso.
+A distribuição residencial estimada na etapa territorial ajuda a interpretar a localização de pessoas expostas. Para estimar benefícios sanitários, a população de referência segue a faixa etária, o ano e a cobertura de exposição de cada cálculo. Por isso a população contabilizada nas células prioritárias e o denominador dos cenários sanitários são apresentados separadamente.
 
 A avaliação sanitária foi organizada em duas análises complementares. Os cenários de redução da exposição estimam benefícios potenciais com funções concentração–resposta da literatura. A série temporal investiga a associação entre as concentrações observadas e a contagem diária de óbitos em Congonhas. O cálculo de benefícios requer mortalidade basal e um contrafactual de exposição. A série temporal trabalha com contrastes entre dias observados. Essa distinção define quais resultados podem subsidiar cada decisão sobre qualidade do ar.
 

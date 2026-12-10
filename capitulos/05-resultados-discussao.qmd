@@ -92,7 +92,7 @@ No ano de validação, 2023, a média do RMSE noturno entre as estações passou
 
 A execução independente de 2023 nos receptores das estações reproduziu a recomposição horária, com diferenças máximas inferiores a 0,00012 µg/m³ nos dois poluentes. Isso confirma que os fatores de entrada produziram as alterações calculadas nos pontos de monitoramento. A confirmação do perfil das estações antecede a comparação territorial nos 1.497 receptores.
 
-[Inserir figura dos perfis horários observados, do cenário-base e do teste de ajuste em receptores das estações.]
+[Perfis horários nas estações](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=ajuste&period=PM10&product=Perfis_horarios)
 
 ### Convenção de horário e condições da piora diurna
 
@@ -110,7 +110,7 @@ Na triagem do inventário, a fonte de área WG04 apresentou taxa estática nomin
 
 ## Cenário geral e informação acrescentada pelos recortes direcionais
 
-A avaliação com a meteorologia completa contemplou os 1.008 receptores municipais e as 311 zonas em cada campo. Os resultados mostraram associação espacial positiva nas três durações, com diferenças entre os poluentes e entre as escalas de exposição. A síntese abaixo compara os indicadores obtidos com o mesmo suporte. Os agrupamentos alto-alto permanecem evidência complementar à posição relativa de concentração, sem redefinir as áreas cinzas como ausentes de poluição.
+A referência com meteorologia completa incluiu os 1.008 receptores municipais. A tradução territorial preservou os 311 registros cadastrais e calculou áreas para as 310 zonas com interseção positiva. Os resultados mostraram associação espacial positiva nas três durações, com diferenças entre poluentes. Os agrupamentos alto-alto complementam as faixas de concentração. As áreas cinzas indicam ausência de evidência suficiente no teste local.
 
 | Indicador | Moran MP~10~ | Moran MP~2,5~ | Alto-alto MP~10~ | Alto-alto MP~2,5~ |
 | --- | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Os 24.892 registros horários elegíveis foram distribuídos entre oito direçõ
 
 Esse resultado acrescenta uma condição de interpretação à regionalização discutida por Vienneau e Briggs (2013), Liu et al. (2018) e Akhtar e Han (2026). As regiões derivadas dos dados também dependem do suporte temporal escolhido. A comparação com a referência completa torna essa dependência explícita e evita interpretar um recorte persistente como diagnóstico exaustivo. Os mapas pareados dos dois poluentes, a distribuição das horas por setor e os códigos dos eventos permanecem como produtos separados para revisão. O vento de entrada é um perfil do domínio e não comprova trajetórias tridimensionais entre cada fonte e cada zona.
 
-[Inserir os mapas pareados e a síntese de recortes meteorológicos após a revisão final das figuras.]
+[Referência de 24 h com meteorologia completa](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=24h&product=Concentracoes)
 
 ## Densidade populacional e regiões propostas de gestão
 
@@ -158,13 +158,11 @@ Ao aplicar a mesma ponderação por moradores aos dois recortes anuais, Urbano T
 
 Três zonas exemplificam a distinção para o MP~2,5~ anual. Na Zona Industrial 150, 93,7% da área com suporte recebeu controle de fontes como papel principal. Na Zona Predominantemente Residencial 161, 36,3% foi classificada como prioridade receptora e 34,6% como controle, o que ilustra a coexistência de ocupação e pressão emissora no mesmo setor cadastral. Na Zona Mista 1, de identificador 289, 56,6% da área requer atenção à exposição e 32,2% investigação de fontes. Os percentuais são de área e os identificadores correspondem ao índice analítico do cadastro. Esses exemplos orientam a conferência das conexões entre fontes e áreas habitadas antes da escolha de intervenções.
 
-[Inserir Geral_anual_Regioes_gestao.svg. As variantes de 1 h e 24 h e a composição interna de cada zona estão no visualizador.]
+[Mapa anual das regiões de gestão](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Regioes_gestao)
 
 ## Complementação sanitária com os padrões de concentração e o SIM
 
-Os cinco níveis da Resolução Conama nº 506/2024 foram aplicados às concentrações das partes do território caracterizadas pela rede em 2023–2025. Para MP~10~, 60 de 194 zonas com média observada atribuída teriam redução de concentração no cenário anual PI-1 e 150 no PI-2. Todas as 194 teriam redução no PI-3, PI-4 e PF. Para MP~2,5~, nas 183 zonas com média observada atribuída, as metas anuais de PI-1 até PI-3 já estavam acima das médias utilizadas. PI-4 e PF produziram reduções em todas as 183. Sob a função de risco de Pope et al. (2020), as maiores frações anuais estimadas foram 3,11% e 6,77%, respectivamente. São máximos zonais condicionais à função escolhida. A avaliação de 24 h foi realizada sobre dias válidos das estações como diferença de exposição e frequência acima das metas, em vez de combinar máximos de diferentes dias.
-
-A base oficial de mortalidade geral de 2023 registrou 348 óbitos de residentes em Congonhas após seleção de óbitos não fetais, dos quais 319 ocorreram aos 30 anos ou mais. Esses totais caracterizam a frequência basal a ser cotejada com os denominadores e períodos completos. A combinação de taxas de residentes, população elegível e exposição requer recortes correspondentes. Aplicar a fração máxima de uma zona ao total municipal de óbitos misturaria níveis de exposição e faixas etárias distintas, além de extrapolar o resultado às áreas sem caracterização pela rede. O paralelo com Andreão et al. (2020) sustenta o uso de cenários comparáveis de redução de exposição no contexto brasileiro. Em Congonhas, o principal ganho nesta etapa é mostrar para quais etapas da resolução e em que parte do suporte observado a redução de concentração teria efeito no cálculo. A estimativa de eventos a seguir vincula o desfecho basal e o denominador municipal ao mesmo ano de referência. A série temporal de mortalidade complementa essa etapa ao verificar se as flutuações diárias da exposição observada acompanharam as dos óbitos no município.
+Os cinco níveis da Resolução Conama nº 506/2024 foram aplicados à exposição atribuída a partir das medições de 2023–2025. Para MP~10~, a exposição anual seria reduzida em 60 de 194 zonas com valor atribuído no PI-1 e em 150 no PI-2. Haveria redução nas 194 a partir do PI-3. Para MP~2,5~, as médias atribuídas às 183 zonas já estavam abaixo dos três primeiros níveis e haveria redução no PI-4 e no padrão final. Esse diagnóstico descreve onde mudaria a exposição. Para estimar o número de óbitos potencialmente evitáveis, o cálculo seguinte usa mortalidade basal, população e funções de risco específicas para cada poluente e desfecho. A série temporal responde separadamente à pergunta sobre associação de curto prazo.
 
 ### Impacto sanitário potencial das cinco etapas da Conama
 
@@ -182,7 +180,7 @@ O zero nos primeiros níveis anuais de MP~2,5~ indica que as médias atribuídas
 
 Os mapas anuais abrangem 131 zonas povoadas de MP~10~, que somam 68,0 km² no interior do raio de cobertura, e 127 zonas de MP~2,5~, com 45,5 km². Para o padrão final, as maiores frações potenciais foram 15,74% em MP~10~ e 6,77% em MP~2,5~. Para MP~2,5~, a exposição anual atribuída à área elegível só produz redução no quarto padrão intermediário e no padrão final. Essa diferença entre poluentes é específica às concentrações observadas, às metas e à função de risco de cada cálculo. A faixa sem preenchimento fica fora do suporte cartográfico da análise.
 
-[Inserir mapas da fração potencialmente evitável por etapa da Conama em zonas povoadas dentro da cobertura das estações.]
+[Mapa do padrão final e demais etapas no visualizador](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=conama&product=Conama_mapa_PF)
 
 ### Associação de curto prazo entre material particulado e mortalidade
 
@@ -205,7 +203,7 @@ As mudanças na suavização temporal tiveram efeito pequeno sobre o ajuste de r
 
 Figura - Razões de risco e intervalos de confiança nos testes de sensibilidade
 
-[Inserir figura RR_mortalidade_particulas.svg. Os resultados agregados e a figura podem ser consultados no visualizador.]
+[Riscos relativos e intervalos de confiança](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=serie&product=GLM)
 
 ### Diagnósticos gráficos e informação preditiva incremental
 

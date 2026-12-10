@@ -93,12 +93,12 @@ function renderReading() {
     return anchor;
   }));
   $("filterSummary").textContent=modes[state.mode].replace(/^\d+ · /,"");
-  $("objectiveLabel").textContent="Objetivo "+(index+1)+" · "+goal.name;
+  $("objectiveGuide").open = $("objectiveGuide").open && $("objectiveGuide").dataset.objective === String(index);
+  $("objectiveGuide").dataset.objective = index;
   $("objectiveQuestion").textContent=goal.question;
   $("objectiveReading").textContent=goal.reading;
-  const links=goal.links.map(([name,...route],i)=>{
-    const item=make("a",name,{href:resultHref(route),class:"reading-link","data-route":"guide-"+i});
-    if (route.every((value,j)=>value===[state.mode,state.period,state.product][j])) item.setAttribute("aria-current","page");
+  const links=goal.links.filter(([,mode,period]) => mode!==state.mode || period!==state.period).map(([name,...route])=>{
+    const item=make("a",name,{href:resultHref(route),class:"reading-link","data-route":"guide-"+route.join("-")});
     item.addEventListener("click",e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault(); openResult(route);
@@ -106,6 +106,7 @@ function renderReading() {
     return item;
   });
   $("relatedResults").replaceChildren(...links);
+  $("relatedResults").hidden = links.length === 0;
   if (focused) [...document.querySelectorAll("[data-route]")].find(e=>e.dataset.route===focused)?.focus({preventScroll:true});
 }
 

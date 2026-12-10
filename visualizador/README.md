@@ -4,7 +4,7 @@ O percurso por objetivos liga cada resultado à pergunta que ele ajuda a respond
 
 A avaliação apresenta três etapas. **Observado + modelado** contém os mapas de atendimento preparados para Seminários. **Modelagem-base** reúne os resultados territoriais com a meteorologia completa. **Ajuste horário** apresenta os perfis de referência, o teste por grupo emissor e a comparação fora do ajuste nas estações.
 
-**Avaliação sanitária → Cenários Conama** reúne as estimativas agregadas e os cinco mapas anuais em zonas povoadas dentro dos raios de 4 km da rede elegível. Os controles de ampliação permitem ler a cartografia e abrir as versões para download. A rosa dos ventos altera a direção de origem nas análises direcionais. O seletor no cabeçalho muda o tema.
+**Avaliação sanitária → Cenários Conama** reúne as estimativas agregadas e os cinco mapas anuais em zonas povoadas dentro dos raios de 4 km da rede elegível. A rosa dos ventos seleciona a direção de origem. O botão **Meteorologia completa**, na própria rosa, volta à referência com todas as horas elegíveis e mantém o indicador e o resultado quando existem nessa referência. O seletor no cabeçalho muda o tema.
 
 **Avaliação sanitária → Comparação de modelos** abre os painéis de ajuste e validação por poluente e família estatística. A validação usa anos reservados integralmente, e as combinações com convergência instável são sinalizadas. O guia de leitura descreve as métricas e o alcance das conclusões.
 

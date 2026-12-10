@@ -14,7 +14,6 @@
 <a href="https://ricardosqzz.github.io/dissertacao-congonhas/">Dissertação</a>
 <a href="https://ricardosqzz.github.io/dissertacao-congonhas/artigo/">Artigo</a>
 <a href="https://ricardosqzz.github.io/dissertacao-congonhas/codigos/">Códigos</a>
-<a href="https://ricardosqzz.github.io/dissertacao-congonhas/codigos/guia-completo.html">Guia dos scripts</a>
 <a href="https://ricardosqzz.github.io/dissertacao-congonhas/poster/">Pôster e roteiro</a>
 <a href="https://github.com/ricardosqzz/dissertacao-congonhas">Repositório</a>
 </nav>
@@ -27,13 +26,13 @@
 <div class="layout">
 <aside aria-label="Filtros e resultados">
 <details id="filterPanel" open><summary>Filtros e resultados <span id="filterSummary"></span></summary>
-<div class="filter-heading">Explorar resultados</div>
-<fieldset><legend class="label">Seleção de conteúdo</legend><div class="choices" id="mode"></div></fieldset>
+<fieldset><legend class="label">Cenário ou tema</legend><div class="choices" id="mode"></div></fieldset>
 <fieldset id="periodControl"><legend class="label">Indicador</legend><div class="choices" id="period"></div></fieldset>
 <details class="wind" id="wind"><summary>Rosa dos ventos</summary>
 <p class="tag">WRF processado pelo AERMET · 2021–2023</p>
+<button class="button" id="completeWeather" type="button">Meteorologia completa</button>
 <svg class="rose" id="rose" viewBox="0 0 320 320" role="group" aria-label="Selecionar a direção de origem do vento"></svg>
-<p class="meta">Velocidade do vento (m/s)</p><div class="speeds" id="speeds"></div>
+<div id="windSpeeds"><p class="meta">Velocidade do vento (m/s)</p><div class="speeds" id="speeds"></div></div>
 <div class="counts" id="counts"></div><div id="warning" class="warning" hidden></div>
 <details><summary>Como ler os recortes</summary>
 <p class="meta">A direção indica de onde o vento sopra. Máximos em locais distintos podem ocorrer em eventos diferentes. Os recortes de 24 h incluem dias com direção persistente.</p>
@@ -44,18 +43,17 @@
 </details>
 </aside>
 <section class="panel" aria-label="Resultado selecionado">
-<section class="objective-context" aria-labelledby="objectiveQuestion">
-  <p id="objectiveLabel" class="objective-label"></p>
-  <h2 id="objectiveQuestion"></h2>
-  <p id="objectiveReading"></p>
-  <nav id="relatedResults" aria-label="Resultados deste objetivo"></nav>
-</section>
 <div class="figure-head"><div aria-live="polite"><h2 id="figureTitle"></h2><p class="meta" id="figureSub"></p></div>
 <div class="tools" id="tools"><div class="zoom-tools"><button class="button" type="button" id="less" aria-label="Diminuir a ampliação">−</button><button class="button" type="button" id="zoomValue" aria-label="Restaurar ampliação">100%</button><button class="button" type="button" id="more" aria-label="Aumentar a ampliação">+</button></div><button class="button" type="button" id="mapPaper" hidden>Fundo claro</button><a id="download" download>Baixar imagem</a></div></div>
 <p id="status" role="status"></p>
 <div class="stage" id="stage"><div class="canvas" id="canvas"><img id="map" alt="" decoding="async"></div></div>
 <p class="caption" id="caption"></p>
 <section id="results" class="results" aria-label="Resumo e dados para download" hidden></section>
+<details class="objective-context" id="objectiveGuide">
+  <summary id="objectiveQuestion"></summary>
+  <p id="objectiveReading"></p>
+  <nav id="relatedResults" aria-label="Outros resultados deste objetivo"></nav>
+</details>
 </section>
 </div>
 </main><footer class="shell">Projeto Congonhas · Visualizador de resultados com suporte à leitura sem conexão.</footer>

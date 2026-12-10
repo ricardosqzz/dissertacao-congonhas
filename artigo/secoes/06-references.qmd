@@ -38,3 +38,7 @@ Brazil (2026). Resolução Conama nº 513, de 7 de abril de 2026. Diário Oficia
 Mennis, J. (2003). Generating surface models of population using dasymetric mapping. The Professional Geographer, 55, 31–42. https://doi.org/10.1111/0033-0124.10042
 
 MapBiomas Brazil. Collection 10.1 annual land use and land cover maps, 2024 Congonhas extract. https://brasil.mapbiomas.org/
+
+IBGE. 2024 municipal boundary dataset, Minas Gerais. https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/UFs/MG/
+
+Guevara, M. et al. (2025). Technical note: sensitivity of the CAMS regional air quality modelling system to anthropogenic emission temporal variability. Atmospheric Chemistry and Physics, 25, 13245–13278. https://doi.org/10.5194/acp-25-13245-2025

@@ -23,7 +23,12 @@ function readLink() {
 function node(tag,attrs={},text){const el=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el}
 function xy(a,r){return [160+Math.sin(a*Math.PI/180)*r,160-Math.cos(a*Math.PI/180)*r]}
 function wedge(a,b,r0,r1){const p=xy(a,r1),q=xy(b,r1),s=xy(b,r0),t=xy(a,r0);return `M ${p} A ${r1} ${r1} 0 0 1 ${q} L ${s} A ${r0||.001} ${r0||.001} 0 0 0 ${t} Z`}
-function selectDirection(i){state.mode='direcional';state.direction=dirs[i];if(state.period==='anual'||state.period==='conjunto'||state.period==='resumo')state.period='24h';sync(true)}
+function selectDirection(i) {
+  state.mode = "direcional";
+  state.direction = dirs[i];
+  if (!D.catalog.some(row => row.mode === "direcional" && row.period === state.period)) state.period = "24h";
+  sync(true);
+}
 function rose(){const svg=$('rose');svg.replaceChildren();const max=Math.ceil(Math.max(...D.wind.histogram.map(r=>r.reduce((a,b)=>a+b,0)))/D.wind.valid_hours*100/5)*5,r=115,scale=r/max,chosen=state.mode==='direcional'?dirs.indexOf(state.direction):-1;
 for(let v=5;v<=max;v+=5)svg.append(node('circle',{cx:160,cy:160,r:v*scale,fill:'none',stroke:'var(--line)','stroke-width':.8}));
 for(let i=0;i<12;i++){const lo=i*30-15,hi=i*30+15,cuts=[lo,hi];if(chosen>=0)for(const offset of [-360,0,360])for(const edge of [chosen*45-22.5+offset,chosen*45+22.5+offset])if(edge>lo&&edge<hi)cuts.push(edge);cuts.sort((a,b)=>a-b);for(let k=0;k<cuts.length-1;k++){let sum=0;const a=cuts[k],b=cuts[k+1],active=chosen<0||Math.abs(((((a+b)/2-chosen*45)+540)%360)-180)<22.50001;for(let j=0;j<6;j++){const val=D.wind.histogram[i][j]/D.wind.valid_hours*100;svg.append(node('path',{d:wedge(a,b,sum*scale,(sum+val)*scale),fill:active?colors[j]:'var(--rose-off)',stroke:'var(--surface)','stroke-width':.6}));sum+=val}}}
@@ -62,11 +67,6 @@ function buttons(id, values, caption) {
     });
     return button;
   });
-  if (id === "mode") {
-    target.replaceChildren(make("span","Cenários da avaliação",{class:"mode-heading"}),...nodes.slice(0,3),
-      make("span","Resultados complementares",{class:"mode-heading"}),...nodes.slice(3));
-    return;
-  }
   if (id !== "product") {
     target.replaceChildren(...nodes);
     return;
@@ -104,6 +104,7 @@ function sync(remember=false) {
   if (!products.includes(state.product)) state.product = products[0];
   buttons("mode",Object.keys(modes),value => modes[value]);
   buttons("period",periods,value => hourly ? pollutants[value] : health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama", modelos:"Comparar modelos"}[value]) : (periodNames[value] || value));
+  $("periodControl").hidden = periods.length === 1;
   $("productControl").hidden = hourly || (health && products.length === 1);
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
   const entry = available.find(x => x.product === state.product && (state.mode !== "direcional" || x.direction === state.direction));
@@ -111,7 +112,7 @@ function sync(remember=false) {
   renderReading();
   $("wind").hidden = !["direcional","geral"].includes(state.mode);
   if (!$("wind").hidden) {
-    if (previousMode !== state.mode) $("wind").open = state.mode === "direcional";
+    if (previousMode !== state.mode && state.mode === "direcional") $("wind").open = true;
     renderWind();
   }
   previousMode = state.mode;
@@ -289,7 +290,7 @@ function render(entry,health,hourly) {
   $("caption").textContent = managed ? managementCaption : generalNetwork
     ? "Cobertura da rede sobre a mancha do quintil superior. O diagnóstico usa entornos de 4 km das estações elegíveis."
     : D.descriptions[state.product] || "";
-  $("caption").hidden = health || hourly;
+  $("caption").hidden = health || hourly || !$("caption").textContent;
   currentMap = entry;
   for (const id of ["stage","tools"]) $(id).hidden = !entry || hourly;
   const pane = $("results");
@@ -308,6 +309,7 @@ function render(entry,health,hourly) {
 function renderWind() {
   rose();
   const directional = state.mode === "direcional";
+  $("completeWeather").setAttribute("aria-pressed",String(!directional));
   const sector = D.wind.sectors.find(x => x.direction === state.direction);
   const hours = directional ? sector.total_hours : D.wind.valid_hours;
   const days = directional ? sector.persistent_days : 1075;
@@ -322,6 +324,12 @@ function renderWind() {
   $("warning").hidden = !(directional && state.period === "24h" && days < 10);
   $("warning").textContent = `A comparação entre máximos deve considerar os ${days} ${days===1 ? "dia persistente" : "dias persistentes"} deste recorte.`;
 }
+
+$("completeWeather").onclick = () => {
+  if (state.mode === "geral") return;
+  state.mode = "geral";
+  sync(true);
+};
 
 function zoom(value) {
   state.zoom = Math.max(75,Math.min(200,value));
