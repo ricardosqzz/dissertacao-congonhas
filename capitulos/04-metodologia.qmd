@@ -6,11 +6,13 @@ Os procedimentos foram organizados em duas etapas de preparação, dedicadas à 
 
 A área de estudo compreende o município de Congonhas e o inventário regional necessário para representar contribuições externas. O enquadramento reúne as camadas de limites, zoneamento, fontes, vias, uso e cobertura da terra, população e estações. Para quantificar as diferenças nas bordas, a união das células de Voronoi e a malha municipal do IBGE de 2024 para Congonhas (código 3118007) foram reprojetadas em SIRGAS 2000 / UTM 23S. Mediram-se a área comum e a área exclusiva de cada base. A conferência diferencia a geometria de referência do IBGE da união cadastral usada para classificar a grade. As comparações entre cenários conservam esta última para isolar as alterações atribuídas aos perfis de emissão.
 
-As fontes da mineração e da siderurgia são identificadas por seus processos emissores e pela posição em relação às áreas ocupadas. Relevo e meteorologia caracterizam as condições de transporte. A rosa dos ventos resume os arquivos usados pelo modelo e representa o ponto meteorológico de referência de 2021–2023. O uso das estações locais para descrever variações dentro do município depende da comparabilidade dos instrumentos, períodos e convenções de horário.
+As fontes da mineração e da siderurgia são identificadas por seus processos emissores e pela posição em relação às áreas ocupadas. A @fig-rede-receptores localiza os receptores municipais e os pontos de monitoramento usados na comparação. A @fig-fontes-inventario apresenta a distribuição das fontes inventariadas e a @fig-uso-terra situa as áreas urbanizadas no município. Relevo e meteorologia caracterizam as condições de transporte. A rosa dos ventos resume os arquivos usados pelo modelo e representa o ponto meteorológico de referência de 2021–2023. O uso das estações locais para descrever variações dentro do município depende da comparabilidade dos instrumentos, períodos e convenções de horário.
 
-Figura 1 - Área de estudo fontes estações e suporte dos receptores
+![Receptores municipais e estações usadas na comparação observado–modelado em Congonhas](../figuras-dissertacao/rede-receptores.svg){#fig-rede-receptores width=70%}
 
-[Mapa complementar da cobertura da rede](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Cobertura_prioridades)
+![Distribuição das fontes de MP₁₀ e MP₂,₅ no inventário de referência de 2023](../figuras-dissertacao/fontes-inventario.svg){#fig-fontes-inventario width=100%}
+
+![Uso e cobertura da terra em Congonhas em 2024. Fonte dos dados MapBiomas, coleção 10.1.](../figuras-dissertacao/uso-terra.svg){#fig-uso-terra width=73%}
 
 ## Modelagem de dispersão e avaliação do cenário de referência
 
@@ -56,9 +58,7 @@ Ward e *k-means* foram comparados de dois a seis grupos usando médias anuais e 
 
 Os valores dos receptores foram associados a células de Voronoi recortadas pelo suporte municipal. Essa divisão permite calcular proporções de área e realizar interseções. Não demonstra homogeneidade física dentro de cada célula. A tradução para o zoneamento preserva os percentuais de área em cada faixa e os indicadores médios, sem transformar a célula em uma nova zona legal.
 
-Figura 2 - Cinco faixas relativas de concentração anual de MP~10~ e MP~2,5~
-
-[Mapa das cinco faixas anuais](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Quintis)
+O resultado deste procedimento é apresentado na @fig-quintis.
 
 ### Associação espacial e estabilidade
 
@@ -78,9 +78,7 @@ Os quatro cortes só formam cinco intervalos de emissão quando são finitos, di
 
 Na matriz binária, alta concentração corresponde a C > P80 e alta emissão ao corte associativo correspondente a esse alvo. As outras classes são denominadas demais concentrações e demais emissões, evitando presumir que estejam ambientalmente baixas. A classificação histórica de massa por fonte ou zona, incluindo o diagnóstico de 100 t/ano, permanece como informação separada.
 
-Figura 3 - Relação entre emissão e concentração e estabilidade dos cortes
-
-[Matriz de emissão e concentração](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Emissao_concentracao)
+O resultado deste procedimento é apresentado na @fig-emissao-concentracao.
 
 ### Envelopes por direção do vento
 
@@ -110,9 +108,7 @@ A população dos setores do Censo Demográfico 2022 foi rateada pelo espaço ef
 
 A prioridade receptora combina concentração no quintil superior e densidade a partir da mediana das células com população urbana alocada, cerca de 880 hab/km². Q25 e Q75 da mesma distribuição foram usados para testar a sensibilidade ao corte demográfico. A faixa superior de emissão assinala controle de fontes, inclusive quando a concentração local é elevada. Quando os papéis coexistem, o mapa dá precedência à prioridade receptora e a tabela preserva a marca de controle. As duas faixas inferiores simultâneas de concentração e emissão indicam menor impacto relativo. Os demais casos ficam em acompanhamento. A curva ABC usa a população alocada como peso nas células prioritárias. Ela resume as contribuições calculadas pelo modelo para esse suporte e orienta a investigação dos grupos emissores.
 
-Figura 4 - Regiões propostas de gestão para MP~10~ e MP~2,5~ com base na densidade populacional das células
-
-[Regiões propostas de gestão](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Regioes_gestao)
+O resultado deste procedimento é apresentado na @fig-gestao.
 
 ## Objetivo 4 Exposição e avaliação sanitária
 

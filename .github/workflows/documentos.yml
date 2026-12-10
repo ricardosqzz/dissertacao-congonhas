@@ -18,7 +18,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Preparar exportação editorial
-        run: pip install -r requirements-editoriais.txt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          pip install -r requirements-editoriais.txt
       - name: Gerar e conferir os quatro produtos
         run: python ferramentas/gerar.py
       - uses: actions/upload-artifact@v4

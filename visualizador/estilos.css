@@ -32,12 +32,14 @@ aside fieldset {border:0;min-width:0;padding:0;margin:0 0 13px}
 aside legend {padding:0 0 7px}
 .choices {display:grid;gap:4px}
 #mode {grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;background:var(--well);border-radius:9px}
-#period {grid-template-columns:repeat(2,minmax(0,1fr))}
+#periodControl {border:0;min-width:0;padding:0;margin:0 17px 14px}
+#periodControl legend {padding:0 0 4px}
+#period {display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .button {border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 9px;text-align:start;line-height:1.3}
 .button:hover {border-color:var(--accent)}
 .choices .button {font-size:.81rem;min-height:34px}
 #mode .button {border-color:transparent;background:transparent;text-align:center;padding-inline:5px;min-height:41px}
-#period .button {text-align:center;padding-inline:5px;font-variant-numeric:tabular-nums}
+#period .button {text-align:center;padding-inline:12px;font-variant-numeric:tabular-nums}
 .choices .button[aria-pressed="true"] {background:var(--active);color:var(--accent);font-weight:700}
 #mode .button[aria-pressed="true"],#period .button[aria-pressed="true"] {border-color:var(--accent)}
 #mode .button:hover,#product .button:hover {background:var(--active)}
@@ -72,7 +74,8 @@ details p {margin-top:6px}
 .zoom-tools .button:hover {background:var(--active)}
 .stage {margin:0 12px 12px;border:1px solid var(--line);border-radius:9px;background:var(--matte);padding:clamp(5px,1.15vw,14px)}
 .canvas {overflow:auto;text-align:center;background:var(--canvas);border-radius:5px;max-height:calc(100svh - 205px)}
-#map {display:block;width:100%;height:auto;max-width:none;margin:auto;background:var(--canvas)}
+#map {display:block;width:calc(var(--map-width,100%) * var(--map-zoom,1));height:auto;max-width:none;margin:auto;background:var(--canvas)}
+.compact-map {--map-width:56%;}
 :root[data-theme="dark"] .stage.paper {background:#202e29}
 .caption {padding:9px 17px 13px;color:var(--muted);font-size:.83rem}
 #status {padding-inline:17px;color:var(--warn-ink)}
@@ -97,13 +100,16 @@ footer {color:var(--muted);font-size:.76rem;padding-block:15px}
   #product {grid-template-columns:repeat(auto-fit,minmax(137px,1fr));gap:3px}
   .result-group {grid-column:1/-1}
   .canvas {max-height:none}
+  .compact-map {--map-width:86%;}
 }
 @media(max-width:440px) {
   .figure-head {flex-direction:column;gap:6px}
   .stage {margin-inline:7px}
+  #periodControl {margin-inline:11px}
+  .compact-map {--map-width:100%;}
 }
 @media print {
-  header,aside,.tools,footer {display:none!important}
+  header,aside,.tools,#periodControl,footer {display:none!important}
   .layout,.canvas {display:block;max-height:none;overflow:visible}
   .stage {padding:0;border:0}
   #map {width:100%!important}

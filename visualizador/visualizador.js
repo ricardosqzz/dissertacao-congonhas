@@ -9,6 +9,7 @@ const colors = ["#BBDDE5","#77B8C3","#318EAA","#075A7A","#D59838","#B14739"];
 const $ = id => document.getElementById(id);
 const modes = {epa:"1 · Observado + modelado", geral:"2 · Modelagem-base", ajuste:"3 · Ajuste horário", direcional:"Por vento", sintese:"Síntese e testes", saude:"Avaliação sanitária"};
 const periodNames = {"1h":"Máximo de 1 h","24h":"Máximo de 24 h",anual:"Média anual trienal",conjunto:"Indicadores conjuntos",resumo:"Resumo"};
+const periodButtons = {"1h":"1 h", "24h":"24 h", anual:"Média anual", conjunto:"Indicadores conjuntos"};
 const keys = ["mode","period","product","direction"];
 const defaults = {mode:"geral",period:"anual",product:"Concentracoes",direction:"N"};
 const state = {...defaults, zoom:100};
@@ -58,7 +59,8 @@ function buttons(id, values, caption) {
     button.className = "button";
     button.dataset.value = value;
     button.textContent = caption(value);
-    button.setAttribute("aria-pressed",String(state[id] === value));
+    const active = state[id] === value || (id === "mode" && value === "geral" && state.mode === "direcional");
+    button.setAttribute("aria-pressed",String(active));
     button.addEventListener("click", () => {
       if (id === "mode" && value === "saude" && state.mode !== "saude") state.period = "serie";
       if (id === "mode" && value === "geral" && state.period === "resumo") state.period = "anual";
@@ -102,8 +104,8 @@ function sync(remember=false) {
   const available = rows.filter(x => x.period === state.period);
   const products = hourly ? ["Perfis_horarios"] : health ? Object.keys(healthProducts[state.period]) : [...new Set(available.map(x => x.product))];
   if (!products.includes(state.product)) state.product = products[0];
-  buttons("mode",Object.keys(modes),value => modes[value]);
-  buttons("period",periods,value => hourly ? pollutants[value] : health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama", modelos:"Comparar modelos"}[value]) : (periodNames[value] || value));
+  buttons("mode",["epa","geral","ajuste"],value => modes[value]);
+  buttons("period",periods,value => hourly ? pollutants[value] : health ? ({anual:"Longo prazo", "24h":"Dias válidos", resumo:"Resumo do SIM", serie:"Série temporal", conama:"Cenários Conama", modelos:"Comparar modelos"}[value]) : (periodButtons[value] || periodNames[value] || value));
   $("periodControl").hidden = periods.length === 1;
   $("productControl").hidden = hourly || (health && products.length === 1);
   buttons("product",products,health ? value => healthProducts[state.period][value] : label);
@@ -292,6 +294,7 @@ function render(entry,health,hourly) {
     : D.descriptions[state.product] || "";
   $("caption").hidden = health || hourly || !$("caption").textContent;
   currentMap = entry;
+  $("canvas").classList.toggle("compact-map", state.product === "Conjunto_best_cluster_label" || state.product === "Conjunto_ward4_label");
   for (const id of ["stage","tools"]) $(id).hidden = !entry || hourly;
   const pane = $("results");
   pane.replaceChildren();
@@ -336,7 +339,7 @@ function zoom(value) {
   $("less").disabled = state.zoom <= 75;
   $("more").disabled = state.zoom >= 200;
   $("zoomValue").textContent = state.zoom+"%";
-  $("map").style.width = state.zoom+"%";
+  $("map").style.setProperty("--map-zoom",state.zoom/100);
 }
 
 $("less").onclick = () => zoom(state.zoom-25);

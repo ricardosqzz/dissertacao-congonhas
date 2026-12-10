@@ -1,5 +1,6 @@
 """Não publicar artefatos que contenham apenas outro formato de saída."""
 from pathlib import Path
+import re
 import zipfile
 from lxml import etree as ET
 root=Path(__file__).resolve().parents[1]
@@ -10,4 +11,15 @@ for folder,name in [(root,'Dissertacao_Congonhas'),(root/'artigo','Artigo_CMAS_C
     with zipfile.ZipFile(word) as f:
         body=ET.fromstring(f.read('word/document.xml'))
         if folder.name=='artigo':assert body.findall('.//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}lnNumType'),'Artigo sem numeração de linhas'
+        else:
+            for chapter in (root/'capitulos').glob('*.qmd'):
+                figures=re.findall(r'\(\.\./figuras-dissertacao/([^()]+\.svg)\)\{#fig-',chapter.read_text('utf8'))
+                if not figures:
+                    continue
+                output=(folder/'_book/html/capitulos'/chapter.with_suffix('.html').name).read_text('utf8')
+                for figure in figures:
+                    assert f'figuras-dissertacao/{figure}' in output and (folder/'_book/html/figuras-dissertacao'/figure).is_file(),figure
+            expected=sum(len(re.findall(r'\{#fig-',p.read_text('utf8'))) for p in (root/'capitulos').glob('*.qmd'))
+            embedded=body.findall('.//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip')
+            assert len(embedded)>=expected,f'Word com {len(embedded)} de {expected} figuras vetoriais'
     print(name+': HTML e Word presentes e verificados')

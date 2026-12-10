@@ -26,8 +26,7 @@
 <div class="layout">
 <aside aria-label="Filtros e resultados">
 <details id="filterPanel" open><summary>Filtros e resultados <span id="filterSummary"></span></summary>
-<fieldset><legend class="label">Cenário ou tema</legend><div class="choices" id="mode"></div></fieldset>
-<fieldset id="periodControl"><legend class="label">Indicador</legend><div class="choices" id="period"></div></fieldset>
+<fieldset><legend class="label">Cenário</legend><div class="choices" id="mode"></div></fieldset>
 <details class="wind" id="wind"><summary>Rosa dos ventos</summary>
 <p class="tag">WRF processado pelo AERMET · 2021–2023</p>
 <button class="button" id="completeWeather" type="button">Meteorologia completa</button>
@@ -45,6 +44,7 @@
 <section class="panel" aria-label="Resultado selecionado">
 <div class="figure-head"><div aria-live="polite"><h2 id="figureTitle"></h2><p class="meta" id="figureSub"></p></div>
 <div class="tools" id="tools"><div class="zoom-tools"><button class="button" type="button" id="less" aria-label="Diminuir a ampliação">−</button><button class="button" type="button" id="zoomValue" aria-label="Restaurar ampliação">100%</button><button class="button" type="button" id="more" aria-label="Aumentar a ampliação">+</button></div><button class="button" type="button" id="mapPaper" hidden>Fundo claro</button><a id="download" download>Baixar imagem</a></div></div>
+<fieldset id="periodControl"><legend class="label">Indicador</legend><div class="choices" id="period"></div></fieldset>
 <p id="status" role="status"></p>
 <div class="stage" id="stage"><div class="canvas" id="canvas"><img id="map" alt="" decoding="async"></div></div>
 <p class="caption" id="caption"></p>

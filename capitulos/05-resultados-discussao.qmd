@@ -15,6 +15,10 @@ Tabela 3 - Cortes anuais trienais de concentração em µg/m³
 
 O agrupamento multivariado produziu um resultado distinto dessa divisão. Ward com dois grupos apresentou silhueta de 0,533, superior às demais combinações testadas, com 200 receptores no menor grupo. Isso mostra que o campo tem uma estrutura de semelhança que não precisa coincidir com cinco partes. A adoção de quintis melhora a resolução descritiva pretendida, enquanto a comparação entre agrupamentos continua sendo utilizada para investigar essa estrutura, sem declarar cinco *clusters* apenas por conveniência gráfica.
 
+A @fig-quintis mostra como os cortes se distribuem no território. O contraste entre o centro urbano e os demais receptores serve de referência quando a análise passa da posição individual para a associação entre vizinhos.
+
+![Cinco faixas relativas da concentração média anual trienal de MP₁₀ e MP₂,₅](../figuras-dissertacao/quintis.svg){#fig-quintis width=100%}
+
 ## O que a associação espacial acrescenta
 
 O Moran global foi 0,662 para MP~10~ e 0,754 para MP~2,5~. Depois da correção dos testes locais, 151 e 126 receptores, respectivamente, apresentaram associação alto-alto. Os resultados não significativos corresponderam a 736 e 794 receptores. O mapa local, portanto, identifica um subconjunto mais restrito do que as classes descritivas. Essa diferença é esperada porque o teste exige evidência sobre a vizinhança e aplica controle de múltiplas comparações.
@@ -22,6 +26,12 @@ O Moran global foi 0,662 para MP~10~ e 0,754 para MP~2,5~. Depois da correção 
 No correlograma, o Moran de MP~10~ diminuiu de aproximadamente 0,698 na primeira banda de até 750 m para 0,012 entre 4,5 e 5,25 km. Para MP~2,5~, a associação permaneceu positiva por distâncias maiores e se aproximou de zero na banda de 6,75 a 7,5 km. Esse contraste sugere organização espacial distinta entre as frações no cenário. Não representa a distância máxima de transporte de uma fonte nem demonstra que a fração fina foi formada secundariamente, pois o cenário representa as emissões incluídas no modelo.
 
 A estabilidade também limita a interpretação de um contorno único. A sobreposição alto-alto entre quatro e oito vizinhos foi de cerca de 0,252 para MP~10~ e 0,333 para MP~2,5~. Com doze vizinhos, alcançou 0,766 e 0,641. O resultado mais restrito do teste não deve ser preenchido artificialmente. Sua contribuição científica está em revelar onde a classificação é sustentada pela associação local e onde depende mais fortemente do critério escolhido.
+
+A @fig-moran localiza as associações e os contrastes entre vizinhos. A @fig-correlogramas descreve como a semelhança diminui com a distância entre receptores.
+
+![Associação espacial local da concentração média anual trienal de MP₁₀ e MP₂,₅ após correção dos testes múltiplos](../figuras-dissertacao/moran.svg){#fig-moran width=100%}
+
+![Correlogramas das concentrações modeladas por bandas de distância](../figuras-dissertacao/correlogramas.svg){#fig-correlogramas width=100%}
 
 ## Cortes de emissão e matriz territorial
 
@@ -44,6 +54,12 @@ Tabela 5 - Acurácia balanceada média na validação espacial
 | MP~2,5~ | 0,615 | 0,640 | 0,669 | 0,767 |
 
 As emissões das faixas de concentração se sobrepõem, e algumas células com pouca massa local recebem concentrações elevadas. A matriz explicita essa condição ao distinguir pressão emissora e condição receptora. Uma área com alta emissão e concentração fora da faixa superior exige investigar o transporte para outras regiões. Uma área com alta concentração e menor emissão local exige examinar contribuições externas à célula. Essas interpretações orientam hipóteses para os cenários, sem converter o corte estatístico em capacidade de suporte ou limite de licença.
+
+A @fig-emissao-concentracao identifica as células em que as faixas superiores de emissão e concentração coincidem. A variabilidade dos cortes entre blocos é quantificada na @fig-limiares.
+
+![Relação entre densidade de emissão e concentração média anual nas células municipais](../figuras-dissertacao/emissao-concentracao.svg){#fig-emissao-concentracao width=100%}
+
+![Estabilidade dos cortes de emissão nas partições de validação espacial](../figuras-dissertacao/limiares.svg){#fig-limiares width=100%}
 
 ## Regiões de referência antes da integração com ocupação
 
@@ -74,6 +90,10 @@ Os envelopes horários registram esse potencial sem atribuir uma direção únic
 
 A análise de Ribeiro et al. (2025) recomenda ampliar a interpretação além da direção, incorporando umidade, rajadas e períodos secos quando esses dados forem compatíveis. Os resultados atuais usam os parâmetros efetivamente disponíveis na meteorologia vinculada. Ainda não reproduzem uma erosão dinâmica local com umidade do solo observada, nem o campo de ventos que poderia ser investigado futuramente com CALMET.
 
+A @fig-rosa-dos-ventos resume a distribuição conjunta de direções e velocidades usada para definir os recortes por vento.
+
+![Rosa dos ventos da meteorologia usada pelo AERMOD de 2021 a 2023](../figuras-dissertacao/rosa-dos-ventos.svg){#fig-rosa-dos-ventos width=70%}
+
 ## Concordância e contribuição metodológica
 
 A reconstrução de 1 h para 24 h apresentou diferenças máximas inferiores a 0,000008 µg/m³, compatíveis com o arredondamento das saídas. Essa identidade confirma a consistência do processamento, mas não valida a magnitude ambiental. Nas séries pareadas de 2021–2023, a razão entre média modelada e observada variou de 3,36 a 16,33 nas sete estações com MP~10~ e de 2,56 a 11,82 nas quatro com MP~2,5~. As correlações diárias ficaram entre −0,07 e 0,24 para MP~10~ e entre 0,05 e 0,15 para MP~2,5~. Para MP~10~, a estação que apresentou a maior razão também apresentou a maior correlação, ainda baixa. Esse contraste exemplifica a diferença entre acertar a magnitude média e acompanhar a variabilidade em torno da média. Uma redução uniforme das taxas poderia diminuir a primeira divergência e deixar a segunda essencialmente intacta.
@@ -92,7 +112,9 @@ No ano de validação, 2023, a média do RMSE noturno entre as estações passou
 
 A execução independente de 2023 nos receptores das estações reproduziu a recomposição horária, com diferenças máximas inferiores a 0,00012 µg/m³ nos dois poluentes. Isso confirma que os fatores de entrada produziram as alterações calculadas nos pontos de monitoramento. A confirmação do perfil das estações antecede a comparação territorial nos 1.497 receptores.
 
-[Perfis horários nas estações](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=ajuste&period=PM10&product=Perfis_horarios)
+A @fig-ajuste-estacoes reúne a média das estações por hora e poluente. As faixas sombreadas correspondem ao bloco noturno adotado no ajuste. A melhora de madrugada e o desvio nos horários de transição ficam visíveis na mesma escala em cada painel.
+
+![Perfis horários observado, de referência e ajustado nas estações em 2023. Cada curva é a média dos perfis por estação.](../figuras-dissertacao/ajuste-estacoes.svg){#fig-ajuste-estacoes width=100%}
 
 ### Convenção de horário e condições da piora diurna
 
@@ -125,7 +147,13 @@ Os 24.892 registros horários elegíveis foram distribuídos entre oito direçõ
 
 Esse resultado acrescenta uma condição de interpretação à regionalização discutida por Vienneau e Briggs (2013), Liu et al. (2018) e Akhtar e Han (2026). As regiões derivadas dos dados também dependem do suporte temporal escolhido. A comparação com a referência completa torna essa dependência explícita e evita interpretar um recorte persistente como diagnóstico exaustivo. Os mapas pareados dos dois poluentes, a distribuição das horas por setor e os códigos dos eventos permanecem como produtos separados para revisão. O vento de entrada é um perfil do domínio e não comprova trajetórias tridimensionais entre cada fonte e cada zona.
 
-[Referência de 24 h com meteorologia completa](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=24h&product=Concentracoes)
+A @fig-dispersao-24h mostra o envelope diário sob meteorologia completa e a @fig-dispersao-anual apresenta a concentração média de longa duração. A @fig-indicadores-conjuntos mostra a classificação dos seis indicadores derivados do máximo de 1 h, do máximo de 24 h e da média anual para cada poluente.
+
+![Máximo modelado de 24 h em cada receptor de 2021 a 2023 com meteorologia completa](../figuras-dissertacao/dispersao-24h.svg){#fig-dispersao-24h width=100%}
+
+![Média das concentrações anuais simuladas no triênio de 2021 a 2023](../figuras-dissertacao/dispersao-anual.svg){#fig-dispersao-anual width=100%}
+
+![Perfis conjuntos de MP₁₀ e MP₂,₅ segundo o agrupamento de dois grupos dos seis indicadores](../figuras-dissertacao/indicadores-conjuntos.svg){#fig-indicadores-conjuntos width=68%}
 
 ## Densidade populacional e regiões propostas de gestão
 
@@ -158,7 +186,13 @@ Ao aplicar a mesma ponderação por moradores aos dois recortes anuais, Urbano T
 
 Três zonas exemplificam a distinção para o MP~2,5~ anual. Na Zona Industrial 150, 93,7% da área com suporte recebeu controle de fontes como papel principal. Na Zona Predominantemente Residencial 161, 36,3% foi classificada como prioridade receptora e 34,6% como controle, o que ilustra a coexistência de ocupação e pressão emissora no mesmo setor cadastral. Na Zona Mista 1, de identificador 289, 56,6% da área requer atenção à exposição e 32,2% investigação de fontes. Os percentuais são de área e os identificadores correspondem ao índice analítico do cadastro. Esses exemplos orientam a conferência das conexões entre fontes e áreas habitadas antes da escolha de intervenções.
 
-[Mapa anual das regiões de gestão](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Regioes_gestao)
+A @fig-gestao reúne os papéis de gestão. A @fig-fontes-prioridades resume as contribuições anuais ponderadas por moradores nas células classificadas como prioridade receptora. A @fig-cobertura utiliza a mancha do quintil superior, com os entornos das estações, para indicar onde convém verificar a cobertura da rede.
+
+![Regiões propostas de gestão para MP₁₀ e MP₂,₅ com base nas concentrações anuais, nas emissões e na densidade populacional](../figuras-dissertacao/gestao.svg){#fig-gestao width=100%}
+
+![Participação dos principais grupos na concentração anual recebida nas células prioritárias, ponderada pelo número estimado de moradores](../figuras-dissertacao/fontes-prioridades.svg){#fig-fontes-prioridades width=100%}
+
+![Cobertura geométrica da rede sobre o quintil superior da concentração anual modelada. A área de influência adotada é de 4 km em torno de cada estação elegível.](../figuras-dissertacao/cobertura.svg){#fig-cobertura width=100%}
 
 ## Complementação sanitária com os padrões de concentração e o SIM
 
@@ -180,7 +214,9 @@ O zero nos primeiros níveis anuais de MP~2,5~ indica que as médias atribuídas
 
 Os mapas anuais abrangem 131 zonas povoadas de MP~10~, que somam 68,0 km² no interior do raio de cobertura, e 127 zonas de MP~2,5~, com 45,5 km². Para o padrão final, as maiores frações potenciais foram 15,74% em MP~10~ e 6,77% em MP~2,5~. Para MP~2,5~, a exposição anual atribuída à área elegível só produz redução no quarto padrão intermediário e no padrão final. Essa diferença entre poluentes é específica às concentrações observadas, às metas e à função de risco de cada cálculo. A faixa sem preenchimento fica fora do suporte cartográfico da análise.
 
-[Mapa do padrão final e demais etapas no visualizador](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=conama&product=Conama_mapa_PF)
+A @fig-beneficios-conama espacializa essa fração para o padrão final. As variantes dos padrões intermediários permitem acompanhar a mesma leitura no [visualizador](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=conama&product=Andreao).
+
+![Fração anual potencialmente evitável no cenário do padrão final da Resolução Conama nº 506/2024, limitada a trechos povoados cobertos pela rede elegível](../figuras-dissertacao/beneficios-conama.svg){#fig-beneficios-conama width=100%}
 
 ### Associação de curto prazo entre material particulado e mortalidade
 
@@ -201,9 +237,9 @@ O comportamento dos resíduos é compatível com a especificação de Poisson pa
 
 As mudanças na suavização temporal tiveram efeito pequeno sobre o ajuste de referência. A janela de exposição teve maior influência. Nos mesmos 1.695 dias elegíveis para as duas janelas de MP~2,5~, a razão de risco passou de 1,010 na média do dia de ocorrência e do anterior para 0,905 na média do dia de ocorrência e dos três anteriores. A mudança persistiu com a amostra fixa, embora as duas estimativas tenham incertezas substanciais. Com Poisson condicional por mês, ano e dia da semana, as estimativas foram 1,033 e 1,001 para MP~10~ e MP~2,5~. A exclusão de 2020–2022 produziu estimativas abaixo de um para os dois poluentes e ampliou a incerteza. A mudança de recorte remove anos com padrões distintos de mortalidade e reduz o número de eventos. Portanto, não identifica isoladamente o efeito da pandemia.
 
-Figura - Razões de risco e intervalos de confiança nos testes de sensibilidade
+A @fig-riscos-relativos mostra como os riscos estimados variam entre as especificações da análise de curto prazo.
 
-[Riscos relativos e intervalos de confiança](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=serie&product=GLM)
+![Riscos relativos e intervalos de confiança para a mortalidade nos testes de sensibilidade da série temporal](../figuras-dissertacao/riscos-relativos.svg){#fig-riscos-relativos width=100%}
 
 ### Diagnósticos gráficos e informação preditiva incremental
 
@@ -233,3 +269,9 @@ A estabilidade da família Poisson e a ausência de ganho com a dispersão adici
 [Guia de leitura dos modelos e das tabelas agregadas](https://github.com/ricardosqzz/dissertacao-congonhas/blob/main/dados/gestao-ocupacao/Guia_modelos_sanitarios.md).
 
 A contribuição desta etapa é explicitar a precisão alcançada com as séries locais e mostrar quais escolhas influenciam a estimativa. O indicador de rede resume a variação temporal observada e não atribui exposição pessoal ou setorial. Permanecem possíveis diferenças por cobertura espacial e período, além de confundimento por outros poluentes, variações epidêmicas e fatores diários não medidos. Com os dados atuais, a estimativa municipal tem utilidade exploratória e não sustenta a calibração da função de risco crônico nem a contagem de mortes evitáveis por etapa da Conama. Um modelo hierárquico bayesiano passa a ter uma justificativa mais clara se houver séries comparáveis de outros municípios e interesse em compartilhar informação entre eles, como em Dominici, Samet e Zeger (2000). Para Congonhas isoladamente, uma estimativa mais estreita obtida com um prior informativo refletiria também a evidência colocada no modelo a partir de outros locais.
+
+## Alcance das evidências para a gestão municipal
+
+A classificação acrescenta informação depois de cada mudança de suporte. Os quintis diferenciam posições no campo simulado, enquanto o Moran identifica agrupamentos que dependem da vizinhança. A matriz de emissão e concentração aponta os casos em que a emissão local e a concentração recebida seguem padrões distintos. Ao restringir a prioridade receptora às células com densidade populacional elevada, a área selecionada diminuiu substancialmente e preservou a maior parte da população presente no quintil superior. A participação dos grupos se manteve semelhante quando se aplicou o mesmo peso populacional aos dois recortes. Esse resultado fundamenta a utilidade da ocupação para localizar a prioridade e previne atribuir a ela mudanças que decorrem da escolha da ponderação.
+
+O desempenho nas estações limita a adoção das classes como representação da concentração ambiental. O teste horário mostrou que o mesmo conjunto de fatores pode reduzir o erro noturno e deslocar parte dele para o dia. A grade ajustada completa permanece sem resultados auditados. Por isso, a classificação territorial apresentada neste capítulo usa a modelagem-base, e os perfis ajustados são interpretados como sensibilidade nas estações. Os cenários sanitários usam outra base de evidência, constituída pelas concentrações observadas e pelas funções de risco publicadas.

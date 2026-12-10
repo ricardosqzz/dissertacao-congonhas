@@ -25,7 +25,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Preparar dependências editoriais
-        run: pip install -r requirements-editoriais.txt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          pip install -r requirements-editoriais.txt
       - name: Gerar o livro, o artigo e os documentos Word
         run: python ferramentas/gerar.py
       - name: Preparar o visualizador
