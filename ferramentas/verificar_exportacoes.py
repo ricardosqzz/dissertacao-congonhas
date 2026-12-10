@@ -22,4 +22,7 @@ for folder,name in [(root,'Dissertacao_Congonhas'),(root/'artigo','Artigo_CMAS_C
             expected=sum(len(re.findall(r'\{#fig-',p.read_text('utf8'))) for p in (root/'capitulos').glob('*.qmd'))
             embedded=body.findall('.//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip')
             assert len(embedded)>=expected,f'Word com {len(embedded)} de {expected} figuras vetoriais'
+            ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+            centered=body.xpath('//w:p[.//w:drawing]/w:pPr/w:jc/@w:val',namespaces=ns)
+            assert len(centered)>=expected and set(centered)=={'center'},'Figuras desalinhadas no Word'
     print(name+': HTML e Word presentes e verificados')
