@@ -6,4 +6,6 @@ body.quarto-dark :is(h1,h2,h3) {color: #a7e2d1;}
 p {line-height: 1.75;}
 table {font-size: .92rem;}
 blockquote {border-left-color: #4d919b;}
+.quarto-figure {margin-block: .9rem 1.2rem;}
+.quarto-float-fig > figcaption.quarto-float-caption {margin-top: .55rem; line-height: 1.45;}
 

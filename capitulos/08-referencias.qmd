@@ -68,8 +68,6 @@ RIBEIRO, C. B. et al. A data-driven approach to predicting critical TSP episodes
 
 ROUSSEEUW, P. J. Silhouettes a graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, v. 20, p. 53-65, 1987. https://doi.org/10.1016/0377-0427(87)90125-7
 
-SILVA, I. *Modelos de regressão: do GLM ao GAM*. Módulo 06 de Análise de dados e modelagem estatística aplicada à saúde, s.d. [Material didático](https://iaradasilva.github.io/materiais_estudo/dados/index.html?page=lesson5).
-
 SOOKTAWEE, S. et al. Characterising particulate matter source contributions in the pollution control zone of mining and related industries using bivariate statistical techniques. Scientific Reports, v. 10, 21372, 2020. https://doi.org/10.1038/s41598-020-78445-5
 
 SOUTH COAST AIR QUALITY MANAGEMENT DISTRICT. Guidance document for addressing air quality issues in general plans and local planning. Chapter 2, Air quality issues regarding land use. 2005. https://www.aqmd.gov/docs/default-source/planning/air-quality-guidance/chapter-2---air-quality-issues-regarding-land-use.pdf
@@ -86,29 +84,13 @@ VARDAG, S. N.; MAIWALD, R. Optimising urban measurement networks for CO~2~ flux 
 
 VIENNEAU, D.; BRIGGS, D. J. Delimiting affinity zones as a basis for air pollution mapping in Europe. Environment International, v. 51, p. 106-115, 2013. https://doi.org/10.1016/j.envint.2012.10.012
 
-ARMSTRONG, B. G.; GASPARRINI, A.; TOBIAS, A. Conditional Poisson models: a flexible alternative to conditional logistic case cross-over analysis. *BMC Medical Research Methodology*, v. 14, art. 122, 2014. DOI: [10.1186/1471-2288-14-122](https://doi.org/10.1186/1471-2288-14-122).
-
-BHASKARAN, K. et al. Time series regression studies in environmental epidemiology. *International Journal of Epidemiology*, v. 42, n. 4, p. 1187–1195, 2013. DOI: [10.1093/ije/dyt092](https://doi.org/10.1093/ije/dyt092).
-
 BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 518, de 6 de novembro de 2026. Estabelece diretrizes para a elaboração dos Planos para Episódios Críticos de Poluição do Ar e os valores referenciais para declaração dos estados críticos de poluição atmosférica. *Diário Oficial da União*, 12 nov. 2026. [Texto oficial](https://conama.mma.gov.br/index.php?option=com_sisconama&task=arquivo.download&id=864).
 
 MMA. Ministério do Meio Ambiente e Mudança do Clima. *Guia Técnico para o Monitoramento e Avaliação da Qualidade do Ar*. Atualização 2026. Brasília, DF, 2026. [Edição oficial](https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/guia-tecnico-monitoramento-avaliacao-qualidade-do-ar-2026.pdf).
 
-BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade (SIM), arquivos nacionais de 2018 a 2025. O recurso de 2025 é preliminar. *Portal de Dados Abertos do SUS*. [Base e metadados](https://dadosabertos.saude.gov.br/dataset/sim).
-
-DOMINICI, F.; SAMET, J. M.; ZEGER, S. L. Combining evidence on air pollution and daily mortality from the 20 largest US cities: a hierarchical modelling strategy. *Journal of the Royal Statistical Society: Series A*, v. 163, n. 3, p. 263–302, 2000. DOI: [10.1111/1467-985X.00170](https://doi.org/10.1111/1467-985X.00170).
-
-GOUVEIA, N.; FLETCHER, T. Time series analysis of air pollution and mortality: effects by cause, age and socioeconomic status. *Journal of Epidemiology and Community Health*, v. 54, n. 10, p. 750–755, 2000. DOI: [10.1136/jech.54.10.750](https://doi.org/10.1136/jech.54.10.750).
+BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade (SIM), arquivo nacional de mortalidade geral de 2024. *Portal de Dados Abertos do SUS*. [Base e metadados](https://dadosabertos.saude.gov.br/dataset/sim).
 
 LIU, C. et al. Ambient particulate air pollution and daily mortality in 652 cities. *The New England Journal of Medicine*, v. 381, n. 8, p. 705–715, 2019. DOI: [10.1056/NEJMoa1817364](https://doi.org/10.1056/NEJMoa1817364).
-
-RIGBY, R. A.; STASINOPOULOS, D. M. Generalized additive models for location, scale and shape. *Journal of the Royal Statistical Society: Series C*, v. 54, n. 3, p. 507–554, 2005. DOI: [10.1111/j.1467-9876.2005.00510.x](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
-
-WOOD, S. N. *Generalized additive models: an introduction with R*. 2. ed. Boca Raton: Chapman & Hall/CRC, 2017. DOI: [10.1201/9781315370279](https://doi.org/10.1201/9781315370279).
-
-DUNN, P. K.; SMYTH, G. K. Randomized quantile residuals. *Journal of Computational and Graphical Statistics*, v. 5, n. 3, p. 236–244, 1996. DOI [10.1080/10618600.1996.10474708](https://doi.org/10.1080/10618600.1996.10474708).
-
-PISCOYA SANTIBAÑEZ, J. A.; DE MENEZES FRANCO, M. A. *EasySUS*. Versão 1.0.0. Zenodo, 2026. [Registro](https://doi.org/10.5281/zenodo.22919968).
 
 CARSLAW, D. C.; BEEVERS, S. D. Characterising and understanding emission sources using bivariate polar plots and k-means clustering. *Environmental Modelling & Software*, v. 40, p. 325–329, 2013. [Registro bibliográfico](https://kclpure.kcl.ac.uk/portal/en/publications/characterising-and-understanding-emission-sources-using-bivariate/).
 
@@ -117,8 +99,6 @@ GUEVARA, M. et al. Copernicus Atmosphere Monitoring Service TEMPOral profiles (C
 GUEVARA, M. et al. Technical note: sensitivity of the CAMS regional air quality modelling system to anthropogenic emission temporal variability. *Atmospheric Chemistry and Physics*, v. 25, p. 13245–13278, 2025. [DOI](https://doi.org/10.5194/acp-25-13245-2025).
 
 LUHAR, A. K. et al. Quantifying methane emissions from Queensland’s Surat Basin using an inverse modelling approach. *Atmospheric Chemistry and Physics*, v. 20, p. 15487–15511, 2020. [DOI](https://doi.org/10.5194/acp-20-15487-2020).
-
-WOOD, S. N. Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. *Journal of the Royal Statistical Society: Series B*, v. 73, n. 1, p. 3–36, 2011. [DOI](https://doi.org/10.1111/j.1467-9868.2010.00749.x).
 
 IBGE. *Malha Municipal 2024*. Minas Gerais. [Arquivos oficiais](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/UFs/MG/).
 

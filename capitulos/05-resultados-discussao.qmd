@@ -220,48 +220,7 @@ Os mapas anuais abrangem 131 zonas povoadas de MP~10~ (68,0 km²) e 127 de MP~2,
 
 ![Fração anual potencialmente evitável no cenário do padrão final, nos trechos povoados cobertos pela rede elegível.](../figuras-dissertacao/beneficios-conama.svg){#fig-beneficios-conama width=100%}
 
-### Obtenção dos dados e análise exploratória de 2018 a 2025
-
-De 2018 a 2025, o SIM registrou 2.938 óbitos não fetais entre residentes, dos quais 2.660 por causas não externas e 1.095 por causas circulatórias e respiratórias. A extração direta do DATASUS adotou a lógica de seleção por município e diagnóstico apresentada por Silva (s.d.) para internações, com adaptação ao sistema de mortalidade. O arquivo de 2025 é preliminar e essa característica foi preservada na apresentação. A série começa em 2018, quando Lobo Leite teve 351 médias diárias válidas de MP~10~ e 285 de MP~2,5~, com cobertura anual representativa para os dois poluentes. Matriz também atingiu o critério nos dois. Basílica teve 294 dias válidos de MP~10~ e ficou sem médias válidas de MP~2,5~ naquele ano.
-
-A @fig-exploracao-saude permite comparar o calendário de mortalidade, a variação das concentrações e a proporção efetivamente usada na regressão. A disponibilidade da série composta de MP~2,5~ foi menor no início. Em 2018 entraram 114 dias no ajuste do MP~2,5~ e 209 no do MP~10~. No período completo de 2.922 dias, as amostras foram de 2.351 dias para MP~10~ (80,5%) e de 2.205 para MP~2,5~ (75,5%). Essa seleção dependeu da cobertura diária da rede, das defasagens e da meteorologia. O mesmo período de calendário, portanto, forneceu amostras analíticas distintas.
-
-![Série mensal de óbitos, concentração média disponível e cobertura da amostra de regressão em Congonhas, 2018–2025. A área sombreada identifica os dados preliminares do SIM de 2025.](../figuras-dissertacao/exploracao-sanitaria.svg){#fig-exploracao-saude width=100%}
-
-No calendário completo, as causas não externas tiveram média de 0,91 e variância de 0,93 óbito por dia, com mediana de um óbito e 40,8% dos dias sem registro elegível. Para causas circulatórias e respiratórias, a média foi de 0,37 e 69,1% dos dias tiveram contagem zero. A média da exposição diária da rede foi de 39,8 µg/m³ para MP~10~ (intervalo interquartil de 26,5–49,2 µg/m³) e de 14,0 µg/m³ para MP~2,5~ (9,9–16,4 µg/m³). São descrições da série composta, sujeitas à disponibilidade e à localização das estações. As tabelas completas, a série mensal, os histogramas e os *boxplots* estão no [painel de exploração](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=resumo&product=Exploracao).
-
-### Distribuição das contagens e diagnóstico do ajuste
-
-No desfecho principal, a dispersão de Pearson foi de 0,982 para MP~10~ e 0,980 para MP~2,5~. Os zeros observados somaram 40,4% e 39,4% dos dias. As previsões de Poisson foram de 40,9% e 40,0%, respectivamente. Essa proximidade sustenta o modelo de contagem sem um componente adicional de zeros nesta amostra. O Q–Q dos resíduos quantílicos apontou um desvio marginal para MP~10~ (p simulado de 0,045), enquanto o de MP~2,5~ ficou dentro da variação esperada pelo teste global (p de 0,245). A maior autocorrelação residual absoluta até 30 dias ficou em torno de 0,06 para os dois poluentes.
-
-A influência de dias individuais alterou a estimativa mais do que o comportamento médio dos resíduos sugeriria. Ao retirar, como teste, o 1% de dias com maior distância de Cook, o RR de MP~10~ mudou de 1,063 para 1,033 e o de MP~2,5~, de 1,077 para 1,032. Os intervalos dessa sensibilidade incluíram 1. Os dias permaneceram no ajuste principal. A distância de Cook mede a influência de uma observação sobre o modelo, enquanto a validade dos seus dados depende da verificação das medições e dos registros de origem.
-
-### Regressão de curto prazo e sensibilidade
-
-| Poluente | Desfecho | Dias | Óbitos | RR (IC 95% robusto) |
-|---|---|---:|---:|---:|
-| MP~10~ | Causas não externas | 2.351 | 2.152 | 1,063 (1,014–1,114) |
-| MP~2,5~ | Causas não externas | 2.205 | 2.071 | 1,077 (0,945–1,226) |
-| MP~10~ | Circulatórias e respiratórias | 2.351 | 883 | 1,061 (0,986–1,142) |
-| MP~2,5~ | Circulatórias e respiratórias | 2.205 | 854 | 1,162 (0,961–1,406) |
-
-: Associação de curto prazo por incremento de 10 µg/m³ na média de concentração do dia de ocorrência e do anterior. Intervalos robustos à dependência no calendário até sete dias. {#tbl-riscos-diarios}
-
-A @tbl-riscos-diarios apresenta associações positivas nos quatro ajustes de referência. O intervalo robusto para MP~10~ e causas não externas ficou acima de 1 no período completo. Ao excluir 2025, contudo, o RR caiu para 1,023 (IC 95% robusto de 0,971–1,077), e o de MP~2,5~ ficou em 1,013 (0,882–1,164). A mudança de período reduz a amostra e altera a composição dos eventos e exposições. Por isso, a sensibilidade identifica dependência em relação ao último ano sem diagnosticar a qualidade dos registros preliminares.
-
-A direção no ajuste principal é compatível com Liu et al. (2019) e Gouveia e Fletcher (2000). Os trabalhos diferem na amplitude dos contrastes, na representatividade espacial e no número de eventos. Em Congonhas, a janela de quatro dias de MP~2,5~ deslocou a estimativa para 0,950 e a rede fixa Lobo Leite–Matriz a deslocou para 1,208. Esses contrastes ilustram a importância da definição de exposição. A @fig-riscos-relativos permite acompanhar as escolhas de janela, composição da rede, exclusões e desenho estratificado na mesma escala.
-
-![Riscos relativos e intervalos de confiança de 95% nos testes de sensibilidade da mortalidade por causas não externas, 2018–2025. Nos GLMs, a figura usa os intervalos com dispersão de Pearson.](../figuras-dissertacao/riscos-relativos.svg){#fig-riscos-relativos width=100%}
-
-### Comparação das famílias e validação temporal
-
-Nos dois poluentes, o GAM Poisson apresentou o menor critério de informação de Akaike entre os modelos estáveis. O AIC passou de 5.895,57 para 5.886,19 em MP~10~ e de 5.604,15 para 5.597,09 em MP~2,5~ em relação ao GLM Poisson auxiliar. Os GLMs de binomial negativa apresentaram dificuldades numéricas no limite de dispersão zero. Os GAMs de binomial negativa convergiram, mas a dispersão adicional ficou próxima de zero e os escores se aproximaram dos obtidos com Poisson. O conjunto difere do exemplo de Silva (s.d.), que parte de dados com sobredispersão, e sustenta a escolha de modelos mais simples para essas contagens.
-
-Na validação temporal, o ganho do GAM Poisson variou entre anos e métricas. Em 2024, seu desvio médio de Poisson diminuiu cerca de 1,58% para MP~10~ e 1,70% para MP~2,5~ frente ao GLM auxiliar. Nos outros três anos, o desvio aumentou ligeiramente com o GAM nos dois poluentes. Em uma comparação independente, incluir a concentração no GLM alterou o desvio entre −1,25% e +1,27% nas oito combinações de poluente e ano. Em 2025, ambos os poluentes registraram pequena melhora, obtida com as covariáveis observadas. A melhora no ajuste e o ganho preditivo, portanto, constituem resultados distintos.
-
-Os GAMs estimaram associações positivas de maior precisão sob a sua especificação temporal. Os intervalos de Wald do GAM e os intervalos robustos do modelo de referência respondem a tratamentos diferentes da variabilidade. A sensibilidade à janela, à rede, aos dias influentes e a 2025 limita a adoção de um coeficiente municipal único. As funções publicadas permanecem como base do cálculo de benefícios. O [painel de comparação](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=modelos&product=Ajuste_modelos) reúne as séries ajustadas, a validação por ano e os diagnósticos de cada família. Abordagens com GAMLSS ou modelos bayesianos hierárquicos exigiriam evidência adicional sobre dispersão ou séries comparáveis de outros municípios, de acordo com as questões que se pretenda responder.
-
-### Triagem retrospectiva dos níveis da Resolução Conama nº 518/2026
+## Triagem retrospectiva dos níveis da Resolução Conama nº 518/2026
 
 Entre 2018 e 2025, houve 457 dias-estação acima de 100 µg/m³ de MP~10~, 21 acima de 200 e 14 acima de 300. Os 14 registros acima do referencial de emergência concentraram-se em Pires em 2022. Para MP~2,5~, houve 33 dias-estação acima de 50 µg/m³ e nenhum acima de 105 ou 150 µg/m³. A contagem é cumulativa entre níveis e um mesmo dia pode contribuir em mais de uma estação. Os valores permitem direcionar a conferência de registros e das condições meteorológicas em datas de interesse. A declaração de episódio crítico depende das condições do art. 5º e da competência do órgão ambiental. A [triagem por estação e ano](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=saude&period=24h&product=Episodios518) serve como diagnóstico retrospectivo.
 

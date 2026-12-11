@@ -53,7 +53,10 @@ def run(path):
         if has_image or (not is_figure_caption and re.match(r'^(?:Tabela|Quadro|Figura|Table|Figure)\s+\d+\b',label)):
             pr=child(p,'pPr');keep=child(pr,'keepNext');pr.remove(keep);pr.insert(1 if pr.find(q('pStyle')) is not None else 0,keep)
         if has_image:
+            spacing=child(pr,'spacing');spacing.set(q('before'),'140');spacing.set(q('after'),'100')
             child(pr,'jc').set(q('val'),'center')
+        if is_figure_caption and not has_image:
+            spacing=child(pr,'spacing');spacing.set(q('before'),'0');spacing.set(q('after'),'180')
     if '--artigo' in sys.argv:
         # Ordem de autoria usual no manuscrito: título, autores e afiliações.
         body=root.find(q('body'))
