@@ -16,7 +16,7 @@ from matplotlib.text import Text
 from caminhos_congonhas import caminho
 import cartografia_apendices as cart
 from figuras_cenario_geral import MANAGEMENT_PALETTE, LISA
-from figuras_pos_banca import QCOL
+from figuras_analises_direcionais import QUINT as QCOL
 from svg_compativel_word import convert
 
 ROOT = caminho("")
