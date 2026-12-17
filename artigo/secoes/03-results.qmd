@@ -1,94 +1,59 @@
 # Results {#sec-article-03-results}
 
-## Spatial discrimination beyond benchmark screening
+## Benchmark screening and model performance
 
-The annual receptor quintile cutoffs were 74.74, 108.12, 140.96 and 229.73 µg/m³ for PM~10~ and 21.23, 29.40, 43.93 and 72.34 µg/m³ for PM~2.5~. These values describe the existing model scenario, whose magnitude is subject to the previously identified performance limitations. The quintile maps provide spatial discrimination without relabelling their classes as regulatory attainment. Figure 1 shows the resulting patterns.
+In 2021–2023, monitoring informed the screen in 194 zoning records for PM~10~ and 183 for PM~2.5~. Among these, 154 and 144 exceeded at least one second-stage reference, respectively. Model contributions exceeded a reference in a further 114 of 117 and 125 of 128 records. At the final targets, both screens flagged all 311 records. The binary result therefore provided no distinction among locations at the final targets.
 
-Figure 1 — Relative annual concentration quintiles for PM~10~ and PM~2.5~
+Agreement between reconstructed and native 24-hour values was within 0.000008 µg/m³. In contrast, modelled means over paired days were 3.36–16.33 times measured levels for PM~10~ and 2.56–11.82 times measured levels for PM~2.5~. Daily Pearson correlations ranged from −0.07 to 0.24 and from 0.05 to 0.15. Across the seven PM~10~ stations, the rank correlation of means on 647 common days was 0.64. Pires had the highest observed mean, whereas Matriz had the highest modelled mean. Omitting a single site produced coefficients from 0.43 to 0.77. Across the four PM~2.5~ stations, the correlation was 0.40 on 889 common days and ranged from −0.50 to 1.00 after omitting one site. These ranges describe sensitivity to individual locations.
 
-[Figure 1](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB1)
+Eleven groups for PM~10~ and eight for PM~2.5~ met the criteria for the timing experiment. Both fits selected the lowest penalty, 0.05. Night-time RMSE decreased and daytime RMSE increased at every evaluated station in 2023 (@fig-timing). The deterioration was greatest near the transitions between time blocks under weak winds. All four time-label conventions preserved the trade-off. Solar radiation favoured local time, but the interval convention varied by station. The all-hours improvement therefore failed the daytime criterion. We retained the baseline run for the territorial results.
 
-The global Moran statistic was 0.662 for PM~10~ and 0.754 for PM~2.5~, with conditional analysis subsequently locating the patterns. Global permutation pseudo-p-values were 0.001. After false-discovery adjustment, 151 PM~10~ receptors and 126 PM~2.5~ receptors were classified as high–high. Low–low outcomes comprised 109 and 87 receptors, respectively. Most locations remained locally non-significant, a result that should not be read as absence of elevated concentrations. The local maps are presented in Figure 2.
+![Mean of station-specific hourly errors in 2023. All hours combine the night and day observations within each station before calculating RMSE.](../figuras/timing.svg){#fig-timing width=100%}
 
-Figure 2 — Local concentration clusters and outliers after false discovery adjustment
+## Concentration patterns and local association
 
-[Figure 2](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB2)
+The P20, P40, P60 and P80 cutoffs for annual concentrations were 74.74, 108.12, 140.96 and 229.73 µg/m³ for PM~10~ and 21.23, 29.40, 43.93 and 72.34 µg/m³ for PM~2.5~. The highest quintile contained 202 receptors per pollutant (@fig-quintile). Global Moran’s I was 0.662 and 0.754, respectively, with permutation pseudo-p = 0.001 for each. After adjustment for multiple testing, 151 and 126 receptors showed high–high association (@fig-local). Of the 202 upper-quintile receptors, 118 and 117 also met the local high–high criterion.
 
-## Dependence on neighbourhood and classification choice
+![Annual modelled concentrations ranked separately for each pollutant across the 1,008 municipal receptors. Q5 denotes values above the 80th percentile.](../figuras/quintile.svg){#fig-quintile width=100%}
 
-The high–high support cells formed seven contiguous regions for PM~10~, covering 37.0 km², and five for PM~2.5~, covering 33.6 km². These areas describe model-support geometry. They are not residential exposure areas or entire zoning polygons.
+![Local Moran classes using eight nearest neighbours and a 5% false discovery threshold. Grey cells lack sufficient evidence of local association.](../figuras/lisa.svg){#fig-local width=100%}
 
-Ward clustering with two groups achieved the highest mean silhouette among the ten tested combinations, 0.533; the smaller group contained 200 receptors. A four-group solution was retained for comparison rather than declared optimal in advance. The concentration-profile groups and the local Moran classes answer different questions: the former summarize multivariate similarity, whereas the latter test local spatial association. Figure 3 compares the internal separation obtained across group counts.
+The Jaccard overlap between high–high sets based on four and eight neighbours was 0.252 for PM~10~ and 0.333 for PM~2.5~. Comparing twelve and eight neighbours yielded 0.766 and 0.641. Ward clustering with two groups had the highest mean silhouette for the four-feature analysis (0.533). Including short-term maxima in the six-feature analysis favoured two groups with k-means (0.481). The two scores describe separation in different feature spaces.
 
-Figure 3 — Internal separation of Ward and k means solutions
+Of 26,280 hours, 24,892 could be assigned a wind sector and 9,671 had southeasterly winds. The maximum over the eight hourly envelopes reproduced the unrestricted hourly maximum. The persistence rule retained 463 of 1,075 eligible days. At 574 PM~10~ and 749 PM~2.5~ receptors, the maximum on all eligible days exceeded the highest value retained by this rule. A daily assessment confined to persistent winds would have omitted the largest events at those locations.
 
-[Figure 3](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=PB7_agrupamentos)
+## Local emission density and the upper concentration quintile
 
-Neighbourhood choices materially affected the high–high boundaries. Jaccard overlap between the eight- and four-neighbour high–high sets was approximately 0.252 for PM~10~ and 0.333 for PM~2.5~. With twelve neighbours, overlap increased to approximately 0.766 and 0.641. These differences support retaining the sensitivity results beside the reference map. A single neighbourhood should not be selected solely because it produces the most visually coherent pattern.
+The allocation assigned 9,069.04 of 19,519.98 t/year of PM~10~ and 3,330.93 of 5,938.45 t/year of PM~2.5~ to the municipal footprint. The difference from an independent intersection calculation was below 10⁻⁶ t/year. Spatially held-out balanced accuracy was highest for the P80 target (@tbl-cuts). The fitted PM~10~ cutoff varied from 1.18 to 31.91 t/year/km² across training partitions, compared with 7.11 to 10.23 for PM~2.5~. The full-data cutoffs concealed this difference in stability.
 
-## Emissions and contributions
+| Target | PM~10~ cutoff | PM~10~ accuracy | PM~2.5~ cutoff | PM~2.5~ accuracy |
+|:---|---:|---:|---:|---:|
+| P20 | 0.00055 | 0.635 | 1.15 | 0.615 |
+| P40 | 0.094 | 0.662 | 2.05 | 0.640 |
+| P60 | 4.03 | 0.720 | 7.06 | 0.669 |
+| P80 | 28.13 | 0.796 | 8.50 | 0.767 |
 
-The allocated municipal annual mass was 9069.04 t/year for PM~10~ and 3330.93 t/year for PM~2.5~. Allocation conserved the independently calculated mass inside the municipal footprint, with absolute errors below 10⁻⁶ t/year. These totals differ from the full regional inventory because source fractions outside the footprint are retained outside municipal allocation.
+: Full-data emission-density cutoffs in t/year/km² and mean balanced accuracy across five held-out folds at each of two block sizes. {#tbl-cuts}
 
-The four full-data associative emission-density cuts were 0.00055, 0.094, 4.03 and 28.13 t/year/km² for PM~10~ and 1.15, 2.05, 7.06 and 8.50 t/year/km² for PM~2.5~. They were ordered for both pollutants, permitting five candidate intervals. Spatial-test balanced accuracy ranged from 0.635 to 0.796 across the four PM~10~ targets and from 0.615 to 0.767 for PM~2.5~. The highest target was better distinguished than the lower targets. Emission distributions overlapped among concentration bands, including high received concentrations in support cells with little in-place emission. Figure 4 shows the point distributions, and the fold variability is retained in the separate figure set.
+The P80 emission cutoff identified 153 of 202 PM~10~ upper-quintile cells and 130 of 202 PM~2.5~ cells. Another 105 and 82 cells exceeded the emission cutoff outside the upper concentration quintile. Thus, an investigation restricted to emitters in the highest concentration areas would leave out a substantial share of cells with elevated local emissions.
 
-Figure 4 - Five concentration bands and fitted emission cutoffs
+## Residential priorities and source contributions
 
-[Figure 4](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=PB12_cinco_faixas_emissao)
+The allocation located 52,734 residents, leaving 156 without sufficient spatial evidence. Applying the median urban density of 880 residents/km² reduced the annual priority area to 18.8% of its initial extent for both fractions. It retained 95.4% and 96.5% of residents originally included (@tbl-priority). All 65 PM~2.5~ priority cells were also priorities for PM~10~. The common area contained about 32,558 estimated residents.
 
-In PM~2.5~ high–high regions, the area-weighted contribution ratio was approximately 86.1% for Gerdau and 12.3% for Urban Total. Those percentages refer to the selected receiving regions under this scenario; they are neither company-wide emission shares nor estimates of population exposure. The principal contributions for both pollutants are presented in Figure 5.
+| Selection | PM~10~ cells | PM~10~ km² | Residents | PM~2.5~ cells | PM~2.5~ km² | Residents |
+|:---|---:|---:|---:|---:|---:|---:|
+| Upper quintile | 202 | 52.47 | 34,330 | 202 | 52.39 | 33,750 |
+| With density criterion | 66 | 9.87 | 32,752 | 65 | 9.82 | 32,558 |
 
-Figure 5 — Main source group contributions in high high receiving regions
+: Annual priority areas before and after applying the density criterion. Populations overlap across pollutants. {#tbl-priority}
 
-[Figure 5](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=PB9_contribuicoes_HH)
+At density cutoffs of 162 and 2,336 residents/km², priority counts ranged from 83 to 38 cells for PM~10~ and from 80 to 37 for PM~2.5~. Raising the median cutoff to the upper quartile removed about 7,000 residents per pollutant. Under the median criterion, 63 of 66 PM~10~ and 59 of 65 PM~2.5~ priority cells also qualified for source investigation (@fig-roles). A further 195 and 153 cells, respectively, had source control as their primary role.
 
-## Administrative geometry and remaining model scenarios
+![Management roles for annual concentrations. Receptor priority is shown where both priority and source-control criteria apply. Thin lines delineate planning zones.](../figuras/papel.svg){#fig-roles width=100%}
 
-All 311 zoning identifiers were retained. The Voronoi cells overlap 310 records with positive area. The remaining record is a sub-square-metre cadastral fragment with no area share assigned. The partition covers 304.070 km², of which 303.819 km² lies within the official 2024 municipal boundary (IBGE). The overlap quantifies the boundary discrepancy and the zone fractions retain heterogeneity inside extended planning polygons.
+The 304.070 km² partition overlapped 303.819 km² of the 2024 IBGE boundary. Of 311 cadastral records, 310 had positive intersection area. Of these, 149 and 136 contained multiple roles for PM~10~ and PM~2.5~, respectively. In residential zone 161, receptor priority covered 36.3% of the area and source control another 34.6% for annual PM~2.5~. In industrial zone 150, 93.7% of the area had source control as the primary role.
 
-A 2,025-receptor design with a nominal 500 m lattice remains an input proposal. The emission-timing sensitivity uses the original receptor design, so any changes in the field can be examined on the same support. The full-grid adjusted results are pending; completed station comparisons are presented below.
+With population weights held constant, the Urban Total contribution changed from 77.9% to 78.4% for PM~10~ and from 73.3% to 74.4% for PM~2.5~ after the density criterion was applied. Urban nuclei accounted for 66.9% and 63.6% of the urban subtotal. Roads accounted for 33.1% and 36.3%. The three urban components reproduced the annual group output to within 0.000011 µg/m³ at every municipal receptor (@fig-shares). In contrast, area weighting of PM~2.5~ high–high cells attributed 86.1% to Gerdau and 12.3% to Urban Total. This comparison changes both the selected locations and their weights.
 
-## Wind-conditioned results and proposed regions
-
-The directional analysis included 24,892 valid hours of the 26,280-hour calendar. The southeast wind-from sector contained 9,671 hours, or 36.8% of the full calendar. The daily persistence selection retained 463 days. Sector frequency does not identify the sector with the highest concentration peak. All directional envelopes use the same existing dispersion scenario and therefore retain its source and meteorological limitations.
-
-In the concentration-and-emission baseline, each pollutant had 202 receptors above P80. Among them, 118 PM~10~ and 117 PM~2.5~ receptors also met the reference local high–high criterion. Retaining both outcomes separates descriptive priority from statistical local support. Source-control roles identified 105 PM~10~ and 82 PM~2.5~ receptors with elevated in-place emission outside the highest concentration band. These are candidates for investigating exported contributions rather than evidence that their emissions are harmless. Figure 6 presents the management roles, while the attribute tables retain their overlap with each zoning record. For PM~2.5~, the 202 receiving-priority receptors formed 14 regions covering 52.39 km² and intersecting 137 zoning records. Across this selected receiving support, the ratio of area-weighted concentration contributions was 74.7% for Gerdau, 16.5% for Urban Total and 8.9% for other groups. Urban Total combines railways, urban nuclei and urban roads, where road resuspension is a major included process. These shares differ from the high–high-only result because the receiving domain is different; neither result estimates the share of locally emitted mass.
-
-Figure 6 - Proposed management roles from concentration and associated emission classes
-
-[Figure 6](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB11)
-
-The hourly directional envelopes for PM~10~ and PM~2.5~ are presented in Figures 7 and 8. They retain the maximum at each receptor within each wind-from sector, with the contributing date and hour available in the separate tables. Daily persistent-direction envelopes remain supplementary outputs.
-
-Figure 7 - Wind-conditioned hourly concentration envelopes for PM~10~
-
-[Figure 7](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB15_PM10_1h)
-
-Figure 8 - Wind-conditioned hourly concentration envelopes for PM~2.5~
-
-[Figure 8](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=sintese&period=resumo&product=Figura_PB15_PM25_1h)
-
-## Complete meteorology and temporal support
-
-The reference analysis retained all 311 zoning records for each of the six concentration fields. Hourly envelopes used 24,892 valid hours. Daily analysis with complete meteorology retained 1,075 days, compared with 463 days meeting the directional-persistence criteria. Global Moran statistics for hourly maxima were 0.694 for PM~10~ and 0.768 for PM~2.5~, compared with 0.675 and 0.757 for daily maxima. Annual-mean values remained 0.662 and 0.754. Conditional local tests identified 140/125 high-high receptors in the hourly fields, 157/104 in the daily fields and 151/126 in the annual fields for PM~10~/PM~2.5~, respectively.
-
-The joint six-indicator comparison favoured k-means with two groups and an internal silhouette of 0.481. This cannot be interpreted as an improvement or deterioration relative to the four-indicator Ward solution because the features differ. The hourly reference equalled the union of the eight directional envelopes. The complete daily reference exceeded the union of persistent-direction daily envelopes at 574 PM~10~ and 749 PM~2.5~ municipal receptors. Variable-direction days therefore contributed information that would have been lost if the directional subset had been treated as the complete daily scenario.
-
-## Receiving priorities and source control after accounting for population density
-
-The annual occupancy screen identified 66 receiving-priority cells for PM~10~ and 65 for PM~2.5~. They cover 9.87 and 9.82 km² and contain an estimated 32,752 and 32,558 allocated residents, respectively. The median density cutoff was 880 inhabitants per km². At lower and higher density cutoffs of 162 and 2,336 inhabitants per km², priorities ranged from 83 to 38 cells for PM~10~ and from 80 to 37 for PM~2.5~.
-
-| Annual management role | PM~10~ cells | PM~2.5~ cells |
-|---|---:|---:|
-| Receiving priority | 66 | 65 |
-| Primary source control | 195 | 153 |
-| Follow-up | 424 | 439 |
-| Lower relative impact | 323 | 351 |
-
-The density screen retained 95.4% and 96.5% of the population allocated to the upper quintile of PM~10~ and PM~2.5~, respectively. Under the same population weights, the Urban Total share changed from 77.9% to 78.4% for PM~10~ and from 73.3% to 74.4% for PM~2.5~. Scof remained the second group for PM~10~ and Gerdau for PM~2.5~. The pronounced contrast with the high–high region involves a different receiving domain and area weighting. The principal effect of the density criterion was to narrow the receiving area while retaining the leading contributors under population weighting.
-
-[Annual management map](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/#mode=geral&period=anual&product=Regioes_gestao)
-
-## Agreement at monitoring receptors and timing sensitivity
-
-Base mean model-to-observation ratios ranged from 3.36 to 16.33 for PM~10~ and 2.56 to 11.82 for PM~2.5~. Daily correlations were −0.07 to 0.24 and 0.05 to 0.15, respectively. In the 2023 test, night-time RMSE decreased at all seven PM~10~ and four PM~2.5~ stations, while daytime RMSE increased at all of them. The mean night-time RMSE across stations decreased from 758.5 to 351.3 µg/m³ for PM~10~ and from 301.5 to 148.7 µg/m³ for PM~2.5~. Daytime RMSE increased from 309.4 to 391.7 and from 135.5 to 169.7 µg/m³, respectively. These changes persisted under the four time-label conventions. Solar radiation favoured local time. The start or end convention varied among stations and remains subject to documentary verification. The largest deterioration occurred close to the transitions at 06:00 and 21:00 and under weak winds. [Station diagnostics and full results](https://ricardosqzz.github.io/dissertacao-congonhas/capitulos/05-resultados-discussao.html)
+![Contributions to annual primary concentrations weighted by allocated residents in priority cells. The three urban components replace their subtotal.](../figuras/contributions.svg){#fig-shares width=100%}

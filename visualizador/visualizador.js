@@ -1,4 +1,3 @@
-
 "use strict";
 const D = window.CONGONHAS_DATA;
 const results = window.CONGONHAS_RESULTS;
@@ -62,7 +61,7 @@ function buttons(id, values, caption) {
     const active = state[id] === value || (id === "mode" && value === "geral" && state.mode === "direcional");
     button.setAttribute("aria-pressed",String(active));
     button.addEventListener("click", () => {
-      if (id === "mode" && value === "saude" && state.mode !== "saude") state.period = "serie";
+      if (id === "mode" && value === "saude" && state.mode !== "saude") state.period = "conama";
       if (id === "mode" && value === "geral" && state.period === "resumo") state.period = "anual";
       state[id] = value;
       sync(true);
@@ -85,16 +84,41 @@ function buttons(id, values, caption) {
 }
 
 const sanitaryStages = ["PI-1","PI-2","PI-3","PI-4","PF"];
+const sihPanels = {
+  SihSerie:["Série e cobertura","serie","O SIH/SUS registrou 3.008 internações respiratórias e 3.269 circulatórias de residentes de Congonhas em 2018–2025. São eventos financiados pelo SUS. Uma pessoa pode ter sido internada mais de uma vez."],
+  SihRR:["Associações e valores de p","associacao","Os intervalos robustos de 95% das quatro razões de taxas de referência incluem 1. Após a correção de Holm, os quatro valores de p foram iguais a 1. A análise não identificou um aumento ou uma redução consistente dessas contagens com a exposição."],
+  SihResp:["Resíduos · respiratórias","residuos-respiratorias","Os gráficos comparam quantis, autocorrelação e frequências simuladas com os dados. A dependência residual em torno de 19 dias motivou uma análise com janela de covariância mais longa."],
+  SihCirc:["Resíduos · circulatórias","residuos-circulatorias","A dispersão de Pearson de cerca de 1,27 a 1,28 supera o valor esperado de 1 sob a hipótese de Poisson. Os testes incluíram modelos de distribuição binomial negativa."],
+  SihFamResp:["Modelos · respiratórias","familias-respiratorias","A comparação reúne modelos lineares generalizados e aditivos com duas distribuições para as contagens. O AIC informa o ajuste nos dias usados na estimação."],
+  SihFamCirc:["Modelos · circulatórias","familias-circulatorias","A associação inversa com MP₂,₅ em alguns ajustes dependeu da especificação. A análise de referência com incerteza robusta não sustenta uma interpretação protetora."],
+  SihValid:["Validação temporal","validacao","Cada ano de 2022 a 2025 foi avaliado a partir dos anteriores. A variação do erro ao incluir o poluente ficou entre −2,48% e +0,50%. As diferenças pequenas e variáveis entre anos limitam o uso preditivo."],
+};
+
+function sihDetails(el) {
+  const [label,asset,reading]=sihPanels[state.product];
+  el.append(make("p","Análise exploratória pelo roteiro de Iara da Silva. Dados obtidos diretamente do SIH/SUS por município de residência, data de admissão e diagnóstico principal. Causas respiratórias J00–J99 e circulatórias I00–I99.",{class:"meta"}),
+    make("img",undefined,{src:"dados/sih-"+asset+".webp",alt:label+" de internações em Congonhas",class:"health-chart"}),
+    make("p",reading));
+  if (state.product==="SihRR") el.append(table(["Desfecho","Poluente","Dias","RR por 10 µg/m³","IC 95% robusto","p bruto"],[
+    ["Respiratório","MP₁₀","2.351","1,015","0,973–1,059","0,497"],
+    ["Respiratório","MP₂,₅","2.205","1,068","0,942–1,210","0,305"],
+    ["Circulatório","MP₁₀","2.351","1,000","0,955–1,048","0,989"],
+    ["Circulatório","MP₂,₅","2.205","0,959","0,820–1,121","0,597"]
+  ]));
+  el.append(files([["Método e resultados do SIH (PDF)","Texto_internacoes_SIH_2018_2025.pdf"],["Totais anuais (CSV)","SIH_totais_anuais.csv"]]));
+}
+
 const healthProducts = {
   conama:{Andreao:"Estimativas por etapa", ...Object.fromEntries(sanitaryStages.map(s=>["Conama_mapa_"+s,"Mapa · "+s]))},
+  sih:Object.fromEntries(Object.entries(sihPanels).map(([key,entry])=>[key,entry[0]])),
   resumo:{Exploracao:"Série bruta e cobertura", Descritiva:"Estatística descritiva", SIM:"Contagens anuais"},
   serie:{distribuicoes:"Histogramas e boxplots", residuos:"Resíduos e Q–Q", historico:"Série ajustada", GLM:"Estimativas de associação", validacao:"Ganho com a exposição"},
   modelos:{Ajuste_modelos:"Ajuste dos modelos", Validacao_modelos:"Validação por ano", Guia_modelos:"Guia de leitura"},
   anual:{Metas:"Metas anuais e fração evitável"},
   "24h":{Metas_diarias:"Metas diárias por estação", Episodios518:"Triagem pela Resolução 518"},
 };
-const healthTabs = {conama:"Andreão · etapas da Conama",resumo:"Dados e exploração",serie:"Contagens e associação",
-  modelos:"Comparar modelos",anual:"Cobertura anual","24h":"Metas diárias e episódios"};
+const healthTabs = {conama:"Andreão · Conama",sih:"Internações · SIH",resumo:"Mortalidade · SIM",serie:"SIM · associação",
+  modelos:"SIM · modelos",anual:"Cobertura anual","24h":"Metas diárias e episódios"};
 const managementCaption = "As cores classificam as células de Voronoi. Os limites finos mostram as 311 zonas do Plano Diretor. A prioridade combina Q5 de concentração e densidade a partir de 880 hab/km². A faixa superior de emissão indica controle de fontes e os dois papéis podem coexistir.";
 
 function sync(remember=false) {
@@ -210,7 +234,7 @@ function healthBenefits(pane) {
 }
 
 function healthExploration(el) {
-  el.append(make("p","Congonhas, 2018–2025. Óbitos não fetais por residência e data de ocorrência, extraídos do SIM/DATASUS. O arquivo de 2025 é preliminar. O EasySUS trata de internações do SIH/SUS e seu software está com acesso restrito.",{class:"meta"}));
+  el.append(make("p","Congonhas, 2018–2025. Óbitos não fetais por residência e data de ocorrência, extraídos do SIM/DATASUS. O arquivo de 2025 é preliminar. As internações são analisadas separadamente no painel do SIH/SUS.",{class:"meta"}));
   if (state.product === "Exploracao") {
     el.append(make("img",undefined,{src:"dados/Saude_exploracao_2018_2025.webp",class:"health-chart",
       alt:"Série mensal de mortalidade, médias de concentração e cobertura da amostra dos modelos entre 2018 e 2025."}));
@@ -233,6 +257,7 @@ function healthExploration(el) {
 
 function healthDetails() {
   const el = $("results");
+  if (state.period === "sih") return sihDetails(el);
   if (state.period === "modelos") {
     renderHealthModels(el);
   } else if (state.period === "conama") {
@@ -323,7 +348,7 @@ function paintMap() {
 function render(entry,health,hourly) {
   $("status").textContent = "";
   $("figureTitle").textContent = hourly ? "Perfis horários · "+pollutants[state.period] : health ? healthProducts[state.period][state.product] : label(state.product);
-  $("figureSub").textContent = hourly ? "Cenário de ajuste · comparação nas estações" : health ? ("Avaliação sanitária · Congonhas"+(["resumo","serie","modelos"].includes(state.period) ? " · Mortalidade de residentes, 2018–2025" : "")) :
+  $("figureSub").textContent = hourly ? "Cenário de ajuste · comparação nas estações" : health ? ("Avaliação sanitária · Congonhas"+(state.period==="sih" ? " · Internações de residentes, 2018–2025" : ["resumo","serie","modelos"].includes(state.period) ? " · Mortalidade de residentes, 2018–2025" : "")) :
     (state.mode === "direcional" ? "Vento de "+names[dirs.indexOf(state.direction)] : modes[state.mode])+" · "+(periodNames[state.period] || state.period);
   const managed = state.mode === "geral" && state.product === "Regioes_gestao";
   const generalNetwork = state.mode === "geral" && state.product === "Cobertura_prioridades";

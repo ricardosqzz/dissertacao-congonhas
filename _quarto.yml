@@ -15,11 +15,12 @@ book:
       - text: "Baixar Word"
         href: "https://ricardosqzz.github.io/dissertacao-congonhas/downloads/Dissertacao_Congonhas.docx"
   repo-actions: [edit, issue, source]
-  title: "Integração territorial de emissões e concentrações de material particulado para a gestão da qualidade do ar em Congonhas Minas Gerais"
+  title: "Integração territorial de emissões e concentrações de material particulado para a gestão da qualidade do ar em Congonhas, Minas Gerais"
   author: "Ricardo Silva Queiroz"
   output-file: Dissertacao_Congonhas
   chapters:
     - index.qmd
+    - capitulos/01-introducao.qmd
     - capitulos/02-objetivos.qmd
     - capitulos/03-revisao.qmd
     - capitulos/04-metodologia.qmd
@@ -50,4 +51,3 @@ format:
     reference-doc: modelos/referencia-smarh.docx
     toc-title: Sumário
     link-citations: true
-

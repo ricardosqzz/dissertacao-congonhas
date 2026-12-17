@@ -47,11 +47,12 @@ const objectives = [
   {
     name:"Exposição e saúde", action:"Avaliar",
     question:"O que a exposição observada permite estimar sobre saúde?",
-    reading:"Use os cenários Conama para avaliar benefícios potenciais segundo riscos publicados. Consulte a série temporal e a comparação de modelos para entender o que os dados locais de mortalidade permitem concluir.",
+    reading:"Use os cenários Conama para avaliar benefícios potenciais segundo riscos publicados. As análises exploratórias seguindo o roteiro de Iara da Silva ficam em painéis independentes para mortalidade e internações.",
     entry:["saude","conama","Andreao"],
     links:[
       ["Andreão por etapa","saude","conama","Andreao"],
-      ["Dados e exploração","saude","resumo","Exploracao"],
+      ["Internações · SIH/SUS","saude","sih","SihSerie"],
+      ["Mortalidade · SIM","saude","resumo","Exploracao"],
       ["Série temporal","saude","serie","GLM"],
       ["Comparação de modelos","saude","modelos","Ajuste_modelos"],
       ["Guia de leitura","saude","modelos","Guia_modelos"],

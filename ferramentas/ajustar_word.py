@@ -14,12 +14,117 @@ def child(parent,name):
         else:parent.append(node)
     return node
 
+def paragraph(txt,size=12,space=0,bold=False,align='center',new=False,indent=0):
+    p=ET.Element(q('p'))
+    pr=child(p,'pPr')
+    if new:child(pr,'pageBreakBefore')
+    sp=child(pr,'spacing')
+    for k,v in [('before',space*20),('after',80),('line',280),('lineRule','auto')]:sp.set(q(k),str(v))
+    if indent:child(pr,'ind').set(q('left'),str(indent))
+    child(pr,'jc').set(q('val'),align)
+    r=child(p,'r')
+    f=child(r,'rPr')
+    font=child(f,'rFonts')
+    for a in ('ascii','hAnsi','cs'):font.set(q(a),'Arial')
+    if bold:child(f,'b')
+    child(f,'color').set(q('val'),'000000')
+    child(f,'sz').set(q('val'),str(2*size))
+    child(r,'t').text=txt
+    return p
+
+
+def front(root):
+    body=root.find(q('body'))
+    def text(p):return ''.join(x.text or '' for x in p.iter(q('t'))).strip()
+    if not any(text(el)=='Resumo' for el in list(body)[:7]):return
+    toc=body.find(q('sdt'))
+    intro=next(el for el in body if text(el).startswith('1. Introdução'))
+    title,author=body[0],body[1]
+    subject,student=text(title),text(author)
+    program='Programa de Pós-Graduação em Saneamento, Meio Ambiente e Recursos Hídricos'
+    cover=[paragraph('UNIVERSIDADE FEDERAL DE MINAS GERAIS',bold=True),paragraph('Escola de Engenharia'),
+           paragraph(program),paragraph(student,space=89),paragraph(subject.upper(),14,94,True),
+           paragraph('Belo Horizonte',space=174),paragraph('2026')]
+    cover.extend([paragraph(student,new=True),paragraph(subject.upper(),14,106,True),
+                  paragraph('Dissertação apresentada ao '+program+' da Universidade Federal de Minas Gerais, como requisito parcial à obtenção do título de Mestre em Saneamento, Meio Ambiente e Recursos Hídricos.',11,64,align='both',indent=4040),
+                  paragraph('Área de concentração em Meio Ambiente',11,9,align='left',indent=4040),
+                  paragraph('Linha de pesquisa em Caracterização, prevenção e controle da poluição',11,8,align='left',indent=4040),
+                  paragraph('Orientadora Prof.ª Taciana Toledo de Almeida Albuquerque',11,8,align='left',indent=4040),
+                  paragraph('Belo Horizonte',space=89),paragraph('2026')])
+    body.remove(author);body.remove(title)
+    for pos,p in enumerate(cover):body.insert(pos,p)
+    if toc is not None:body.remove(toc)
+    for el in body.findall(q('p')):
+        if text(el)=='Abstract': child(child(el,'pPr'),'pageBreakBefore')
+    marker=intro.getprevious()
+    if marker is None or marker.tag!=q('bookmarkStart'):marker=intro
+    items={'Figura':[],'Tabela':[]}
+    idx=max([int(x.get(q('id'))) for x in root.iter(q('bookmarkStart'))]+[0])
+    for p in body.iter(q('p')):
+        style=p.find(q('pPr')+'/'+q('pStyle'))
+        if style is None or style.get(q('val'))!='ImageCaption':continue
+        m=re.match(r'^(Figura|Tabela)\s+(\d+(?:\.\d+)*):\s*(.+)',text(p))
+        if not m:continue
+        key,number,caption=m.groups()
+        idx+=1
+        name=f'item_{idx}'
+        start=ET.Element(q('bookmarkStart'),{q('id'):str(idx),q('name'):name})
+        p.insert(1,start);p.append(ET.Element(q('bookmarkEnd'),{q('id'):str(idx)}))
+        short=re.split(r'\.\s+(?=[A-ZÉÓÍ])',caption)[0].rstrip('.')
+        row=paragraph(f'{number}   {short}',10,2,align='left')
+        prop=row.find(q('pPr'))
+        tabs=ET.Element(q('tabs'));prop.insert(0,tabs)
+        ET.SubElement(tabs,q('tab'),{q('val'):'right',q('leader'):'dot',q('pos'):'8980'})
+        child(prop,'keepLines')
+        run=row.find(q('r'));row.remove(run)
+        ET.SubElement(row,q('hyperlink'),{q('anchor'):name}).append(run)
+        ET.SubElement(ET.SubElement(row,q('r')),q('tab'))
+        ET.SubElement(row,q('fldSimple'),{q('instr'):f' PAGEREF {name} \\h '})
+        items[key].append(row)
+    def insert(p):body.insert(body.index(marker),p)
+    for typ,rows in items.items():
+        if rows:
+            insert(paragraph('LISTA DE '+typ.upper()+'S',14,0,True,new=True))
+            for row in rows:insert(row)
+    insert(paragraph('LISTA DE ABREVIATURAS E SIGLAS',14,0,True,new=True))
+    for term in [
+        'ABC    Ordenação por participação acumulada em três classes',
+        'AERMET    Processador meteorológico do sistema AERMOD',
+        'AERMOD    Modelo de dispersão do comitê de modelagem da AMS e da EPA',
+        'AMS    American Meteorological Society',
+        'Conama    Conselho Nacional do Meio Ambiente',
+        'EPA    Environmental Protection Agency',
+        'IBGE    Instituto Brasileiro de Geografia e Estatística',
+        'IC    Intervalo de confiança',
+        'MAE    Erro absoluto médio',
+        'MMA    Ministério do Meio Ambiente e Mudança do Clima',
+        'MP    Material particulado',
+        'OMS    Organização Mundial da Saúde',
+        'P98    Percentil 98',
+        'PF    Padrão final',
+        'PI    Padrão intermediário',
+        'RMSE    Raiz do erro quadrático médio',
+        'RR    Risco relativo',
+        'SIM    Sistema de Informações sobre Mortalidade',
+        'SIRGAS    Sistema de Referência Geocêntrico para as Américas',
+        'UTC    Tempo Universal Coordenado',
+        'UTM    Projeção Universal Transversa de Mercator',
+        'WRF    Weather Research and Forecasting']:
+        insert(paragraph(term,11,3,align='left'))
+    if toc is not None:
+        child(child(next(toc.iter(q('p'))),'pPr'),'pageBreakBefore')
+        insert(toc)
+
+
+
 def run(path):
     path=Path(path)
     with zipfile.ZipFile(path) as archive:files={n:archive.read(n) for n in archive.namelist()}
     root=ET.fromstring(files['word/document.xml'])
     # Cabeçalhos das tabelas repetidos; dimensões preservadas no modelo.
     for table in root.iter(q('tbl')):
+        if len(table.findall(q('tr')))==1 and table.find('.//'+q('pStyle')+'[@'+q('val')+'="ImageCaption"]') is not None:
+            continue
         rows=table.findall(q('tr'))
         if rows:child(child(rows[0],'trPr'),'tblHeader')
         for row_index,row in enumerate(rows):
@@ -45,9 +150,12 @@ def run(path):
                         size=child(child(cell,'tcPr'),'tcW');size.set(q('w'),str(width));size.set(q('type'),'dxa')
     for p in root.iter(q('p')):
         pr=p.find(q('pPr'));style=pr.find(q('pStyle')) if pr is not None else None
-        if style is not None and style.get(q('val'),'').startswith('Heading'):
+        if style is not None and style.get(q('val'),'').startswith(('Heading','Ttulo1','Ttulo2','Ttulo3','Ttulo4')):
+            if style.get(q('val')) in {'Heading1','Ttulo1'} and '--artigo' not in sys.argv:
+                child(pr,'pageBreakBefore')
+            child(pr,'keepLines')
             child(pr,'keepNext')
-        label=''.join(p.itertext())
+        label=''.join(z.text or '' for z in p.iter(q('t')))
         has_image = p.find('.//'+q('drawing')) is not None
         is_figure_caption = style is not None and style.get(q('val')) in {'ImageCaption','Caption'}
         if has_image or (not is_figure_caption and re.match(r'^(?:Tabela|Quadro|Figura|Table|Figure)\s+\d+\b',label)):
@@ -56,7 +164,18 @@ def run(path):
             spacing=child(pr,'spacing');spacing.set(q('before'),'140');spacing.set(q('after'),'100')
             child(pr,'jc').set(q('val'),'center')
         if is_figure_caption and not has_image:
-            spacing=child(pr,'spacing');spacing.set(q('before'),'0');spacing.set(q('after'),'180')
+            child(pr,'keepLines')
+            if label.startswith(('Table','Tabela')):child(pr,'keepNext')
+            spacing=child(pr,'spacing');spacing.set(q('line'),'250');spacing.set(q('lineRule'),'auto');spacing.set(q('before'),'0');spacing.set(q('after'),'130')
+            for r in p.iter(q('r')):child(child(r,'rPr'),'sz').set(q('val'),'20')
+    if '--artigo' not in sys.argv:
+        front(root)
+        for sec in root.iter(q('sectPr')):
+            if sec.find(q('titlePg')) is None:
+                title=ET.Element(q('titlePg'))
+                next_item=next((e for e in sec if e.tag in [q('textDirection'),q('docGrid'),q('printerSettings')]),None)
+                if next_item is None:sec.append(title)
+                else:sec.insert(sec.index(next_item),title)
     if '--artigo' in sys.argv:
         # Ordem de autoria usual no manuscrito: título, autores e afiliações.
         body=root.find(q('body'))

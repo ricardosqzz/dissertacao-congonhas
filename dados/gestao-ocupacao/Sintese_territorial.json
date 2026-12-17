@@ -1,0 +1,63 @@
+{
+  "PM10": {
+    "zflag_m": 0.0,
+    "urban_max_abs": 1.0000000031595846e-05,
+    "priority_cells": 66,
+    "also_control": 63,
+    "area_retained_pct": 18.81748725673216,
+    "residents_retained_pct": 95.40317687279095,
+    "shares_total_pct": {
+      "URB": 78.44984176112182,
+      "URB-VIA": 25.97605345515275,
+      "URB-FER": 0.005698319562086818,
+      "URB-NUC": 52.46809008832158
+    },
+    "shares_urban_pct": {
+      "URB-VIA": 33.111670937781255,
+      "URB-FER": 0.007263646980242595,
+      "URB-NUC": 66.88106554514904
+    },
+    "days": 647,
+    "stations": 7,
+    "spearman": 0.642857142857143,
+    "omit_one_range": [
+      0.4285714285714286,
+      0.7714285714285715
+    ],
+    "observed_max_station": "pires",
+    "modelled_max_station": "matriz"
+  },
+  "PM25": {
+    "zflag_m": 1.5,
+    "urban_max_abs": 1.000000000672685e-05,
+    "priority_cells": 65,
+    "also_control": 59,
+    "area_retained_pct": 18.752834896634326,
+    "residents_retained_pct": 96.46786108754385,
+    "shares_total_pct": {
+      "URB": 74.41300572180866,
+      "URB-VIA": 27.0286011357751,
+      "URB-FER": 0.022889902781123392,
+      "URB-NUC": 47.36151471980622
+    },
+    "shares_urban_pct": {
+      "URB-VIA": 36.322415515401865,
+      "URB-FER": 0.03076062115632955,
+      "URB-NUC": 63.64682391256466
+    },
+    "days": 889,
+    "stations": 4,
+    "spearman": 0.39999999999999997,
+    "omit_one_range": [
+      -0.5,
+      1.0
+    ],
+    "observed_max_station": "matriz",
+    "modelled_max_station": "matriz"
+  },
+  "intersection": {
+    "cells": 65,
+    "area_km2": 9.824585909976308,
+    "residents": 32558.009494667538
+  }
+}

@@ -16,19 +16,17 @@ BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 506, de 5 de julho d
 
 BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 513, de 7 de abril de 2026. Reestrutura o Programa Nacional de Controle da Qualidade do Ar. Diário Oficial da União, 9 abr. 2026. https://conama.mma.gov.br/index.php?id=850&option=com_sisconama&task=arquivo.download
 
+BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 518, de 6 de novembro de 2026. Estabelece diretrizes para a elaboração dos Planos para Episódios Críticos de Poluição do Ar e os valores referenciais para declaração dos estados críticos de poluição atmosférica. *Diário Oficial da União*, 12 nov. 2026. [Texto oficial](https://conama.mma.gov.br/index.php?option=com_sisconama&task=arquivo.download&id=864).
+
 BRASIL. Lei nº 10.257, de 10 de julho de 2001. Estatuto da Cidade. Diário Oficial da União, 2001.
 
 BRASIL. Lei nº 14.850, de 2 de maio de 2024. Institui a Política Nacional de Qualidade do Ar. Diário Oficial da União, 2024a.
 
-BRASIL. Ministério da Saúde. Morbidade Hospitalar do SUS, por local de residência. Departamento de Informática do SUS. https://datasus.saude.gov.br/acesso-a-informacao/morbidade-hospitalar-do-sus-sih-sus
-
-BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade. Base de mortalidade geral de 2023. https://dadosabertos.saude.gov.br/dataset/sim/resource/2a7269c5-91b2-4569-8b36-3ab775328555
+BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade (SIM), arquivo nacional de mortalidade geral de 2024. *Portal de Dados Abertos do SUS*. [Base e metadados](https://dadosabertos.saude.gov.br/dataset/sim).
 
 BRASIL. Ministério do Meio Ambiente e Mudança do Clima. Relatório Anual de Acompanhamento da Qualidade do Ar 2025. https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/relatorio-anual-qualidade-do-ar-2025.pdf
 
-BRASIL. Ministério do Meio Ambiente. Guia técnico para o monitoramento e avaliação da qualidade do ar. 2020. https://conama.mma.gov.br/conama-em-pauta/91-guia-tecnicopara-o-monitoramento-e-avaliacao-da-qualidade-do-ar
-
-CARSLAW, D. C.; BEEVERS, S. D. Characterising and understanding emission sources using bivariate polar plots and k-means clustering. Environmental Modelling & Software, v. 40, p. 325–329, 2013. https://doi.org/10.1016/j.envsoft.2012.09.005
+CARSLAW, D. C.; BEEVERS, S. D. Characterising and understanding emission sources using bivariate polar plots and k-means clustering. *Environmental Modelling & Software*, v. 40, p. 325–329, 2013. [Registro bibliográfico](https://kclpure.kcl.ac.uk/portal/en/publications/characterising-and-understanding-emission-sources-using-bivariate/).
 
 CHEN, J.; HOEK, G. Long-term exposure to PM and all-cause and cause-specific mortality. Environment International, v. 143, 105974, 2020. https://doi.org/10.1016/j.envint.2020.105974
 
@@ -38,17 +36,31 @@ CLAPPIER, A. et al. Source apportionment and sensitivity analysis two methodolog
 
 DI, Q. et al. Air pollution and mortality in the Medicare population. New England Journal of Medicine, v. 376, p. 2513–2522, 2017. https://doi.org/10.1056/NEJMoa1702747
 
-GASPARRINI, A.; ARMSTRONG, B.; KENWARD, M. G. Distributed lag non-linear models. Statistics in Medicine, v. 29, p. 2224–2234, 2010. https://doi.org/10.1002/sim.3940
+GUEVARA, M. et al. Copernicus Atmosphere Monitoring Service TEMPOral profiles (CAMS-TEMPO). *Earth System Science Data*, v. 13, p. 367–404, 2021. [DOI](https://doi.org/10.5194/essd-13-367-2021).
+
+GUEVARA, M. et al. Technical note: sensitivity of the CAMS regional air quality modelling system to anthropogenic emission temporal variability. *Atmospheric Chemistry and Physics*, v. 25, p. 13245–13278, 2025. [DOI](https://doi.org/10.5194/acp-25-13245-2025).
+
+IBGE. *Malha Municipal 2024*. Minas Gerais. [Arquivos oficiais](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/UFs/MG/).
+
+IBGE. Instituto Brasileiro de Geografia e Estatística. *Censo Demográfico 2022. Congonhas, Minas Gerais*. [Panorama municipal](https://www.ibge.gov.br/cidades-e-estados/mg/congonhas.html).
+
+IBGE. Instituto Brasileiro de Geografia e Estatística. *Estimativas da população residente nos municípios brasileiros em 2024*. [SIDRA, tabela 6579](https://sidra.ibge.gov.br/tabela/6579).
 
 LIU, C. et al. Ambient particulate air pollution and daily mortality in 652 cities. New England Journal of Medicine, v. 381, p. 705–715, 2019. https://doi.org/10.1056/NEJMoa1817364
 
 LIU, J.; LI, W.; WU, J. A framework for delineating the regional boundaries of PM~2.5~ pollution. Environmental Pollution, v. 235, p. 642-651, 2018. https://doi.org/10.1016/j.envpol.2017.12.064
 
+LUHAR, A. K. et al. Quantifying methane emissions from Queensland’s Surat Basin using an inverse modelling approach. *Atmospheric Chemistry and Physics*, v. 20, p. 15487–15511, 2020. [DOI](https://doi.org/10.5194/acp-20-15487-2020).
+
 MAPBIOMAS BRASIL. Coleção 10.1 da série de mapas anuais de cobertura e uso da terra do Brasil. Recorte de 2024 para Congonhas. https://brasil.mapbiomas.org/
 
 MENNIS, J. Generating surface models of population using dasymetric mapping. The Professional Geographer, v. 55, p. 31–42, 2003. https://doi.org/10.1111/0033-0124.10042
 
+MMA. Ministério do Meio Ambiente e Mudança do Clima. *Guia Técnico para o Monitoramento e Avaliação da Qualidade do Ar*. Atualização 2026. Brasília, DF, 2026. [Edição oficial](https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/guia-tecnico-monitoramento-avaliacao-qualidade-do-ar-2026.pdf).
+
 MORAWIEC, T. et al. Air pollution macro-regions identification using machine learning and spatio-temporal analysis. PLoS One, v. 21, e0340191, 2026. https://doi.org/10.1371/journal.pone.0340191
+
+NOAA GLOBAL MONITORING DIVISION. *General Solar Position Calculations*. [Equações](https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF).
 
 OPENSHAW, S. The modifiable areal unit problem. Concepts and Techniques in Modern Geography, n. 38. Norwich, Geo Books, 1984. https://www.restore.ac.uk/geo-refer/91023cwors00y00000000.php
 
@@ -66,11 +78,19 @@ QUALITYAMB; DESA UFMG. Inventário de Emissões Atmosféricas da Região de Cong
 
 RIBEIRO, C. B. et al. A data-driven approach to predicting critical TSP episodes insights from a mining-influenced area in Southeast Brazil. Environmental Technology, 2025. https://doi.org/10.1080/09593330.2025.2556349
 
+ROBERTS, D. R. et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, v. 40, n. 8, p. 913–929, 2017. [DOI](https://doi.org/10.1111/ecog.02881).
+
 ROUSSEEUW, P. J. Silhouettes a graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, v. 20, p. 53-65, 1987. https://doi.org/10.1016/0377-0427(87)90125-7
 
 SOOKTAWEE, S. et al. Characterising particulate matter source contributions in the pollution control zone of mining and related industries using bivariate statistical techniques. Scientific Reports, v. 10, 21372, 2020. https://doi.org/10.1038/s41598-020-78445-5
 
 SOUTH COAST AIR QUALITY MANAGEMENT DISTRICT. Guidance document for addressing air quality issues in general plans and local planning. Chapter 2, Air quality issues regarding land use. 2005. https://www.aqmd.gov/docs/default-source/planning/air-quality-guidance/chapter-2---air-quality-issues-regarding-land-use.pdf
+
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. *Guidance on Developing Background Concentrations for Use in Modeling Demonstrations*. EPA-454/R-24-003. Research Triangle Park, 2024b. [Guia técnico](https://www.epa.gov/system/files/documents/2024-11/background-concentrations.pdf).
+
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. *Guideline on Air Quality Models*. 40 CFR, part 51, Appendix W, § 8.3. Federal Register, v. 89, 29 nov. 2024a. [Texto oficial](https://www.epa.gov/system/files/documents/2024-11/appendix_w-2024.pdf#page=28).
+
+UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. *Interpretation of the National Ambient Air Quality Standards for PM~2.5~*. 40 CFR, part 50, Appendix N, § 4.5, Table 1. [Texto consolidado](https://www.law.cornell.edu/cfr/text/40/appendix-N_to_part_50).
 
 UNITED STATES ENVIRONMENTAL PROTECTION AGENCY. AP-42. Compilation of Air Emissions Factors from Stationary Sources. https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-compilation-air-emissions-factors-stationary-sources
 
@@ -83,25 +103,3 @@ VARA-VELA, A. et al. Impact of vehicular emissions on the formation of fine part
 VARDAG, S. N.; MAIWALD, R. Optimising urban measurement networks for CO~2~ flux estimation. Geoscientific Model Development, v. 17, p. 1885-1902, 2024. https://doi.org/10.5194/gmd-17-1885-2024
 
 VIENNEAU, D.; BRIGGS, D. J. Delimiting affinity zones as a basis for air pollution mapping in Europe. Environment International, v. 51, p. 106-115, 2013. https://doi.org/10.1016/j.envint.2012.10.012
-
-BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 518, de 6 de novembro de 2026. Estabelece diretrizes para a elaboração dos Planos para Episódios Críticos de Poluição do Ar e os valores referenciais para declaração dos estados críticos de poluição atmosférica. *Diário Oficial da União*, 12 nov. 2026. [Texto oficial](https://conama.mma.gov.br/index.php?option=com_sisconama&task=arquivo.download&id=864).
-
-MMA. Ministério do Meio Ambiente e Mudança do Clima. *Guia Técnico para o Monitoramento e Avaliação da Qualidade do Ar*. Atualização 2026. Brasília, DF, 2026. [Edição oficial](https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/guia-tecnico-monitoramento-avaliacao-qualidade-do-ar-2026.pdf).
-
-BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade (SIM), arquivo nacional de mortalidade geral de 2024. *Portal de Dados Abertos do SUS*. [Base e metadados](https://dadosabertos.saude.gov.br/dataset/sim).
-
-LIU, C. et al. Ambient particulate air pollution and daily mortality in 652 cities. *The New England Journal of Medicine*, v. 381, n. 8, p. 705–715, 2019. DOI: [10.1056/NEJMoa1817364](https://doi.org/10.1056/NEJMoa1817364).
-
-CARSLAW, D. C.; BEEVERS, S. D. Characterising and understanding emission sources using bivariate polar plots and k-means clustering. *Environmental Modelling & Software*, v. 40, p. 325–329, 2013. [Registro bibliográfico](https://kclpure.kcl.ac.uk/portal/en/publications/characterising-and-understanding-emission-sources-using-bivariate/).
-
-GUEVARA, M. et al. Copernicus Atmosphere Monitoring Service TEMPOral profiles (CAMS-TEMPO). *Earth System Science Data*, v. 13, p. 367–404, 2021. [DOI](https://doi.org/10.5194/essd-13-367-2021).
-
-GUEVARA, M. et al. Technical note: sensitivity of the CAMS regional air quality modelling system to anthropogenic emission temporal variability. *Atmospheric Chemistry and Physics*, v. 25, p. 13245–13278, 2025. [DOI](https://doi.org/10.5194/acp-25-13245-2025).
-
-LUHAR, A. K. et al. Quantifying methane emissions from Queensland’s Surat Basin using an inverse modelling approach. *Atmospheric Chemistry and Physics*, v. 20, p. 15487–15511, 2020. [DOI](https://doi.org/10.5194/acp-20-15487-2020).
-
-IBGE. *Malha Municipal 2024*. Minas Gerais. [Arquivos oficiais](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/UFs/MG/).
-
-NOAA GLOBAL MONITORING DIVISION. *General Solar Position Calculations*. [Equações](https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF).
-
-ROBERTS, D. R. et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, v. 40, n. 8, p. 913–929, 2017. [DOI](https://doi.org/10.1111/ecog.02881).

@@ -1,7 +1,7 @@
 """Contrafactuais de mortalidade por etapa da Resolução Conama 506/2024."""
 # Entradas: SIM_2024.zip (residência, tipo de óbito, idade, causa básica, data);
 # estimativa municipal IBGE 2024; população por zona; exposição anual observada;
-# série diária validada da rede produzida por avaliar_mortalidade_particulas.py.
+# extrato congelado da série diária validada de 2024 (PM10_ref e PM25_ref).
 # Saídas: cenários anuais/diários agregados, balanço da população e auditoria.
 import argparse
 import hashlib
@@ -92,15 +92,40 @@ def scenarios(pop_path,ibge_path,yearly_path,daily_path,deaths):
     return pd.DataFrame(records),dict(pop_2024=municipality,pop_30mais_estimada=pop30,obitos_sim=deaths)
 
 
+
+# Dias coincidentes na rede de referência
+def rede_andreao(path):
+    raw=pd.read_csv(path,parse_dates=['date'])
+    raw=raw.loc[raw.valid_day & raw.date.dt.year.between(2019,2024)]
+    net=['basilica','lobo-leite','matriz']
+    cal=pd.date_range('2023-12-31','2024-12-31',name='data')
+    table=pd.DataFrame(index=cal)
+    for pol in ['PM10','PM25']:
+        vals=raw.loc[raw.pollutant.eq(pol) & raw.station_id.isin(net)]
+        daily=vals.pivot(index='date',columns='station_id',values='value')[net]
+        common=daily.dropna()
+        if common.empty:
+            raise ValueError(f'Não há dias simultâneos para {pol}.')
+        correction=common.mean()-common.mean().mean()
+        ref=daily.sub(correction).mean(axis=1).where(daily.count(axis=1).ge(2))
+        table[pol+'_ref']=ref.reindex(cal)
+    return table
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--sim",type=Path,default=caminho("saude/datasus_sim/SIM_2024.zip"))
     p.add_argument("--pop",type=Path,default=caminho("output/06_censo_ibge/censo_populacao_por_zoneamento.csv"))
     p.add_argument("--ibge",type=Path,default=caminho("saude/datasus/populacao/Estimativa_IBGE_2024_2025.json"))
     p.add_argument("--anual",type=Path,default=OUT/"cenarios_anuais_zonas_monitoradas.csv")
-    p.add_argument("--diario",type=Path,default=OUT/"serie_temporal/serie_diaria_APENAS_LOCAL.csv")
+    p.add_argument("--reconstruir",type=Path,help="CSV de estações com date, valid_day, station_id, pollutant, value. Reconstitui a série de referência na pasta de saída.")
+    p.add_argument("--diario",type=Path,default=OUT/"Exposicao_Andreao_2024.csv")
     p.add_argument("--saida",type=Path,default=OUT)
     a=p.parse_args()
+    if a.reconstruir:
+        a.saida.mkdir(parents=True,exist_ok=True)
+        a.diario=a.saida/"Exposicao_Andreao_2024.csv"
+        rede_andreao(a.reconstruir).to_csv(a.diario)
     data,meta=scenarios(a.pop,a.ibge,a.anual,a.diario,mortality(a.sim))
     assert len(data)==20 and data.groupby(["poluente","duracao"]).evitaveis.apply(lambda x:x.is_monotonic_increasing).all()
     a.saida.mkdir(parents=True,exist_ok=True)

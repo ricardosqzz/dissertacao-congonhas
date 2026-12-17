@@ -10,7 +10,14 @@ for folder,name in [(root,'Dissertacao_Congonhas'),(root/'artigo','Artigo_CMAS_C
     assert '<html' in html.read_text(encoding='utf8'),html
     with zipfile.ZipFile(word) as f:
         body=ET.fromstring(f.read('word/document.xml'))
-        if folder.name=='artigo':assert body.findall('.//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}lnNumType'),'Artigo sem numeração de linhas'
+        visible=''.join(body.itertext())
+        assert not re.search(r'\?@|@(?:tbl|fig|sec)-|Erro! Fonte de referência|Error! Reference source',visible), 'Remissão não resolvida'
+        if folder.name=='artigo':
+            assert body.findall('.//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}lnNumType'),'Artigo sem numeração de linhas'
+            figures={f for p in (folder/'secoes').glob('*.qmd') for f in re.findall(r'\(\.\./figuras/([^()]+\.svg)\)\{#fig-',p.read_text('utf8'))}
+            embedded=body.findall('.//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip')
+            assert len(embedded)>=len(figures)>=5, (len(embedded),figures)
+            assert all((folder/'_book/html/figuras'/f).exists() for f in figures),figures
         else:
             for chapter in (root/'capitulos').glob('*.qmd'):
                 figures=re.findall(r'\(\.\./figuras-dissertacao/([^()]+\.svg)\)\{#fig-',chapter.read_text('utf8'))

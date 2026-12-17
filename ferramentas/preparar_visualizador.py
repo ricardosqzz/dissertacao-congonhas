@@ -18,6 +18,8 @@ ROLES = ("Prioridade receptora", "Controle de fontes", "Acompanhamento",
          "Menor impacto relativo", "Informação insuficiente")
 STAGES = ("PI-1", "PI-2", "PI-3", "PI-4", "PF")
 TABLE_NAMES = (
+    "Texto_internacoes_SIH_2018_2025.pdf", "SIH_totais_anuais.csv",
+    "sih-associacao.webp", "sih-familias-circulatorias.webp", "sih-familias-respiratorias.webp", "sih-residuos-circulatorias.webp", "sih-residuos-respiratorias.webp", "sih-serie.webp", "sih-validacao.webp",
     "classificacao_zonas.csv", "resumo_por_uso.csv", "transicoes.csv",
     "sensibilidade.csv", "ABC_receptores_protegidos.csv", "resumo_anual.csv",
     "cenarios_diarios_estacoes.csv", "referencias_conama_506.csv", "SIM_totais_idade.csv",

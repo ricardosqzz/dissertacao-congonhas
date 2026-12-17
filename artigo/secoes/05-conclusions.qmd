@@ -3,3 +3,11 @@
 Adding population density to the highest concentration quintile reduced the annual receiving-priority area to roughly 10 km² per pollutant while retaining more than 95% of the residents allocated to the original areas. The main source groups remained stable under the same population weighting. The planning overlay preserves distinct receiving and source-control roles within individual zones, which is the practical gain over reporting a single class for each polygon.
 
 The spatial association tests clarify the sensitivity of local clusters to neighbourhood choice. The emission cuts discriminate the highest relative concentrations better than the lower targets and support screening. The station experiment found lower night-time error together with higher daytime error. This trade-off and the remaining concentration bias define the scope of the current maps. They support the selection of places and activities for verification, with decisions about specific controls requiring better-constrained emissions, meteorology and independent observations.
+
+## Data and code availability {.unnumbered}
+
+The [project repository](https://github.com/ricardosqzz/dissertacao-congonhas) provides analysis code, aggregate tables and the manuscript. A [numerical supplement](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/Sintese_territorial.json) reports the common-day station comparisons, receptor heights, overlap between priority areas and disaggregation of urban contributions. The [interactive atlas](https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/) provides the complete meteorological reference, directional maps and station diagnostics. The underlying regional inventory and full model output are outside the public repository.
+
+## Acknowledgements {.unnumbered}
+
+This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Finance Code 001. The authors acknowledge the support of UTFPR, IAG/USP, UFMG, UNIFEI, UERJ, EPUSP, UFSC, Volkswagen do Brasil, Rastech, Robert Bosch and Stellantis, and of Fundação de Desenvolvimento da Pesquisa (Fundep), coordinator of the Mover Program, Linha V, project 27192*83.
