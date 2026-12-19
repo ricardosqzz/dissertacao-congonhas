@@ -24,6 +24,21 @@ def writing(f,data):
 def records(data,key):
     return [x.split() for x in data if x.strip().startswith(key+' ')]
 
+
+# Grupo diagnóstico das séries horárias
+def conciliar_aex(data):
+    ids=[sid for x in records(data,'HOUREMIS') for sid in x[2:]]
+    aex=[sid for x in records(data,'SRCGROUP') if x[1]=='AEX' for sid in x[2:]]
+    assert len(ids)==len(set(ids))==252 and len(set(aex))==len(aex)
+    assert set(aex)<=set(ids)
+    faltam=[sid for sid in ids if sid not in aex]
+    if faltam:
+        assert set(faltam)=={'SCOF01','SCOF02','SCOF03','SCOF04','SCOF05','WG05','WG06','WG07','WG08'}
+        k=max(j for j,x in enumerate(data) if x.split()[:2]==['SRCGROUP','AEX'])+1
+        data=data[:k]+['   SRCGROUP AEX      '+' '.join(faltam[i:i+6]) for i in range(0,len(faltam),6)]+data[k:]
+    assert Counter(sid for x in records(data,'SRCGROUP') if x[1]=='AEX' for sid in x[2:])==Counter(ids)
+    return data
+
 def params(data):
     return {x[1]:x[2:] for x in records(data,'SRCPARAM')}
 
@@ -164,6 +179,7 @@ def run(root,exe):
             for x in corr.itertuples():
                 assert np.isclose(float(par[x.expanded_id][0]),x.new_native,rtol=1e-10,atol=1e-17)
         else: assert not diff
+        base=conciliar_aex(base)
         hourly=[sid for line in records(base,'HOUREMIS') for sid in line[2:]]
         assert len(hourly)==len(set(hourly))==252 and not diff.intersection(hourly)
         emi=root/'output/12_houremiss/sensibilidade_WG_SCOF_1h/consolidado'/('HOUREMIS-MP'+pol[2:]+'-COMPLETO-2021-2024.EMI')
@@ -193,7 +209,7 @@ def run(root,exe):
                 if not (d/k).is_file():shutil.copyfile(path,d/k)
                 assert digest(d/k)==hashes[k]
             n=write_factors(d/'Taxas_horarias.csv',membership,typ,par,ff,pol)
-            entry={'elementos':len(typ),'taxas_alteradas':len(diff),'HROFDY':len(ff),'grupos_perfil':n if ff else 0,'HOUREMIS':len(hourly),'arquivos_comuns':hashes,'entradas':{}}
+            entry={'elementos':len(typ),'taxas_alteradas':len(diff),'HROFDY':len(ff),'grupos_perfil':n if ff else 0,'HOUREMIS':len(hourly),'AEX':len(hourly),'arquivos_comuns':hashes,'entradas':{}}
             for full in [True,False]:
                 raw=build(base,pol,case,ff,full)
                 assert params(raw)==par

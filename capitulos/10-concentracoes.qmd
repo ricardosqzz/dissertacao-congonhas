@@ -2,7 +2,7 @@
 
 ## Máximos da contribuição conjunta
 
-As pranchas de Seminários 2 apresentam a maior média de 24 h e a maior das três médias anuais em cada receptor para o conjunto de fontes (ALL). Um receptor pode atingir o máximo anual em 2021 e outro em 2023. A média das três médias anuais empregada para classificar as áreas na dissertação responde à persistência da exposição potencial ao longo do triênio. Portanto, os valores anuais das duas leituras podem diferir mesmo com a mesma simulação.
+As pranchas de Seminários 2 apresentam a maior média de 24 h e a maior das três médias anuais em cada receptor para o conjunto de fontes (ALL). Um receptor pode atingir o máximo anual em 2021 e outro em 2023. A média das três médias anuais empregada para classificar as áreas na dissertação responde à persistência da exposição potencial ao longo do triênio. Portanto, os valores anuais das duas leituras podem diferir mesmo com a mesma simulação. A leitura dos máximos por receptor segue a estrutura das saídas de concentração descrita no manual do AERMOD (US EPA, 2026).
 
 Nos mapas históricos, os máximos são lidos sobre o campo de receptores com interpolação para representação cartográfica. As estatísticas de gestão têm como base os valores nos próprios receptores. As simulações de MP~2,5~ e MP~10~ utilizaram, respectivamente, 1,50 m e 0 m de altura acima do terreno.
 

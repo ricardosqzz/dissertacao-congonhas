@@ -1,6 +1,6 @@
 # Triagem territorial de Seminários 2 {#sec-triagem-historica}
 
-O trabalho de Seminários 2 investigou como ampliar a cobertura de uma rede de monitoramento incompleta recorrendo às contribuições estimadas pelo AERMOD. Este apêndice recupera os produtos da apresentação e verifica o número de registros que motivou a mudança da unidade de análise. Os rótulos de atendimento e saturação nas imagens preservam a terminologia daquela etapa. A interpretação atual é de triagem, sem atribuição de conformidade legal por meio da modelagem.
+O trabalho de Seminários 2 investigou como ampliar a cobertura de uma rede de monitoramento incompleta recorrendo às contribuições estimadas pelo AERMOD. Este apêndice recupera os produtos da apresentação e verifica o número de registros que motivou a mudança da unidade de análise. Os rótulos de atendimento e saturação nas imagens preservam a terminologia daquela etapa. A interpretação atual é de triagem, sem atribuição de conformidade legal por meio da modelagem. As medições de referência pertencem à rede estadual (Minas Gerais, [s.d.]). Para a leitura dos resultados históricos, distinguem-se os padrões de qualidade do ar (Brasil, 2024b) dos critérios atuais de representatividade (MMA, 2026).
 
 ## Duas janelas de observação
 
@@ -78,3 +78,27 @@ As emissões de área e de volume foram representadas segundo a superfície de r
 ![Densidades de emissão de MP₂,₅ por superfície e por extensão de via](../figuras-dissertacao/acervo/figura_f3.png){#fig-sem-fontes-fina width=100%}
 
 ![Densidades de emissão de MP₁₀ por superfície e por extensão de via](../figuras-dissertacao/acervo/figura_f2.png){#fig-sem-fontes-inal width=100%}
+
+## Verificação das taxas horárias das superfícies expostas {#sec-erosao}
+
+A conferência abrangeu os 26.280 horários de 2021 a 2023 em cada um dos 252 identificadores para cada fração. O dia técnico ao fim do arquivo foi verificado separadamente. Os 20 memoriais descrevem 229 superfícies. O desdobramento de uma área em 15 polígonos elevou a contagem para 243 identificadores. A inclusão de cinco áreas de SCOF e quatro de WG completou os 252. Os identificadores são elementos da entrada do modelo e uma superfície original pode estar representada várias vezes.
+
+Das 213 áreas planas dos memoriais, 49 tiveram erosão calculada em pelo menos uma hora. As 30 pilhas apresentaram emissão em alguma porção. Quatro áreas complementares de WG mantiveram emissão por movimentação. Restaram 164 áreas planas dos memoriais e cinco complementares de SCOF sem emissão calculada. A @tbl-erosao resume o vento necessário para iniciar a erosão nessas 169 entradas. O acionamento exige ultrapassar o valor não arredondado.
+
+| Limiar de atrito (m/s) | Vento de referência (m/s) | Identificadores |
+|---:|---:|---:|
+| 0,6200 | 11,70 | 2 |
+| 0,9750 | 18,40 | 1 |
+| 0,9787 | 18,47 | 64 |
+| 0,9890 | 18,66 | 9 |
+| 1,0200 | 19,25 | 88 |
+| 1,3300 | 25,09 | 1 |
+| 1,4000 | 26,42 | 4 |
+
+: Limiares das superfícies planas com emissão calculada nula no triênio. {#tbl-erosao}
+
+O inventário descreve a conversão das velocidades médias da estação Casa de Pedra pelo fator médio de 3,16 obtido em Ouro Branco (QualityAmb e DESA/UFMG, 2025, apêndice C, p. 139). A relação foi reproduzida nos 359 dias com pareamento. A série trienal empregou diretamente a variável de rajada do WRF. Multiplicá-la pelo mesmo fator aplicaria uma conversão destinada à velocidade média a uma informação de rajada.
+
+Como verificação externa da ordem de grandeza, compararam-se máximos diários com os da estação automática de Ouro Branco, A513 (INMET, [s.d.]). Os registros foram convertidos de UTC para a hora local e atribuídos ao intervalo que termina na hora indicada. Nos 600 dias com 24 observações, a rajada máxima foi de 19,90 m/s em Ouro Branco e 11,01 m/s no WRF. Os percentis 95 das máximas diárias foram 13,81 e 10,20 m/s, respectivamente. A correlação linear entre os máximos diários foi de 0,32. A cobertura caiu de 361 dias em 2021 para 179 em 2022 e 60 em 2023. A máxima de 11,50 m/s do WRF pertence ao conjunto integral, mais amplo que a série pareada.
+
+O valor observado em Ouro Branco superaria o limiar de 164 dos 169 identificadores caso fosse aplicado indistintamente ao domínio. Esse exercício inclui as cinco áreas complementares e cobre três anos. O confronto com os memoriais, por sua vez, utiliza apenas as 164 entradas com referência própria em 2023. Ambos diagnosticam a influência do indicador de vento sobre o início da erosão. A diferença de local, exposição, intervalo de medição e cobertura impede transferir a rajada observada a todas as fontes ou atribuir a ela um erro conhecido de massa (US EPA, 2006; Environment and Climate Change Canada, 2023).
