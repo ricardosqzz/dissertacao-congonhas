@@ -1,0 +1,53 @@
+{
+  "versao": 1,
+  "data": "2026-12-19T13:55:08-03:00",
+  "questao": "Em regiões urbanas e mineradoras, em que condições a inclusão de emissão local e ocupação residencial muda as prioridades indicadas pela concentração de partículas e que evidência sustenta decisões de controle, monitoramento e proteção à saúde?",
+  "janela": [
+    "2017-01-01",
+    "2026-12-19"
+  ],
+  "recorte": "Literatura internacional. Prioridade interpretativa a estudos urbanos, industriais e mineradores e a aplicações brasileiras. Idiomas português, inglês e espanhol. O período das publicações é independente do ano do inventário e das séries ambientais.",
+  "fontes": "OpenAlex e Europe PMC. Campo de título, com todas as páginas. Se houver indisponibilidade registrar o erro. Bases de assinatura ficam com estratégias de extensão separadas se não houver acesso. Revisão temática estruturada, sem pretensão de cobertura exaustiva.",
+  "biblioteca": "Bibliografia vigente, catálogo dos Seminários 2 e fichas pós-banca. Usar como via complementar deliberada, sem limite de ano para fundamentos, documentos ou estudos previamente citados. Manter a identificação de cada origem. Não inferir consultas originais ou transformar registros bibliográficos em novas buscas.",
+  "criterios": "Na atualização, artigos de periódico com aplicação ou síntese quantitativa, exposição ambiental externa a MP10, MP2,5 ou poeira mineral em suspensão e pelo menos um dos quatro eixos. Para enquadramento territorial, incluir também estudos de redes de qualidade do ar que discutam indicadores de partículas. Exigir unidade de análise, indicador, método e resultado recuperáveis. Não selecionar pelo sinal do efeito. Preservar, em trilha própria, conceitos e métodos fundadores, referências auxiliares, manuais, normas e bases. Registro indexado não prova arbitragem.",
+  "exclusoes": "Primeiro tipo de publicação ou período inadequado. Depois ambiente ocupacional exclusivo, amostra laboratorial sem ar ambiente, outro agente sem contraste com partículas, escala ou pergunta sem decisão territorial, transporte ou saúde relevante. Para saúde, exigir exposição populacional e contrafactual de redução, mortalidade atribuível ou função exposição-resposta diretamente aplicável. Na falta de resumo, prosseguir para obtenção. Manter sem acesso separado de exclusão por mérito. Identificar estudos do mesmo conjunto e evitar somar estimativas.",
+  "selecao": "Deduplicar por DOI normalizado, depois identificador indexado ou título normalizado com ano e conferência. Revisar título e resumo, depois método, população, desfecho, resultados e limitações no texto integral recuperado. Sem texto avaliável, manter como pendente. Distinguir seleção para síntese, discussão indireta, citação efetiva e exclusão. Separar o fluxo novo da auditoria retrospectiva do acervo, apontando as interseções.",
+  "extracao": "Extrair por artigo o fundamento, desenho, amostra ou unidade, achado, limite e utilidade. Avaliar comparabilidade de exposição, escala, temporalidade, validação e validade externa. Sem soma de escores. Comparar por tema e traduzir a incerteza em um teste local. Sem metanálise nem atestado de dupla revisão.",
+  "consultas": [
+    [
+      "B01",
+      "Regionalização e rede",
+      "\"air quality management zones\" OR \"air pollution macro-regions\" OR \"reclassification of air quality zones\" OR (\"PM2.5\" AND \"regional boundaries\") OR (\"air pollution\" AND \"affinity zones\") OR (\"zonas de qualidade do ar\" AND \"classificação\")"
+    ],
+    [
+      "B02",
+      "Escala territorial",
+      "(\"PM2.5\" OR \"PM10\" OR \"air pollution\") AND (\"modifiable areal unit problem\" OR \"scale and zoning effects\")"
+    ],
+    [
+      "B03",
+      "Poeira e meteorologia",
+      "(\"mining\" OR \"iron ore\" OR \"mineração\") AND (\"PM10\" OR \"particulate matter\" OR \"TSP\" OR \"airborne dust\" OR \"material particulado\") AND (\"Brazil\" OR \"Brasil\" OR \"polar plots\" OR \"wind direction\")"
+    ],
+    [
+      "B04",
+      "Emissões e dispersão",
+      "(\"AERMOD\" OR \"CALPUFF\") AND (\"mining\" OR \"open pit\" OR \"stockpiles\" OR \"iron ore\" OR \"mineração\") AND (\"dust\" OR \"particulate\" OR \"PM10\" OR \"PM2.5\" OR \"poeira\")"
+    ],
+    [
+      "B05",
+      "Contribuição recebida",
+      "(\"source apportionment\" OR \"source attribution\" OR \"source contributions\") AND (\"population exposure\" OR \"population-weighted exposure\") AND (\"PM2.5\" OR \"particulate matter\" OR \"hot-spot\")"
+    ],
+    [
+      "B06",
+      "Benefício sanitário",
+      "(\"Brazil\" OR \"Brazilian\" OR \"Brasil\" OR \"brasileiras\") AND (\"PM2.5\" OR \"particulate matter\" OR \"material particulado\" OR \"particle matter\") AND (\"avoidable\" OR \"preventable\" OR \"attributable\" OR \"excess deaths\" OR \"health impact assessment\" OR \"health benefits\" OR \"evitáveis\" OR \"mortality and hospitalizations\")"
+    ],
+    [
+      "B07",
+      "Ocupação e priorização",
+      "(\"PM2.5\" OR \"PM10\" OR \"air pollution\") AND (\"dasymetric\" OR \"population-weighted hotspots\" OR \"priority control zones\" OR \"priority control areas\")"
+    ]
+  ]
+}

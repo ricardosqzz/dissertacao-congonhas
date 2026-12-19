@@ -1,0 +1,29 @@
+{
+  "versao": 2,
+  "data": "2026-12-19T14:01:33-03:00",
+  "questao": "Em regiões urbanas e mineradoras, em que condições a inclusão de emissão local e ocupação residencial muda as prioridades indicadas pela concentração de partículas e que evidência sustenta decisões de controle, monitoramento e proteção à saúde?",
+  "janela": [
+    "2017-01-01",
+    "2026-12-19"
+  ],
+  "recorte": "Literatura internacional. Prioridade interpretativa a estudos urbanos, industriais e mineradores e a aplicações brasileiras. Idiomas português, inglês e espanhol. O período das publicações é independente do ano do inventário e das séries ambientais.",
+  "fontes": "OpenAlex e Europe PMC. Campo de título, com todas as páginas. Se houver indisponibilidade registrar o erro. Bases de assinatura ficam com estratégias de extensão separadas se não houver acesso. Revisão temática estruturada, sem pretensão de cobertura exaustiva.",
+  "biblioteca": "Bibliografia vigente, catálogo dos Seminários 2 e fichas pós-banca. Usar como via complementar deliberada, sem limite de ano para fundamentos, documentos ou estudos previamente citados. Manter a identificação de cada origem. Não inferir consultas originais ou transformar registros bibliográficos em novas buscas.",
+  "criterios": "Na atualização, artigos de periódico com aplicação ou síntese quantitativa, exposição ambiental externa a MP10, MP2,5 ou poeira mineral em suspensão e pelo menos um dos quatro eixos. Para enquadramento territorial, incluir também estudos de redes de qualidade do ar que discutam indicadores de partículas. Exigir unidade de análise, indicador, método e resultado recuperáveis. Não selecionar pelo sinal do efeito. Preservar, em trilha própria, conceitos e métodos fundadores, referências auxiliares, manuais, normas e bases. Registro indexado não prova arbitragem.",
+  "exclusoes": "Primeiro tipo de publicação ou período inadequado. Depois ambiente ocupacional exclusivo, amostra laboratorial sem ar ambiente, outro agente sem contraste com partículas, escala ou pergunta sem decisão territorial, transporte ou saúde relevante. Para saúde, exigir exposição populacional e contrafactual de redução, mortalidade atribuível ou função exposição-resposta diretamente aplicável. Na falta de resumo, prosseguir para obtenção. Manter sem acesso separado de exclusão por mérito. Identificar estudos do mesmo conjunto e evitar somar estimativas.",
+  "selecao": "Deduplicar por DOI normalizado, depois identificador indexado ou título normalizado com ano e conferência. Revisar título e resumo, depois método, população, desfecho, resultados e limitações no texto integral recuperado. Sem texto avaliável, manter como pendente. Distinguir seleção para síntese, discussão indireta, citação efetiva e exclusão. Separar o fluxo novo da auditoria retrospectiva do acervo, apontando as interseções.",
+  "extracao": "Extrair por artigo o fundamento, desenho, amostra ou unidade, achado, limite e utilidade. Avaliar comparabilidade de exposição, escala, temporalidade, validação e validade externa. Sem soma de escores. Comparar por tema e traduzir a incerteza em um teste local. Sem metanálise nem atestado de dupla revisão.",
+  "consultas": [
+    [
+      "B08",
+      "Congonhas no título ou resumo",
+      "\"Congonhas\" AND (\"air pollution\" OR \"particulate matter\" OR \"poluição atmosférica\" OR \"qualidade do ar\" OR \"PM10\" OR \"PM2.5\" OR \"poeira\" OR \"material particulado\")"
+    ],
+    [
+      "B09",
+      "Literatura ibero-americana",
+      "(\"material particulado\" OR \"material particulado fino\" OR \"calidad del aire\" OR \"qualidade do ar\") AND (\"mineração\" OR \"minería\" OR \"zonificación\" OR \"zoneamento\" OR \"mortes evitáveis\" OR \"mortalidad atribuible\")"
+    ]
+  ],
+  "motivo": "Extensão após a primeira coleta para aferir a perda de estudos que só indicam a localidade no resumo e para explicitar termos em português e espanhol. Mesma elegibilidade, mesmo período. B08 em título ou resumo e B09 no título."
+}

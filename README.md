@@ -4,6 +4,10 @@ Este é o local de escrita da dissertação de Ricardo Silva Queiroz e do artigo
 
 O repositório é público: [ricardosqzz/dissertacao-congonhas](https://github.com/ricardosqzz/dissertacao-congonhas). A pasta local é `E:/projeto/dissertacao`. [O artigo fica em artigo/](artigo/README.md). [O relatório dos recortes de vento fica em metodologia/](metodologia/recortes-vento.md).
 
+## Revisão da literatura
+
+[Consultar a revisão por objetivo](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/revisao/) · [Arquivos e protocolo](dados/gestao-ocupacao/revisao/). A página reúne a pergunta, o diário de busca, a seleção, a matriz, a síntese e as lacunas. O acervo anterior é identificado em separado. Os resultados ambientais estão no visualizador.
+
 ## Onde editar
 
 | Parte | Arquivo |

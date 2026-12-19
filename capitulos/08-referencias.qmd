@@ -10,19 +10,21 @@ ANDREÃO, W. L. et al. Quantifying the impact of particle matter on mortality an
 
 ANSELIN, L. Local Indicators of Spatial Association—LISA. Geographical Analysis, v. 27, n. 2, p. 93-115, 1995. [DOI](<https://doi.org/10.1111/j.1538-4632.1995.tb00338.x>).
 
+ARREGOCÉS, H. A.; ROJANO, R. Sensitivity of the CALMET-CALPUFF model system on estimating PM10 concentrations at a mining site in northern Colombia. Case Studies in Chemical and Environmental Engineering, v. 8, art. 100402, 2023. [DOI](<https://doi.org/10.1016/j.cscee.2023.100402>).
+
 BADACH, J. et al. A framework for Air Quality Management Zones - Useful GIS-based tool for urban planning: Case studies in Antwerp and Gdańsk. Building and Environment, v. 174, art. 106743, 2020. [DOI](<https://doi.org/10.1016/j.buildenv.2020.106743>).
 
 BENJAMINI, Y.; HOCHBERG, Y. Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society Series B: Statistical Methodology, v. 57, n. 1, p. 289-300, 1995. [DOI](<https://doi.org/10.1111/j.2517-6161.1995.tb02031.x>).
-
-BRASIL. Lei nº 10.257, de 10 de julho de 2001. Estatuto da Cidade. Presidência da República, 2001. [Consultar fonte](<https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm>).
-
-BRASIL. Lei nº 14.850, de 2 de maio de 2024. Institui a Política Nacional de Qualidade do Ar. Presidência da República, 2024a. [Consultar fonte](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14850.htm>).
 
 BRASIL. Conselho Nacional do Meio Ambiente. Resolução nº 506, de 5 de julho de 2024. Estabelece padrões nacionais de qualidade do ar e fornece diretrizes para sua aplicação. Diário Oficial da União, 9 jul. 2024, 2024b. [Consultar fonte](<https://conama.mma.gov.br/?id=827&option=com_sisconama&task=arquivo.download>).
 
 BRASIL. Conselho Nacional do Meio Ambiente. Resolução Conama nº 513, de 7 de abril de 2026. Reestrutura o Programa Nacional de Controle da Qualidade do Ar. Diário Oficial da União, 9 abr. 2026, 2026a. [Consultar fonte](<https://conama.mma.gov.br/index.php?id=850&option=com_sisconama&task=arquivo.download>).
 
 BRASIL. Conselho Nacional do Meio Ambiente. Resolução Conama nº 518, de 6 de novembro de 2026. Estabelece diretrizes para a elaboração dos Planos para Episódios Críticos de Poluição do Ar e os valores referenciais para declaração dos estados críticos de poluição atmosférica. Diário Oficial da União, 12 nov. 2026, 2026b. [Consultar fonte](<https://conama.mma.gov.br/index.php?option=com_sisconama&task=arquivo.download&id=864>).
+
+BRASIL. Lei nº 10.257, de 10 de julho de 2001. Estatuto da Cidade. Presidência da República, 2001. [Consultar fonte](<https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm>).
+
+BRASIL. Lei nº 14.850, de 2 de maio de 2024. Institui a Política Nacional de Qualidade do Ar. Presidência da República, 2024a. [Consultar fonte](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14850.htm>).
 
 BRASIL. Ministério da Saúde. Sistema de Informações sobre Mortalidade (SIM). Mortalidade geral, dados de 2024. Portal de Dados Abertos do SUS, \[s.d.\]. [Consultar fonte](<https://dadosabertos.saude.gov.br/dataset/sim>).
 
@@ -56,6 +58,8 @@ GUEVARA, M. et al. Copernicus Atmosphere Monitoring Service TEMPOral profiles (C
 
 GUEVARA, M. et al. Technical note: sensitivity of the CAMS regional air quality modelling system to anthropogenic emission temporal variability. Atmospheric Chemistry and Physics, v. 25, n. 20, p. 13245-13278, 2025. [DOI](<https://doi.org/10.5194/acp-25-13245-2025>).
 
+HOWARD, D. B. et al. Health benefits and control costs of tightening particulate matter emissions standards for coal power plants - The case of Northeast Brazil. Environment International, v. 124, p. 420-430, 2019. [DOI](<https://doi.org/10.1016/j.envint.2019.01.029>).
+
 IBGE. Instituto Brasileiro de Geografia e Estatística. Censo Demográfico 2022. Congonhas, Minas Gerais. Panorama municipal, 2022a. [Consultar fonte](<https://www.ibge.gov.br/cidades-e-estados/mg/congonhas.html>).
 
 IBGE. Instituto Brasileiro de Geografia e Estatística. Censo Demográfico 2022. Agregados por setores censitários. IBGE, resultados do Censo 2022, 2022b. [Consultar fonte](<https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=41852&t=conceitos-e-metodos>).
@@ -65,6 +69,12 @@ IBGE. Instituto Brasileiro de Geografia e Estatística. Malha Municipal 2024. Mi
 IBGE. Instituto Brasileiro de Geografia e Estatística. Estimativas da população residente nos municípios brasileiros. Recorte de 2024. SIDRA, tabela 6579, 2024b. [Consultar fonte](<https://sidra.ibge.gov.br/tabela/6579>).
 
 INSTITUTO NACIONAL DE METEOROLOGIA (INMET). Dados históricos anuais. Estação automática A513, Ouro Branco, MG. Arquivos de 2021 a 2023. Banco de dados meteorológicos do INMET, \[s.d.\]. [Consultar fonte](<https://portal.inmet.gov.br/servicos/bdmep-dados-hist%C3%B3ricos>).
+
+KHAN, M. M. H. et al. Modeling PM10 Emissions in Quarry and Mining Operations: Insights from AERMOD Applications in Malaysia. Atmosphere, v. 16, n. 4, art. 369, 2025. [DOI](<https://doi.org/10.3390/atmos16040369>).
+
+LEE, D. et al. Quantifying the impact of the modifiable areal unit problem when estimating the health effects of air pollution. Environmetrics, v. 31, n. 8, e2643, 2020. [DOI](<https://doi.org/10.1002/env.2643>).
+
+LIN, Y.-C.; SHIH, H.-S.; LAI, C.-Y. Classification of air quality zones and fine particulate matter sensitive areas by risk assessment approach. Environmental Research, v. 215, art. 114208, 2022. [DOI](<https://doi.org/10.1016/j.envres.2022.114208>).
 
 LIU, C. et al. Ambient Particulate Air Pollution and Daily Mortality in 652 Cities. New England Journal of Medicine, v. 381, n. 8, p. 705-715, 2019. [DOI](<https://doi.org/10.1056/nejmoa1817364>).
 
@@ -100,7 +110,11 @@ ORGANIZAÇÃO MUNDIAL DA SAÚDE (OMS). Ambient (outdoor) air pollution. WHO, fic
 
 ORGANIZAÇÃO MUNDIAL DA SAÚDE (OMS). Health risks of air pollution in Europe: HRAPIE-2 project. Updated guidance on concentration–response functions for health risk assessment of air pollution in the WHO European Region. WHO Regional Office for Europe, 2025. [Consultar fonte](<https://www.who.int/europe/publications/i/item/9789289062633>).
 
+PAGE, M. J. et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ, v. 372, n71, 2021. [DOI](<https://doi.org/10.1136/bmj.n71>).
+
 PAINE, R.; WARREN, L. L.; MOORE, G. E. Source characterization refinements for routine modeling applications. Atmospheric Environment, v. 129, p. 55-67, 2016. [DOI](<https://doi.org/10.1016/j.atmosenv.2016.01.003>).
+
+PAVLÍKOVÁ, I. et al. Characterization of PM10 Sampled on the Top of a Former Mining Tower by the High-Volume Wind Direction-Dependent Sampler Using INNA. Atmosphere, v. 12, n. 1, art. 29, 2021. [DOI](<https://doi.org/10.3390/atmos12010029>).
 
 PEBESMA, E.; BIVAND, R. Spatial Data Science: With Applications in R. Chapman & Hall/CRC, 2023. [DOI](<https://doi.org/10.1201/9780429459016>).
 
@@ -108,7 +122,9 @@ PEREIRA, G. M. et al. Source apportionment and ecotoxicity of PM2.5 pollution ev
 
 POPE III, C. A. et al. Fine particulate air pollution and human mortality: 25+ years of cohort studies. Environmental Research, v. 183, art. 108924, 2020. [DOI](<https://doi.org/10.1016/j.envres.2019.108924>).
 
-QUALITY CONSULTORIA AMBIENTAL (QualityAmb); DESA/UFMG. Inventário de Emissões Atmosféricas da Região de Congonhas. Ano-base 2023. Relatório técnico QAMB25164-R0, Projeto Atmosfera Congonhas, nov. 2025, 2025. [Contexto institucional](<https://www.ufmg.br/comunicacao/assessoria-de-imprensa/releases/pesquisa-e-inovacao/estudo-da-ufmg-revela-niveis-criticos-de-poeira-no-ar-em-congonhas-cidade-historica-mineira/>).
+QUALITY CONSULTORIA AMBIENTAL (QualityAmb); DESA/UFMG. Inventário de Emissões Atmosféricas da Região de Congonhas. Ano-base 2023. Relatório técnico QAMB25164-R0, Projeto Atmosfera Congonhas, nov. 2025, 2025. [DOI](<https://doi.org/10.5281/zenodo.19458208>).
+
+RETHLEFSEN, M. L. et al. PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews. Systematic Reviews, v. 10, art. 39, 2021. [DOI](<https://doi.org/10.1186/s13643-020-01542-z>).
 
 RIBEIRO, C. B. et al. A data-driven approach to predicting critical TSP episodes: insights from a mining-influenced area in Southeast Brazil. Environmental Technology, v. 47, n. 9, p. 1439-1450, publicação eletrônica em 2025, 2026. [DOI](<https://doi.org/10.1080/09593330.2025.2556349>).
 
@@ -125,6 +141,8 @@ SCIKIT-LEARN. Clustering. Hierarchical clustering, k-means and silhouette coeffi
 SCIRE, J. S. et al. A User’s Guide for the CALMET Meteorological Model. Earth Tech, 2000. [Consultar fonte](<https://www.calpuff.org/calpuff/download/CALMET_UsersGuide.pdf>).
 
 SHANG, K. et al. Scale and Zoning Effects in the Association between Built Environment Indicators and PM2.5/PM10 Concentrations: A case study of Gulou District, Nanjing. International Review for Spatial Planning and Sustainable Development, v. 13, n. 1, p. 4-21, 2025. [DOI](<https://doi.org/10.14246/irspsd.13.1_4>).
+
+SOBRINHO, O. M. et al. Unreported mining emissions as a major source of PM10 bias in global inventories: evidence from Brazil. Air Quality, Atmosphere & Health, v. 19, n. 3, art. 47, 2026. [DOI](<https://doi.org/10.1007/s11869-026-01927-4>).
 
 SOOKTAWEE, S. et al. Characterising particulate matter source contributions in the pollution control zone of mining and related industries using bivariate statistical techniques. Scientific Reports, v. 10, n. 1, art. 21372, 2020. [DOI](<https://doi.org/10.1038/s41598-020-78445-5>).
 
@@ -154,6 +172,8 @@ VARA-VELA, A. et al. Impact of vehicular emissions on the formation of fine part
 
 VARDAG, S. N.; MAIWALD, R. Optimising urban measurement networks for CO2 flux estimation: a high-resolution observing system simulation experiment using GRAMM/GRAL. Geoscientific Model Development, v. 17, n. 4, p. 1885-1902, 2024. [DOI](<https://doi.org/10.5194/gmd-17-1885-2024>).
 
+VASQUES FREITAS, A. C.; BELARDI, R.-M.; JORGE BARBOSA, H. M. Characterization of particulate matter in the iron ore mining region of Itabira, Minas Gerais, Brazil. Atmósfera, v. 35, n. 4, p. 781-802, 2022. [DOI](<https://doi.org/10.20937/atm.52987>).
+
 VIENNEAU, D.; BRIGGS, D. J. Delimiting affinity zones as a basis for air pollution mapping in Europe. Environment International, v. 51, p. 106-115, 2013. [DOI](<https://doi.org/10.1016/j.envint.2012.10.012>).
 
 VON SCHNEIDEMESSER, E. et al. Chemistry and the Linkages between Air Quality and Climate Change. Chemical Reviews, v. 115, n. 10, p. 3856-3897, 2015. [DOI](<https://doi.org/10.1021/acs.chemrev.5b00089>).
@@ -161,3 +181,5 @@ VON SCHNEIDEMESSER, E. et al. Chemistry and the Linkages between Air Quality and
 WANG, Y.; KHODADADZADEH, M.; ZURITA-MILLA, R. Spatial+: A new cross-validation method to evaluate geospatial machine learning models. International Journal of Applied Earth Observation and Geoinformation, v. 121, art. 103364, 2023. [DOI](<https://doi.org/10.1016/j.jag.2023.103364>).
 
 WARD JR., J. H. Hierarchical Grouping to Optimize an Objective Function. Journal of the American Statistical Association, v. 58, n. 301, p. 236-244, 1963. [DOI](<https://doi.org/10.1080/01621459.1963.10500845>).
+
+ZHANG, R. et al. Adjoint analysis of PM2.5 and O3 episodes in priority control zones in China. Environmental Science and Ecotechnology, v. 27, art. 100612, 2025. [DOI](<https://doi.org/10.1016/j.ese.2025.100612>).

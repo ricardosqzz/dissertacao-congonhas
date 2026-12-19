@@ -8,6 +8,8 @@ book:
   site-url: "https://ricardosqzz.github.io/dissertacao-congonhas/"
   navbar:
     right:
+      - text: "Revisão"
+        href: "https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/revisao/"
       - text: "Artigo"
         href: "https://ricardosqzz.github.io/dissertacao-congonhas/artigo/"
       - text: "Visualizador"
