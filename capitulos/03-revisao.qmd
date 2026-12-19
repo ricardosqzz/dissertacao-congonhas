@@ -12,18 +12,19 @@ O interesse sanitário também impede que o atendimento a um padrão seja interp
 
 O material particulado é uma mistura de partículas sólidas e líquidas suspensas. A classificação por diâmetro aerodinâmico considera o comportamento de uma partícula em relação a uma esfera de referência e não corresponde apenas ao seu diâmetro geométrico. As frações MP~10~ e MP~2,5~ são convenções operacionais de seleção por tamanho. MP~2,5~ está contido em MP~10~, de modo que somar suas massas produz dupla contagem. A fração grossa pode ser representada aproximadamente pelo intervalo entre 2,5 e 10 µm.
 
-Partículas grossas apresentam participação frequente de processos mecânicos. As finas incluem produtos de combustão e componentes secundários, além de contribuições minerais cuja intensidade depende do processo. Partículas ultrafinas têm relevância por número, área superficial e composição, embora a massa não descreva integralmente suas propriedades. A concentração mássica, portanto, não informa sozinha a toxicidade ou a composição química da mistura (US EPA, 2019).
+A redução do tamanho tende a aumentar a importância relativa da difusão e das transformações atmosféricas. Partículas ultrafinas podem contribuir muito para o número de partículas e pouco para a massa total. Entre os componentes finos encontram-se produtos da combustão e da formação secundária. Já a fragmentação e a ressuspensão costumam ter maior participação na fração grossa. A composição varia com a fonte, a umidade e o tempo de transporte. Por isso, duas amostras com a mesma massa podem apresentar propriedades distintas (von Schneidemesser et al., 2015, US EPA, 2019). A @tbl-base1 organiza as frações pelo diâmetro de referência.
 
 | Fração | Diâmetro | Origem frequente | Permanência indicativa | Alcance | Efeito de interesse |
 |---|---|---|---|---|---|
-| Grossa | 2,5 a 10 µm | Fragmentação e ressuspensão | Horas a dias | Sobretudo local | Agravos respiratórios |
-| Fina MP~2,5~ | Até 2,5 µm | Combustão e formação secundária | Dias a semanas | Local a regional | Efeitos cardiopulmonares e mortalidade |
 | Ultrafina | Usualmente até 0,1 µm | Nucleação e combustão | Transformação rápida, de minutos a dias | Próxima às fontes e variável | Interesse inflamatório e sistêmico |
+| Submicrométrica MP~1~ | Até 1 µm | Combustão e formação secundária | Horas a dias | Local a regional | Deposição pulmonar e resposta inflamatória |
+| Fina MP~2,5~ | Até 2,5 µm | Combustão e formação secundária | Dias a semanas | Local a regional | Efeitos cardiopulmonares e mortalidade |
+| Grossa | 2,5 a 10 µm | Fragmentação e ressuspensão | Horas a dias | Sobretudo local | Agravos respiratórios |
 | MP~10~ | Até 10 µm | Mistura das frações fina e grossa | Depende da composição | Local a regional | Efeitos respiratórios e cardiovasculares |
 
 : Síntese das frações de material particulado. {#tbl-base1}
 
-Fonte: síntese conceitual de US EPA (2019) e OMS (2021). Os intervalos são ordens de grandeza, não tempos fixos. Remoção, deposição, coagulação e precipitação alteram a permanência e o alcance. As frações não são classes mutuamente exclusivas.
+Fonte: síntese de von Schneidemesser et al. (2015), US EPA (2019) e OMS (2021). Os intervalos são ordens de grandeza, não tempos fixos. Remoção, deposição, coagulação e precipitação alteram a permanência e o alcance. As frações são parcialmente sobrepostas. A fração grossa designa o intervalo entre 2,5 e 10 µm, enquanto o MP~10~ inclui também as partículas menores. Apenas MP~2,5~ e MP~10~ foram analisados quantitativamente neste estudo.
 
 ## Fontes e processos de geração
 
@@ -35,7 +36,7 @@ Na mineração, perfuração, desmonte, escavação, transporte e beneficiamento
 |---|---|---|---|---|
 | Mineração | Perfuração e desmonte | MP~10~ e fração grossa | Local | Si, Al e Fe |
 | Pátios e pilhas | Manuseio e erosão eólica | MP~10~ com fração fina variável | Local | Elementos minerais do material |
-| Tráfego | Ressuspensão e desgaste | MP~10~ e MP~2,5~ | Local e urbana | Ca, Fe, Cu e Zn |
+| Tráfego | Ressuspensão e desgaste | MP~2,5~ e MP~10~ | Local e urbana | Ca, Fe, Cu e Zn |
 | Veículos e fornos | Combustão | Predomínio fino | Local a regional | Carbono elementar e espécies de combustão |
 | Processos siderúrgicos | Fusão e manuseio | Fina e grossa | Local a regional | Fe, Mn e outros metais conforme o processo |
 | Queimadas | Combustão de biomassa | Predomínio fino | Local a regional | K e carbono orgânico |

@@ -1,0 +1,100 @@
+# Concentrações por direção de origem do vento {#sec-setores}
+
+As concentrações apresentadas correspondem à contribuição das fontes inventariadas. Nos comentários de cada setor, as contagens se referem aos receptores em que o máximo do triênio ocorreu sob aquela direção. Já as medianas dos máximos setoriais incluem os 1.008 receptores, mesmo quando o maior valor do triênio ocorreu sob outro vento.
+
+A direção nomeia a origem do vento no ponto meteorológico utilizado pelo modelo. O sentido oposto indica o transporte horizontal esperado sob escoamento uniforme. Em relevo complexo, uma corrente local pode se desviar desse eixo. A rosa dos ventos destaca o setor selecionado em cada par de mapas. O primeiro par mostra máximos horários e o segundo apresenta as maiores médias diárias em dias persistentes.
+
+A @tbl-freq-setores compara a frequência de concentrações acima do P95 local em dois conjuntos de receptores. A média municipal dá o mesmo peso a cada receptor. Nas prioridades anuais, a média corresponde aos 65 receptores de MP~2,5~ e aos 66 de MP~10~ selecionados. Cada frequência tem como denominador as horas do próprio setor dentro de cada estrato. A soma das linhas não representa uma distribuição de 100%.
+
+| Origem | MP~2,5~ grade | MP~10~ grade | MP~2,5~ prioridade | MP~10~ prioridade |
+|---|---:|---:|---:|---:|
+| Norte | 7,33 | 10,92 | 3,42 | 5,42 |
+| Nordeste | 8,68 | 8,64 | 1,68 | 1,25 |
+| Leste | 9,86 | 7,19 | 12,46 | 8,09 |
+| Sudeste | 4,08 | 3,22 | 5,63 | 4,73 |
+| Sul | 3,45 | 4,17 | 6,62 | 7,87 |
+| Sudoeste | 3,03 | 3,41 | 0,42 | 0,94 |
+| Oeste | 3,45 | 5,00 | 1,91 | 7,03 |
+| Noroeste | 5,10 | 8,62 | 4,30 | 7,83 |
+
+: Frequências padronizadas de concentrações acima do P95 horário por setor e recorte espacial, em porcentagem. {#tbl-freq-setores}
+
+## Vento de norte
+
+O norte apresentou a maior recorrência relativa de MP~10~ no conjunto da grade. Apesar de apenas 20 dias persistentes, o setor reuniu o máximo diário em 162 locais. Em 81 deles o grupo Casa de Pedra respondeu pela maior parcela no evento. A cobertura desse padrão deve ser examinada ao sul das atividades emissoras e confrontada com o relevo.
+
+![Máximos de 1 h com vento de norte](../figuras-dissertacao/acervo/vento-n-1h.png){#fig-v-n-1h width=100%}
+
+Os 162 máximos de MP~10~ distribuíram-se por sete datas. Em 6 de dezembro de 2022 ocorreram 47 deles e, em 7 de outubro de 2023, mais 48. Juntos, esses dois dias responderam por 59% dos receptores com máximo sob vento de norte. A mediana dos máximos diários desse setor chegou a 333,3 µg/m³ para MP~10~, a maior entre as oito direções.
+
+![Máximos de 24 h em dias persistentes com vento de norte](../figuras-dissertacao/acervo/vento-n-24h.png){#fig-v-n-24h width=100%}
+
+## Vento de nordeste
+
+O nordeste reuniu 122 máximos horários de MP~2,5~ e 179 de MP~10~. Nenhum deles ocorreu nos receptores de prioridade anual da respectiva fração. Os picos concentraram-se, portanto, fora da seleção baseada na persistência e na densidade. Esse resultado justifica conservar os mapas de episódios para orientar investigações complementares.
+
+![Máximos de 1 h com vento de nordeste](../figuras-dissertacao/acervo/vento-ne-1h.png){#fig-v-ne-1h width=100%}
+
+Em 27 de julho de 2023 ocorreram os dez máximos diários de MP~2,5~ e 21 dos 22 de MP~10~ associados ao nordeste. Essa coincidência entre frações sugere examinar as condições de dispersão dessa data e compará-las com as dos outros 14 dias persistentes antes de generalizar o padrão para o setor.
+
+![Máximos de 24 h em dias persistentes com vento de nordeste](../figuras-dissertacao/acervo/vento-ne-24h.png){#fig-v-ne-24h width=100%}
+
+## Vento de leste
+
+Com vento de leste, a frequência de MP~2,5~ acima do P95 chegou a 12,46% nas prioridades anuais. O contraste com os 9,86% do conjunto municipal indica maior recorrência nesse subconjunto. Os 388 máximos horários de MP~2,5~ contrastam com 35 máximos diários. Um pico breve sob transporte em direção ao oeste pode perder expressão quando se considera o dia completo.
+
+![Máximos de 1 h com vento de leste](../figuras-dissertacao/acervo/vento-l-1h.png){#fig-v-l-1h width=100%}
+
+O dia 12 de março de 2023 reuniu 33 dos 35 máximos diários de MP~2,5~ e os 16 de MP~10~ associados ao leste. Os outros dois máximos de MP~2,5~ ocorreram em 2 de dezembro de 2022. As duas datas oferecem uma oportunidade de investigar por que uma direção frequente nos picos horários se destaca em poucos dias quando se considera a média de 24 h.
+
+![Máximos de 24 h em dias persistentes com vento de leste](../figuras-dissertacao/acervo/vento-l-24h.png){#fig-v-l-24h width=100%}
+
+## Vento de sudeste
+
+O sudeste reuniu 328 dos 463 dias persistentes e concentrou os máximos horários em 43 das 65 células prioritárias de MP~2,5~ e 41 das 66 de MP~10~. O sudeste foi a direção mais frequente, embora a proporção de horas acima do P95 tenha sido menor que sob vento de leste em ambas as frações. As duas medidas são complementares.
+
+![Máximos de 1 h com vento de sudeste](../figuras-dissertacao/acervo/vento-se-1h.png){#fig-v-se-1h width=100%}
+
+O sudeste apresentou a maior mediana espacial dos máximos diários de MP~2,5~ entre os setores, com 103,4 µg/m³. Apesar dos 328 dias disponíveis, a data de 2 de junho de 2023 concentrou 37 dos 69 máximos de MP~2,5~ e 27 dos 50 de MP~10~ associados a essa direção. A diversidade de dias disponíveis e a concentração dos máximos em uma data são propriedades diferentes da série.
+
+![Máximos de 24 h em dias persistentes com vento de sudeste](../figuras-dissertacao/acervo/vento-se-24h.png){#fig-v-se-24h width=100%}
+
+## Vento de sul
+
+O sul apresentou apenas um dia persistente. O painel diário corresponde, portanto, ao campo daquele dia. Nenhum receptor teve nele seu maior valor diário de todo o triênio. A avaliação horária, com 1.563 registros, oferece uma base mais extensa para investigar o transporte em direção ao norte.
+
+![Máximos de 1 h com vento de sul](../figuras-dissertacao/acervo/vento-s-1h.png){#fig-v-s-1h width=100%}
+
+O campo de 10 de fevereiro de 2022 teve medianas espaciais de 33,9 µg/m³ para MP~2,5~ e 125,4 µg/m³ para MP~10~. A posição dos maiores valores indica quais receptores foram mais atingidos na simulação daquele dia. Com uma única observação diária por ponto, permanece desconhecida a variabilidade entre dias sob vento persistente de sul.
+
+![Máximos de 24 h em dias persistentes com vento de sul](../figuras-dissertacao/acervo/vento-s-24h.png){#fig-v-s-24h width=100%}
+
+## Vento de sudoeste
+
+O sudoeste reuniu 1.015 horas e apenas dois dias persistentes. Quinze máximos diários de MP~2,5~ ocorreram nesses dois dias e todos tiveram maior contribuição do grupo Gerdau. A concentração dos resultados em tão poucas datas limita qualquer inferência sobre recorrência. Os locais destacados orientam a inspeção dos episódios.
+
+![Máximos de 1 h com vento de sudoeste](../figuras-dissertacao/acervo/vento-so-1h.png){#fig-v-so-1h width=100%}
+
+Em 20 de agosto de 2023 ocorreram os 15 máximos de MP~2,5~ e o único máximo de MP~10~ atribuídos ao sudoeste. O segundo dia elegível, 9 de janeiro de 2023, também participa da composição do mapa. A diferença entre os dois dias mostra por que atribuir o mesmo peso a cada direção ocultaria a desigualdade de informação disponível.
+
+![Máximos de 24 h em dias persistentes com vento de sudoeste](../figuras-dissertacao/acervo/vento-so-24h.png){#fig-v-so-24h width=100%}
+
+## Vento de oeste
+
+A frequência padronizada de MP~10~ no conjunto municipal foi de 5,00% e nas prioridades anuais chegou a 7,03%. Em contraste, só um desses receptores prioritários apresentou seu máximo horário com vento de oeste. Valores altos podem ocorrer repetidamente sob essa direção e ainda serem superados em um único evento sob outro setor.
+
+![Máximos de 1 h com vento de oeste](../figuras-dissertacao/acervo/vento-o-1h.png){#fig-v-o-1h width=100%}
+
+O dia 22 de agosto de 2023 concentrou 24 dos 34 máximos diários de MP~2,5~ e 47 dos 55 de MP~10~ associados ao oeste. Dois dias antes, os máximos sob sudoeste também se concentraram em uma mesma data. A proximidade temporal recomenda investigar a evolução de um possível episódio regional antes de interpretar os dois setores como ocorrências independentes.
+
+![Máximos de 24 h em dias persistentes com vento de oeste](../figuras-dissertacao/acervo/vento-o-24h.png){#fig-v-o-24h width=100%}
+
+## Vento de noroeste
+
+O noroeste apresentou 149 máximos de 1 h e 128 de 24 h para MP~10~. Nas prioridades anuais, apenas três máximos horários e dois diários foram registrados sob essa direção. O contraste entre a grade inteira e as áreas prioritárias mostra a importância de distinguir um recorte voltado à investigação de fontes daquele voltado aos moradores.
+
+![Máximos de 1 h com vento de noroeste](../figuras-dissertacao/acervo/vento-no-1h.png){#fig-v-no-1h width=100%}
+
+Os máximos de MP~10~ distribuíram-se por nove datas. Em 4 de fevereiro de 2022 ocorreram 40 e, em 23 de janeiro de 2023, outros 51. A primeira data também reuniu metade dos 54 máximos de MP~2,5~ sob noroeste. A repetição em anos distintos permite confrontar as áreas atingidas sob a mesma direção, com atenção às diferenças de estabilidade e velocidade do vento.
+
+![Máximos de 24 h em dias persistentes com vento de noroeste](../figuras-dissertacao/acervo/vento-no-24h.png){#fig-v-no-24h width=100%}

@@ -10,14 +10,14 @@ A variabilidade local do vento também aparece nas medições de 2023 a 2025. Na
 
 Entre 2023 e 2025, as médias anuais trienais observadas de MP~10~ variaram de 31,4 µg/m³ em Motas a 60,5 µg/m³ em Lobo Leite. Para MP~2,5~, a variação foi de 10,9 µg/m³ em Nova Plataforma a 14,1 µg/m³ em Lobo Leite. As médias dos P98 anuais de MP~10~ em Jardim Profeta, Lobo Leite e Pires superaram 100 µg/m³. Na Matriz, a média anual superou 35 µg/m³, embora a média dos P98 tenha ficado em 81,0 µg/m³. O contraste mostra o que se perderia ao considerar apenas uma duração.
 
-A @tbl-triagem separa os registros com suporte da rede daqueles em que a contribuição simulada preencheu a lacuna. No período comum, 154 de 194 zonas com suporte observado para MP~10~ e 144 de 183 para MP~2,5~ tiveram ao menos uma estação interveniente acima do PI-2. Ao substituir apenas a janela observada, os resultados das duas frações mudaram em sentidos diferentes. O critério conservador transfere a condição da estação mais restritiva a todas as zonas elegíveis que ela intercepta. Por isso, uma alteração em um único local de medição pode repercutir em muitos polígonos. As contagens de zonas não equivalem a observações independentes.
+A @tbl-triagem separa os registros com suporte da rede daqueles em que a contribuição simulada preencheu a lacuna. No período comum, 154 de 194 zonas com suporte observado para MP~10~ e 144 de 183 para MP~2,5~ tiveram ao menos uma estação interveniente acima do PI-2. Ao substituir apenas a janela observada, os resultados das duas frações mudaram em sentidos diferentes. O critério conservador transfere a condição da estação mais restritiva a todas as zonas elegíveis que ela intercepta. Por isso, uma alteração em um único local de medição pode repercutir em muitos polígonos. As contagens de zonas não equivalem a observações independentes. O [Apêndice A](#sec-triagem-historica) recupera os mapas e as contagens de Seminários 2 para que as mudanças de critério possam ser examinadas com os mesmos identificadores.
 
 | Janela observada | Fração | Rede acima do PI-2 | Rede até o PI-2 | Modelo acima do PI-2 | Modelo até o PI-2 |
-|:---|:---|---:|---:|---:|---:|
-| 2021-2023 | MP~10~ | 154 | 40 | 114 | 3 |
+| :--- | :--- | ---: | ---: | ---: | ---: |
 | 2021-2023 | MP~2,5~ | 144 | 39 | 125 | 3 |
-| 2023-2025 | MP~10~ | 193 | 1 | 114 | 3 |
+| 2021-2023 | MP~10~ | 154 | 40 | 114 | 3 |
 | 2023-2025 | MP~2,5~ | 0 | 183 | 125 | 3 |
+| 2023-2025 | MP~10~ | 193 | 1 | 114 | 3 |
 
 : Registros de zoneamento por origem da evidência e resultado da triagem. A modelagem corresponde a 2021-2023 nas duas janelas. {#tbl-triagem}
 
@@ -34,7 +34,11 @@ A reconstrução de 1 h para 24 h apresentou diferenças máximas inferiores a 0
 A @tbl-pares mostra a amplitude das discrepâncias. Na Matriz, mesmo os dias selecionados na mesma posição e data resultaram em médias de 40,2 µg/m³ observados e 656,4 µg/m³ modelados de MP~10~. Em Motas, as médias foram de 36,4 e 122,1 µg/m³. A proximidade entre as médias observadas contrasta com a diferença de mais de cinco vezes entre as simuladas. Adicionar um valor de fundo positivo elevaria ainda mais essas médias. O sinal do viés tampouco demonstra que o fundo seja nulo. Ele indica a necessidade de examinar primeiro as fontes próximas, seus horários e a dispersão.
 
 | Estação | Fração | Dias | Obs. | Mod. | RMSE | r |
-|:---|:---|---:|---:|---:|---:|---:|
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| Basílica | MP~2,5~ | 1065 | 13,1 | 33,5 | 32,4 | 0,09 |
+| Lobo Leite | MP~2,5~ | 991 | 12,4 | 146,9 | 167,0 | 0,05 |
+| Matriz | MP~2,5~ | 981 | 17,0 | 168,8 | 161,3 | 0,15 |
+| Nova Plataforma | MP~2,5~ | 1052 | 10,1 | 58,6 | 54,6 | 0,09 |
 | Basílica | MP~10~ | 1067 | 28,1 | 98,2 | 84,6 | 0,12 |
 | Jardim Profeta | MP~10~ | 942 | 47,8 | 374,0 | 356,3 | 0,14 |
 | Lobo Leite | MP~10~ | 952 | 50,8 | 228,8 | 212,7 | 0,01 |
@@ -42,10 +46,6 @@ A @tbl-pares mostra a amplitude das discrepâncias. Na Matriz, mesmo os dias sel
 | Motas | MP~10~ | 992 | 36,4 | 122,1 | 138,0 | -0,02 |
 | Nova Plataforma | MP~10~ | 1067 | 30,2 | 190,9 | 172,5 | 0,11 |
 | Pires | MP~10~ | 1041 | 54,6 | 320,4 | 312,7 | -0,07 |
-| Basílica | MP~2,5~ | 1065 | 13,1 | 33,5 | 32,4 | 0,09 |
-| Lobo Leite | MP~2,5~ | 991 | 12,4 | 146,9 | 167,0 | 0,05 |
-| Matriz | MP~2,5~ | 981 | 17,0 | 168,8 | 161,3 | 0,15 |
-| Nova Plataforma | MP~2,5~ | 1052 | 10,1 | 58,6 | 54,6 | 0,09 |
 
 : Pares diários de 2021 a 2023. Médias observadas e modeladas e RMSE em µg/m³. A última coluna apresenta a correlação de Pearson. {#tbl-pares}
 
@@ -53,37 +53,13 @@ A @tbl-pares mostra a amplitude das discrepâncias. Na Matriz, mesmo os dias sel
 
 Uma classificação relativa seria útil mesmo com erro de magnitude se preservasse a posição das áreas mais afetadas. Em 647 datas comuns às sete estações de MP~10~, a correlação de Spearman entre as médias por estação foi de 0,64. A maior média observada ocorreu em Pires e a maior simulada na Matriz. Com a retirada sucessiva de uma estação, o coeficiente variou de 0,43 a 0,77. Em 889 datas comuns às quatro estações de MP~2,5~, a Matriz apresentou a maior média em ambas as séries. Apesar dessa coincidência, a correlação entre as quatro posições foi de 0,40 e variou de −0,50 a 1,00 ao retirar uma estação por vez.
 
-O intervalo da última comparação expressa a influência de cada ponto, sem interpretação como intervalo de confiança. Com apenas três estações remanescentes, uma inversão de ordem altera fortemente a estatística. A rede oferece algum apoio à ordenação de MP~10~ nos locais avaliados e evidência frágil para o MP~2,5~. A estabilidade estatística das manchas no campo simulado precisa, portanto, ser complementada por verificações nos locais indicados. Os resultados a seguir investigam quanto a distribuição das emissões ao longo do dia contribui para a divergência.
-
-## Sensibilidade à distribuição horária das emissões
-
-A primeira comparação isolou as vias e os núcleos urbanos. Na etapa seguinte, executou-se o AERMOD para separar as fontes de taxa constante dos grupos nos receptores das estações. No conjunto de horas pareadas, a execução reduzida reproduziu o cenário-base com diferenças máximas de 0,00011 µg/m³ em MP~10~ e 0,00004 µg/m³ em MP~2,5~. A validação de 2022 selecionou a penalização de 0,05 para as duas frações. Onze grupos apresentaram sinal suficiente para o teste em MP~10~ e oito em MP~2,5~. Os perfis e os fatores de cada grupo estão no visualizador, junto à distância às estações. Os fatores de MP~10~ para Ferro+ e Vale Fábrica atingiram o limite inferior. Nesses dois casos, a estimativa é sensível à restrição do ajuste e precisa ser cotejada com a atividade efetiva das fontes e a dispersão noturna.
-
-No ano de validação, 2023, a média do RMSE noturno entre as estações passou de 758,5 para 351,3 µg/m³ em MP~10~ e de 301,5 para 148,7 µg/m³ em MP~2,5~. Considerando todas as horas, o RMSE também diminuiu, de 500,2 para 379,6 µg/m³ e de 205,2 para 163,4 µg/m³, respectivamente. Durante o dia, entretanto, o erro aumentou de 309,4 para 391,7 µg/m³ em MP~10~ e de 135,5 para 169,7 µg/m³ em MP~2,5~. A melhora noturna indica sensibilidade à distribuição horária das emissões, enquanto a piora diurna mostra o custo da redistribuição sob conservação de massa. A redução do erro nas estações pode coexistir com erros do inventário, da camada de mistura e da dispersão em condições estáveis. A classificação territorial segue baseada na modelagem de referência até a execução da grade completa com as emissões ajustadas.
-
-A execução independente de 2023 nos receptores das estações reproduziu a recomposição horária, com diferenças máximas inferiores a 0,00012 µg/m³ nos dois poluentes. Isso confirma que os fatores de entrada produziram as alterações calculadas nos pontos de monitoramento. A confirmação do perfil das estações antecede a comparação territorial nos 1.497 receptores.
-
-A @fig-ajuste-estacoes reúne a média das estações por hora e poluente. As faixas sombreadas correspondem ao bloco noturno adotado no ajuste. A melhora de madrugada e o desvio nos horários de transição ficam visíveis na mesma escala em cada painel.
-
-![Perfis horários observado, de referência e ajustado nas estações em 2023. Cada curva é a média dos perfis por estação.](../figuras-dissertacao/ajuste-estacoes.svg){#fig-ajuste-estacoes width=100%}
-
-### Convenção de horário e condições da piora diurna
-
-A radiação favoreceu a hipótese de hora local. Das 74.681 medições superiores a 20 W/m² examinadas nas sete estações com série suficiente, 3,95% ficaram em condições de escuridão na leitura em hora local de fim e 4,00% na de início. As taxas foram 17,25% e 25,55% para UTC de início e de fim, respectivamente. Algumas estações favoreceram um carimbo no fim e outras, no início. A confirmação documental por estação e canal continua necessária antes de alterar o pareamento oficial.
-
-Em 2023, as quatro leituras foram comparadas nas mesmas 49.206 horas-estação de MP~10~ e 30.343 de MP~2,5~. Nos perfis médios de 24 horas, a hipótese de hora local de fim apresentou correlação média de 0,54 em MP~10~ e 0,60 em MP~2,5~ no ajuste, frente a 0,22 e 0,38 na convenção UTC de início usada anteriormente. O ganho noturno e a perda diurna apareceram nas quatro hipóteses. Assim, a convenção temporal ajuda a ler a fase do ciclo, enquanto a piora diurna persiste e requer exame da redistribuição e da meteorologia. [Teste das convenções de horário](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/Pre_rodada_horario_resumo.csv) · [Verificação com radiação](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/Pre_rodada_horario_radiacao.csv)
-
-O aumento diurno do RMSE se concentrou nas transições próximas de 06 h e 21 h, em condições estáveis e com vento mais fraco. Nos pares diurnos com vento abaixo de 1,5 m/s, o RMSE passou de 580,9 a 729,5 µg/m³ em MP~10~ e de 239,8 a 300,5 µg/m³ em MP~2,5~. Com vento de ao menos 3 m/s, os acréscimos foram de cerca de 2,1 e 0,9 µg/m³. A coexistência de estabilidade no bloco chamado diurno mostra que as duas faixas horárias são uma divisão operacional. A condição física da atmosfera varia dentro de cada uma delas. Esses resultados orientam a conferência dos horários de transição e da altura de mistura no AERMET, em linha com a avaliação de sensibilidade de Guevara et al. (2025). [Erros por hora, vento e estabilidade](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/Pre_rodada_erro_por_condicao.csv)
-
-No MP~10~, o núcleo urbano, as vias urbanas e a Gerdau responderam, respectivamente, por 35,9%, 27,7% e 17,9% do acréscimo do erro quadrático diurno dentro do experimento. No MP~2,5~, a Gerdau respondeu por 75,3% do acréscimo, seguida pelo núcleo e pelas vias urbanas. As parcelas refletem quais perfis foram alterados e como as fontes representadas pelo AERMOD contribuem para a mudança, servindo para priorizar a conferência operacional. [Decomposição por grupo](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/Pre_rodada_mudanca_por_grupo.csv)
-
-Na comparação diária de 2023, a mediana do MAE entre estações passou de 190,1 a 127,5 µg/m³ para MP~10~ e de 93,5 a 68,6 µg/m³ para MP~2,5~. A representatividade do P98 foi alcançada em cinco estações de MP~10~ e nas quatro de MP~2,5~. A recomposição com metade da amplitude produziu MAEs diários intermediários, de 158,6 e 81,1 µg/m³. A perda diurna persistiu nessa versão. Os resultados justificam avaliar a amplitude e as transições do perfil a partir da atividade real e da meteorologia, mantendo ambas as versões como sensibilidades até a próxima verificação. [Comparação das médias diárias e do P98 nas estações](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/Pre_rodada_validacao_diaria.csv)
+O intervalo da última comparação expressa a influência de cada ponto, sem interpretação como intervalo de confiança. Com apenas três estações remanescentes, uma inversão de ordem altera fortemente a estatística. A rede oferece algum apoio à ordenação de MP~10~ nos locais avaliados e evidência frágil para o MP~2,5~. A estabilidade estatística das manchas no campo simulado precisa, portanto, ser complementada por verificações nos locais indicados. Uma das condições para interpretar a divergência é verificar se as taxas usadas na simulação coincidem com as informações de origem.
 
 ### Compatibilidade entre o inventário e a simulação
 
-A conferência das taxas contra os memoriais e as planilhas identificou 16 fontes de MP~2,5~ com diferença superior à tolerância de 0,1% usada para arredondamento e subdivisão geométrica. A revisão de 18 fontes de origem produziu uma entrada com 226 parâmetros de elementos ajustados. As concentrações analisadas correspondem à execução anterior. A massa territorial provém do cadastro conciliado e as concentrações, dos arquivos efetivamente simulados. Para MP~2,5~, a diferença entre essas versões introduz incerteza adicional nos cortes associativos e nas parcelas por grupo. Preservou-se a execução nas comparações de horário para isolar a mudança temporal.
+A comparação dos arquivos de execução com os memoriais e as planilhas identificou 16 fontes de MP~2,5~ com diferença superior à tolerância de 0,1% adotada para arredondamento e subdivisão geométrica. O indicador de emissão utiliza o cadastro conciliado, enquanto as concentrações correspondem às taxas efetivamente simuladas. Essa diferença entre insumos é uma fonte adicional de incerteza nos cortes associativos e na participação dos grupos. Uma razão aplicada ao campo inteiro seria inadequada, pois o peso das fontes envolvidas varia entre receptores.
 
-Também se identificou uma taxa nominal de MP~2,5~ superior à de MP~10~ na fonte WG04 e permanecem sem confirmação independente dos memoriais as fontes SCOF06 a SCOF13. A interpretação das contribuições dessas fontes fica condicionada à conferência de atividade, fatores e mitigação. A revisão das taxas e a uniformização da altura dos receptores requerem execuções controladas para separar seus efeitos. Aplicar uma razão global às concentrações substituiria essa verificação por uma hipótese de resposta igual em todos os receptores.
+Na fonte WG04, por exemplo, o arquivo de execução registrou 0,012 g/s de MP~2,5~ e aproximadamente 0,011775 g/s de MP~10~. A planilha de origem informa cerca de 0,011775 g/s para ambas as frações. O excesso aparente de partículas finas nessa entrada é compatível com o arredondamento. Nas fontes SCOF06 a SCOF13, ainda falta confirmação independente dos memoriais de atividade, emissão e mitigação. Os resultados dessas fontes requerem especial cautela quando um elemento individual responde por grande parte do valor de um receptor.
 
 ## Cobertura do suporte e significado das cinco faixas
 
@@ -92,9 +68,9 @@ O processamento atribuiu indicadores aos 1.008 receptores municipais e manteve o
 Os cortes da @tbl-base3 produzem cinco faixas de concentração anual. Eles permitem reconhecer diferenças mesmo quando uma classificação por padrão apresenta grande parte do território na mesma classe. Essa informação, entretanto, continua sujeita ao desempenho do cenário. Um receptor em Q1 pode apresentar valor superior ao padrão legal, e uma mudança uniforme na magnitude pode preservar sua posição relativa.
 
 | Poluente | P20 | P40 | P60 | P80 |
-|---|---|---|---|---|
-| MP~10~ | 74,74 | 108,12 | 140,96 | 229,73 |
+| --- | --- | --- | --- | --- |
 | MP~2,5~ | 21,23 | 29,40 | 43,93 | 72,34 |
+| MP~10~ | 74,74 | 108,12 | 140,96 | 229,73 |
 
 : Cortes anuais trienais de concentração em µg/m³. {#tbl-base3}
 
@@ -125,16 +101,16 @@ A distribuição espacial conservou 9.069,04 t/ano de MP~10~ e 3.330,93 t/ano de
 Os quatro cortes associativos de densidade de emissão foram crescentes para os dois poluentes, permitindo construir cinco intervalos de emissão. A @tbl-base4 apresenta os valores ajustados com a base completa. A @tbl-base5 mostra a acurácia balanceada média fora do treino. Os desempenhos são mais modestos nos cortes inferiores e maiores no alvo P80. Isso indica utilidade para discriminar a faixa superior, mas não uma correspondência determinística entre uma faixa de emissão e uma de concentração.
 
 | Poluente | Alvo P20 | Alvo P40 | Alvo P60 | Alvo P80 |
-|---|---|---|---|---|
-| MP~10~ | 0,00055 | 0,09 | 4,03 | 28,13 |
+| --- | --- | --- | --- | --- |
 | MP~2,5~ | 1,15 | 2,05 | 7,06 | 8,50 |
+| MP~10~ | 0,00055 | 0,09 | 4,03 | 28,13 |
 
 : Cortes associativos de emissão em t/ano/km². {#tbl-base4}
 
 | Poluente | P20 | P40 | P60 | P80 |
-|---|---|---|---|---|
-| MP~10~ | 0,635 | 0,662 | 0,720 | 0,796 |
+| --- | --- | --- | --- | --- |
 | MP~2,5~ | 0,615 | 0,640 | 0,669 | 0,767 |
+| MP~10~ | 0,635 | 0,662 | 0,720 | 0,796 |
 
 : Acurácia balanceada média na validação espacial. {#tbl-base5}
 
@@ -153,15 +129,15 @@ A @fig-emissao-concentracao identifica as células em que as faixas superiores d
 Na classificação inicial, as cinco faixas descrevem todo o suporte. Os papéis de gestão foram derivados de concentração e emissão para estabelecer uma referência. A @tbl-base6 apresenta as regiões contíguas resultantes. As fronteiras são propostas analíticas que devem ser confrontadas com dados de ocupação, fontes, relevo e observações. Sua comunicação por zona mantém os percentuais internos de cada papel, permitindo que uma mesma zona reúna mais de uma condição.
 
 | Poluente | Papel de gestão | Regiões | Receptores | Área km² |
-|---|---|---|---|---|
-| MP~10~ | Acompanhamento | 22 | 378 | 121,86 |
-| MP~10~ | Controle de fontes | 34 | 105 | 29,40 |
-| MP~10~ | Menor impacto relativo | 28 | 323 | 100,35 |
-| MP~10~ | Prioridade receptora | 22 | 202 | 52,47 |
+| --- | --- | --- | --- | --- |
 | MP~2,5~ | Acompanhamento | 22 | 373 | 119,93 |
 | MP~2,5~ | Controle de fontes | 30 | 82 | 21,37 |
 | MP~2,5~ | Menor impacto relativo | 15 | 351 | 110,38 |
 | MP~2,5~ | Prioridade receptora | 14 | 202 | 52,39 |
+| MP~10~ | Acompanhamento | 22 | 378 | 121,86 |
+| MP~10~ | Controle de fontes | 34 | 105 | 29,40 |
+| MP~10~ | Menor impacto relativo | 28 | 323 | 100,35 |
+| MP~10~ | Prioridade receptora | 22 | 202 | 52,47 |
 
 : Regiões analíticas por papel de gestão. {#tbl-base6}
 
@@ -169,54 +145,103 @@ A leitura das contribuições deve começar pela região receptora e depois alca
 
 A aproximação com as zonas de gestão discutidas na literatura é funcional. Os padrões ajudam a escolher onde aprofundar o controle e quais grupos investigar, mas a eficácia de uma medida depende da resposta a uma perturbação concreta. Essa distinção evita concluir que a redução de uma massa agregada produzirá, na mesma proporção, uma redução de todos os indicadores anuais ou de episódios. A distribuição espacial e temporal da medida precisa acompanhar o mecanismo emissor.
 
-## Condicionamento pelo vento e limites do cenário
+## Concentrações sob meteorologia completa
 
-Foram associadas a direções 24.892 horas válidas do triênio, enquanto 1.388 horas ficaram fora desse recorte por calmaria ou outra invalidade meteorológica. O setor SE reuniu 9.671 horas, cerca de 36,8% do calendário completo. Apesar dessa predominância, os maiores valores condicionais não precisam ocorrer nessa direção. Uma direção menos frequente pode combinar condições de liberação e dispersão desfavoráveis junto a um receptor.
+Os máximos de curta duração e as médias anuais respondem a perguntas diferentes. O máximo de 1 h localiza onde uma combinação momentânea de emissão e dispersão produziu valor elevado. A média de 24 h atenua picos breves e depende das condições ao longo do dia. A média anual trienal, por sua vez, incorpora a recorrência dessas condições durante os três anos e fundamenta a delimitação das regiões de gestão.
 
-Os envelopes horários registram esse potencial sem atribuir uma direção única ao dia. A seleção diária complementar preservou 463 dias persistentes sob os critérios exploratórios utilizados. A diferença entre os produtos é informativa. O máximo horário descreve um pico condicionado, enquanto o produto diário indica situações persistentes capazes de sustentar uma concentração média elevada. Nenhum dos mapas deve ser apresentado como reprodução simultânea de uma nuvem observada.
+A @tbl-distrib-geral apresenta a distribuição dos indicadores nos 1.008 receptores municipais. Em cada linha, primeiro se calculou o indicador de cada receptor e depois se ordenaram os 1.008 resultados. Assim, o P95 da tabela descreve a variação entre locais. Um receptor pode permanecer abaixo desse percentil espacial e ainda apresentar horas elevadas em relação ao seu próprio histórico.
 
-A análise de Ribeiro et al. (2025) recomenda ampliar a interpretação além da direção, incorporando umidade, rajadas e períodos secos quando esses dados forem compatíveis. Os resultados atuais usam os parâmetros efetivamente disponíveis na meteorologia vinculada. Ainda não reproduzem uma erosão dinâmica local com umidade do solo observada, nem o campo de ventos que poderia ser investigado futuramente com CALMET.
+| Fração | Indicador | P5 | Mediana | P95 | Maior valor |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MP~2,5~ | Máximo de 1 h | 403,6 | 898,5 | 2.845,5 | 50.236,0 |
+| MP~2,5~ | Máximo de 24 h | 70,5 | 159,5 | 718,4 | 12.060,3 |
+| MP~2,5~ | Média anual | 10,9 | 35,4 | 188,9 | 1.528,2 |
+| MP~10~ | Máximo de 1 h | 1.057,1 | 1.918,7 | 6.143,0 | 78.364,7 |
+| MP~10~ | Máximo de 24 h | 212,3 | 463,8 | 1.664,8 | 24.395,5 |
+| MP~10~ | Média anual | 38,3 | 122,7 | 520,4 | 3.096,7 |
 
-A @fig-rosa-dos-ventos resume a distribuição conjunta de direções e velocidades usada para definir os recortes por vento.
+: Distribuição espacial dos indicadores de concentração primária modelada com a meteorologia de 2021 a 2023, em µg/m³. {#tbl-distrib-geral}
 
-![Rosa dos ventos da meteorologia usada pelo AERMOD de 2021 a 2023](../figuras-dissertacao/rosa-dos-ventos.svg){#fig-rosa-dos-ventos width=70%}
+A diferença entre o P95 e o maior valor evidencia o efeito de poucos locais sobre a amplitude da escala gráfica. Para MP~2,5~, a maior média anual, no receptor 922, foi cerca de oito vezes o P95 espacial. Nesse ponto predominou o grupo Gerdau. Para MP~10~, a maior média anual, no receptor 828, foi cerca de seis vezes o P95 e teve maior contribuição do grupo Scof. O resultado indica onde a auditoria deve começar. A localização do receptor em relação às fontes, as taxas por elemento e a geometria emissora precisam ser verificadas antes de atribuir esses níveis à exposição dos moradores.
 
-## Cenário geral e informação acrescentada pelos recortes direcionais
+A @fig-dispersao-1h, a @fig-dispersao-24h e a @fig-dispersao-anual permitem acompanhar a diferença entre episódios e condições persistentes. Como a escala pode variar entre painéis, as concentrações devem ser lidas nas respectivas barras. O [Apêndice B](#sec-campos) preserva as pranchas de máximos anuais e diários por grupo e explicita por que o maior ano em cada receptor pode diferir da média trienal.
 
-A @tbl-moran-periodos reúne os indicadores sob meteorologia completa. A análise incluiu os 1.008 receptores municipais. A tradução territorial preservou os 311 registros cadastrais e calculou áreas para as 310 zonas com interseção positiva. Os resultados mostraram associação espacial positiva nas três durações, com diferenças entre poluentes. Os agrupamentos alto-alto complementam as faixas de concentração. As áreas cinzas indicam ausência de evidência suficiente no teste local.
-
-| Indicador | Moran MP~10~ | Moran MP~2,5~ | Alto-alto MP~10~ | Alto-alto MP~2,5~ |
-| --- | --- | --- | --- | --- |
-| Máximo de 1 h | 0,694 | 0,768 | 140 | 125 |
-| Máximo de 24 h | 0,675 | 0,757 | 157 | 104 |
-| Média anual trienal | 0,662 | 0,754 | 151 | 126 |
-
-: Associação espacial global e número de receptores alto-alto por duração. {#tbl-moran-periodos}
-
-O agrupamento complementar de seis indicadores selecionou *k-means* com dois grupos, com silhueta de 0,481. A solução de referência, baseada nas médias anuais e nos P98 dos dois poluentes, havia favorecido Ward com dois grupos e silhueta de 0,533. Esses valores dizem respeito a conjuntos de variáveis diferentes e não medem melhora do AERMOD. O contraste permite avaliar quanto a descrição dos episódios altera a separação interna, em vez de escolher uma partição apenas pela aparência do mapa. Essa distinção mantém a classificação por quintis, os perfis estatísticos e a associação espacial como perguntas complementares.
-
-Os 24.892 registros horários elegíveis foram distribuídos entre oito direções de origem. A leitura diária exigiu persistência e reteve 463 dias, enquanto a referência geral incluiu 1.075 dias elegíveis. A união dos envelopes direcionais de 1 h reproduziu o máximo horário geral. Em 24 h, porém, os dias sem direção persistente produziram máximos superiores em 574 receptores para MP~10~ e 749 para MP~2,5~. Portanto, o recorte direcional é útil para investigar condições de transporte, mas não substitui a leitura com toda a meteorologia.
-
-Esse resultado acrescenta uma condição de interpretação à regionalização discutida por Vienneau e Briggs (2013), Liu et al. (2018) e Akhtar e Han (2026). As regiões derivadas dos dados também dependem do suporte temporal escolhido. A comparação com a referência completa torna essa dependência explícita e evita interpretar um recorte persistente como diagnóstico exaustivo. Os mapas pareados, as horas por setor e os códigos dos eventos permitem recuperar as condições de cada máximo. O vento de entrada é um perfil do domínio e não comprova trajetórias tridimensionais entre cada fonte e cada zona.
-
-A @fig-dispersao-24h mostra o envelope diário sob meteorologia completa e a @fig-dispersao-anual apresenta a concentração média de longa duração. A @fig-indicadores-conjuntos mostra a classificação dos seis indicadores derivados do máximo de 1 h, do máximo de 24 h e da média anual para cada poluente.
+![Máximos de 1 h em cada receptor com meteorologia completa de 2021 a 2023](../figuras-dissertacao/acervo/geral-1h.png){#fig-dispersao-1h width=100%}
 
 ![Máximo modelado de 24 h em cada receptor de 2021 a 2023 com meteorologia completa](../figuras-dissertacao/dispersao-24h.svg){#fig-dispersao-24h width=100%}
 
 ![Média das concentrações anuais simuladas no triênio de 2021 a 2023](../figuras-dissertacao/dispersao-anual.svg){#fig-dispersao-anual width=100%}
 
+### Estrutura espacial e persistência dos contrastes
+
+A @tbl-moran-periodos reúne os indicadores sob meteorologia completa. A análise incluiu os 1.008 receptores municipais. A tradução territorial preservou os 311 registros cadastrais e calculou áreas para as 310 zonas com interseção positiva. Os resultados mostraram associação espacial positiva nas três durações, com diferenças entre poluentes. Os agrupamentos alto-alto complementam as faixas de concentração. As áreas cinzas indicam ausência de evidência suficiente no teste local.
+
+| Indicador | Moran MP~2,5~ | Moran MP~10~ | Alto-alto MP~2,5~ | Alto-alto MP~10~ |
+| --- | --- | --- | --- | --- |
+| Máximo de 1 h | 0,768 | 0,694 | 125 | 140 |
+| Máximo de 24 h | 0,757 | 0,675 | 104 | 157 |
+| Média anual trienal | 0,754 | 0,662 | 126 | 151 |
+
+: Associação espacial global e número de receptores alto-alto por duração. {#tbl-moran-periodos}
+
+O agrupamento complementar de seis indicadores selecionou *k-means* com dois grupos, com silhueta de 0,481. A solução de referência, baseada nas médias anuais e nos P98 dos dois poluentes, havia favorecido Ward com dois grupos e silhueta de 0,533. Esses valores dizem respeito a conjuntos de variáveis diferentes e não medem melhora do AERMOD. O contraste permite avaliar quanto a descrição dos episódios altera a separação interna, em vez de escolher uma partição apenas pela aparência do mapa. Essa distinção mantém a classificação por quintis, os perfis estatísticos e a associação espacial como perguntas complementares.
+
+A @fig-indicadores-conjuntos reúne os perfis definidos com as três durações. A comparação com a média anual permite examinar onde a presença dos extremos modifica o agrupamento das concentrações.
+
 ![Perfis conjuntos de MP₁₀ e MP₂,₅ segundo o agrupamento de dois grupos dos seis indicadores](../figuras-dissertacao/indicadores-conjuntos.svg){#fig-indicadores-conjuntos width=68%}
 
+## Como a direção do vento modifica a distribuição dos máximos
+
+O vento de sudeste ocorreu em 9.671 das 24.892 horas com direção válida, equivalentes a 38,85% dessas horas e 36,80% das 26.280 horas do calendário. Em 1.388 horas, a calmaria ou a ausência de uma direção válida impediu a atribuição a um setor. A @fig-rosa-dos-ventos mostra que a predominância de uma origem do vento constitui uma característica da entrada meteorológica. Para investigar onde ocorrem os máximos, é preciso seguir o registro de cada receptor.
+
+![Rosa dos ventos da meteorologia usada pelo AERMOD de 2021 a 2023](../figuras-dissertacao/rosa-dos-ventos.svg){#fig-rosa-dos-ventos width=70%}
+
+### Onde se concentram os maiores valores
+
+Na @tbl-eventos-vento, cada receptor entra uma única vez por poluente e duração. O valor da coluna de máximos é o número de receptores cujo maior valor de todo o triênio ocorreu com vento daquela origem. Em 24 h, a categoria sem persistência inclui os máximos de dias elegíveis que ficaram fora dos oito recortes. A tabela distingue a frequência do vento da quantidade de locais que tiveram o máximo associado a ele.
+
+| Origem | Horas | Dias | MP~2,5~ 1 h | MP~2,5~ 24 h | MP~10~ 1 h | MP~10~ 24 h |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Norte | 2.244 | 20 | 24 | 42 | 137 | 162 |
+| Nordeste | 2.857 | 15 | 122 | 10 | 179 | 22 |
+| Leste | 3.291 | 28 | 388 | 35 | 132 | 16 |
+| Sudeste | 9.671 | 328 | 319 | 69 | 253 | 50 |
+| Sul | 1.563 | 1 | 38 | 0 | 77 | 0 |
+| Sudoeste | 1.015 | 2 | 45 | 15 | 42 | 1 |
+| Oeste | 1.934 | 26 | 41 | 34 | 39 | 55 |
+| Noroeste | 2.317 | 43 | 31 | 54 | 149 | 128 |
+| Sem persistência | — | 612 | — | 749 | — | 574 |
+| Total elegível | 24.892 | 1.075 | 1.008 | 1.008 | 1.008 | 1.008 |
+
+: Frequência meteorológica e número de receptores cujo máximo geral ocorreu em cada setor de origem do vento. {#tbl-eventos-vento}
+
+O vento de leste respondeu pelo maior número de máximos horários de MP~2,5~, embora tenha reunido apenas 13,22% das horas com direção válida. Entre os 388 receptores desse conjunto, o grupo Gerdau foi o maior contribuinte no horário do máximo em 375. Já para MP~10~, o maior número de máximos ocorreu sob vento de sudeste. O grupo Urbano Total predominou em 128 desses 253 receptores. A direção, portanto, seleciona combinações distintas de fontes e locais de recepção. Essa leitura é condicional ao inventário e à representação do vento no AERMOD.
+
+Os resultados de 24 h mostram por que a análise começa pela meteorologia completa. A seleção de 463 dias persistentes deixou de fora o maior valor diário em 749 receptores de MP~2,5~ (74,3%) e 574 de MP~10~ (56,9%). Mesmo com 328 dias persistentes de sudeste, o maior número de máximos de MP~10~ entre as direções definidas ocorreu sob vento de norte, com apenas 20 dias. Uma mesma data pode responder pelo máximo de muitos pontos. Os 162 receptores associados ao norte representam extensão espacial do resultado na grade e não 162 episódios independentes.
+
+### Recorrência de valores elevados
+
+A @fig-frequencia-vento compara a frequência bruta e a padronizada de valores acima do P95 horário de cada receptor. A linha de 5% situa a ordem de grandeza esperada no conjunto da série pela própria definição do percentil. As frequências setoriais têm denominadores diferentes e não devem ser somadas. O menor estrato reuniu 56 horas, de modo que os contrastes dos setores menos frequentes continuam sensíveis a poucos episódios.
+
+![Frequência de horas acima do P95 local por origem do vento. A padronização mantém a mesma composição de trimestres e faixas horárias nos oito setores.](../figuras-dissertacao/vento-frequencias.svg){#fig-frequencia-vento width=100%}
+
+A frequência padronizada de MP~2,5~ acima do P95 alcançou 9,86% sob vento de leste e 4,08% sob sudeste. Para MP~10~, o contraste mais evidente ocorreu entre norte (10,92%) e sudeste (3,22%). No caso de oeste, a frequência de MP~10~ passou de 3,59% para 5,00% ao igualar a composição dos estratos. Parte da diferença entre setores depende, portanto, de quando esses ventos ocorrem. O procedimento não separa o efeito da direção daqueles ligados à velocidade, à estabilidade e às atividades simultâneas.
+
+Ao restringir a leitura às células com prioridade receptora anual, definidas na seção seguinte, sudeste concentrou o máximo horário em 43 das 65 células de MP~2,5~ e 41 das 66 de MP~10~. Nesse subconjunto, a frequência padronizada de MP~2,5~ acima do P95 chegou a 12,46% com vento de leste. Para MP~10~, o valor associado ao norte caiu de 10,92% no conjunto municipal para 5,42% nas prioridades. A seleção das áreas prioritárias foi definida com médias anuais do mesmo período. O contraste entre elas e o conjunto municipal descreve a distribuição interna do campo e não constitui uma validação independente. A concentração de máximos sob um setor também pode refletir um número pequeno de episódios espacialmente extensos.
+
+Os máximos simultâneos mostram a importância de examinar as datas em conjunto com os mapas. Dos 35 receptores cujo maior valor diário de MP~2,5~ ocorreu sob vento de leste, 33 atingiram esse valor em 12 de março de 2023. Na mesma data ocorreram os 16 máximos de MP~10~ associados a leste. Na investigação de episódios, o exame das condições daquele dia pode esclarecer a extensão da ocorrência em ambas as frações. A recorrência em longo prazo exige uma série de outras datas.
+
+A comparação amplia a interpretação territorial de Vienneau e Briggs (2013) ao mostrar como a seleção temporal modifica os locais destacados. Para o acompanhamento de episódios de poeira, a leitura conjunta da direção, das rajadas, da umidade e do período seco encontra apoio no estudo de Ribeiro et al. (2025). O presente recorte usa a série de superfície vinculada ao modelo. A ausência de um campo de vento observado em cada vertente limita a reconstituição das trajetórias locais. O [Apêndice C](#sec-setores) detalha os oito setores e reúne os pares de mapas de 1 h e 24 h.
 ## Densidade populacional e regiões propostas de gestão
 
 A classificação por célula distingue a parte densamente ocupada do restante de zonas extensas (@tbl-papeis). O rateio alocou 52.734 moradores dos setores de referência e conservou 156 em uma categoria sem suporte espacial suficiente. No cenário anual, 66 células de MP~10~ e 65 de MP~2,5~ foram identificadas como prioridade receptora. Elas ocupam aproximadamente 9,87 e 9,82 km² e reúnem 32,8 e 32,6 mil moradores estimados, respectivamente. Comparadas às 202 células que compunham o quintil superior de concentração na referência original de cada poluente, as prioridades se concentraram mais no tecido urbano. O resultado mostra o efeito da mudança de suporte discutida por Openshaw (1984) e permite que o zoneamento cadastral continue como referência de gestão e de planejamento, em linha com Badach et al. (2020).
 
-| Papel no cenário anual | Células de MP~10~ | Células de MP~2,5~ |
-|---|---:|---:|
-| Prioridade receptora | 66 | 65 |
-| Controle de fontes como papel principal | 195 | 153 |
-| Acompanhamento | 424 | 439 |
-| Menor impacto relativo | 323 | 351 |
+| Papel no cenário anual | Células de MP~2,5~ | Células de MP~10~ |
+| --- | ---: | ---: |
+| Prioridade receptora | 65 | 66 |
+| Controle de fontes como papel principal | 153 | 195 |
+| Acompanhamento | 439 | 424 |
+| Menor impacto relativo | 351 | 323 |
 | Total | 1.008 | 1.008 |
 
 : Distribuição das células por papel principal após a integração com a densidade demográfica. {#tbl-papeis}
@@ -229,10 +254,10 @@ Como mostra a @tbl-mudanca, o critério demográfico reduziu a extensão das pri
 
 | Poluente | Transição ao incluir a densidade | Células | Área (km²) | Moradores estimados |
 | --- | --- | ---: | ---: | ---: |
-| MP~10~ | Mantida | 66 | 9,87 | 32.752 |
-| MP~10~ | Retirada | 136 | 42,60 | 1.578 |
 | MP~2,5~ | Mantida | 65 | 9,82 | 32.558 |
 | MP~2,5~ | Retirada | 137 | 42,57 | 1.192 |
+| MP~10~ | Mantida | 66 | 9,87 | 32.752 |
+| MP~10~ | Retirada | 136 | 42,60 | 1.578 |
 
 : Transição das células do quintil superior com a aplicação do corte demográfico. {#tbl-mudanca}
 
@@ -248,13 +273,13 @@ Das 66 células prioritárias de MP~10~, 63 também satisfizeram o critério de 
 
 Para interpretar o predomínio urbano, a @tbl-urbano apresenta a parcela de cada componente na concentração total ponderada pelos moradores. A soma dos três componentes reproduziu Urbano Total com desvio absoluto máximo inferior a 0,000011 µg/m³ nos 1.008 receptores. Considerando somente esse grupo, os núcleos urbanos responderam por 66,9% em MP~10~ e 63,6% em MP~2,5~. As vias, que incluem ressuspensão e combustão, contribuíram com 33,1% e 36,3%. A pequena participação ferroviária se refere a esse conjunto de células e a essa ponderação. Um receptor junto à ferrovia pode apresentar outra composição.
 
-| Parcela da concentração anual | MP~10~ (%) | MP~2,5~ (%) |
-|:---|---:|---:|
-| Núcleos urbanos | 52,47 | 47,36 |
-| Vias urbanas | 25,98 | 27,03 |
-| Ferrovias | 0,006 | 0,023 |
-| Urbano Total | 78,45 | 74,41 |
-| Demais grupos | 21,55 | 25,59 |
+| Parcela da concentração anual | MP~2,5~ (%) | MP~10~ (%) |
+| :--- | ---: | ---: |
+| Núcleos urbanos | 47,36 | 52,47 |
+| Vias urbanas | 27,03 | 25,98 |
+| Ferrovias | 0,023 | 0,006 |
+| Urbano Total | 74,41 | 78,45 |
+| Demais grupos | 25,59 | 21,55 |
 
 : Composição do grupo urbano nas células prioritárias. Urbano Total é o subtotal das três primeiras linhas. Arredondamentos independentes. {#tbl-urbano}
 
@@ -262,7 +287,7 @@ A classe A da curva ABC inclui Urbano Total e Scof no MP~10~ e Urbano Total e Ge
 
 ### Aplicação ao zoneamento municipal
 
-Entre as 310 zonas com interseção positiva, 149 reuniram mais de um papel para MP~10~ e 136 para MP~2,5~. Seis e quatro zonas, respectivamente, continham parcelas das quatro classes. A presença de uma parcela pequena pode refletir a posição das bordas. Por isso, preservaram-se os percentuais de área em cada classe para orientar a leitura de casos concretos.
+Entre as 310 zonas com interseção positiva, 149 reuniram mais de um papel para MP~10~ e 136 para MP~2,5~. Seis e quatro zonas, respectivamente, continham parcelas das quatro classes. A presença de uma parcela pequena pode refletir a posição das bordas. Por isso, preservaram-se os percentuais de área em cada classe para orientar a leitura de casos concretos. A análise complementar do Apêndice A quantifica o efeito de exigir uma parcela mínima de área prioritária antes de selecionar uma zona inteira.
 
 Três zonas exemplificam a distinção para o MP~2,5~ anual. Na Zona Industrial 150, 93,7% da área com suporte recebeu controle de fontes como papel principal. Na Zona Predominantemente Residencial 161, 36,3% foi classificada como prioridade receptora e 34,6% como controle, o que ilustra a coexistência de ocupação e pressão emissora no mesmo setor cadastral. Na Zona Mista 1, de identificador 289, 56,6% da área requer atenção à exposição e 32,2% investigação de fontes. Os percentuais são de área e os identificadores correspondem ao índice analítico do cadastro. Esses exemplos orientam a conferência das conexões entre fontes e áreas habitadas antes da escolha de intervenções.
 
@@ -280,13 +305,13 @@ A @fig-gestao reúne os papéis de gestão. A @fig-fontes-prioridades resume as 
 
 A aplicação da abordagem de Andreão et al. (2020) às cinco etapas da Resolução Conama nº 506/2024 mostra quanto a mortalidade de referência poderia mudar sob reduções de exposição. A @tbl-impactos-conama reúne os 20 resultados e a @fig-etapas-andreao mostra a progressão entre as metas. No anual, a exposição atribuída reduziria em 60 de 194 zonas de MP~10~ no PI-1, em 150 no PI-2 e nas 194 a partir do PI-3. Para MP~2,5~, as médias das 183 zonas com valor atribuído já estavam abaixo das três primeiras metas anuais. O benefício estimado aparece no PI-4 e cresce no padrão final.
 
-| Etapa | MP~10~ anual | MP~2,5~ anual | MP~10~ 24 h | MP~2,5~ 24 h |
-|---|---:|---:|---:|---:|
-| PI-1 | 0,35 | 0,00 | 0,02 | 0,01 |
-| PI-2 | 1,68 | 0,00 | 0,08 | 0,04 |
-| PI-3 | 6,90 | 0,00 | 0,44 | 0,10 |
-| PI-4 | 17,73 | 5,13 | 1,60 | 0,34 |
-| PF | 22,98 | 16,09 | 1,97 | 0,84 |
+| Etapa | MP~2,5~ 24 h | MP~10~ 24 h | MP~2,5~ anual | MP~10~ anual |
+| --- | ---: | ---: | ---: | ---: |
+| PI-1 | 0,01 | 0,02 | 0,00 | 0,35 |
+| PI-2 | 0,04 | 0,08 | 0,00 | 1,68 |
+| PI-3 | 0,10 | 0,44 | 0,00 | 6,90 |
+| PI-4 | 0,34 | 1,60 | 5,13 | 17,73 |
+| PF | 0,84 | 1,97 | 16,09 | 22,98 |
 
 : Estimativas centrais de óbitos potencialmente evitáveis, por poluente, duração e etapa da Conama, com mortalidade basal de 2024. {#tbl-impactos-conama}
 
@@ -312,4 +337,4 @@ A comparação com Andreão et al. (2020) se apoia na construção do contrafact
 
 A classificação acrescenta informação depois de cada mudança de suporte. Os quintis diferenciam posições no campo simulado, enquanto o Moran identifica agrupamentos que dependem da vizinhança. A matriz de emissão e concentração aponta os casos em que a emissão local e a concentração recebida seguem padrões distintos. Ao restringir a prioridade receptora às células com densidade populacional elevada, a área selecionada diminuiu substancialmente e preservou a maior parte da população presente no quintil superior. A participação dos grupos se manteve semelhante quando se aplicou o mesmo peso populacional aos dois recortes. Esse resultado fundamenta a utilidade da ocupação para localizar a prioridade e previne atribuir a ela mudanças que decorrem da escolha da ponderação.
 
-O desempenho nas estações limita a adoção das classes como representação da concentração ambiental. O teste horário mostrou que o mesmo conjunto de fatores pode reduzir o erro noturno e deslocar parte dele para o dia. A grade ajustada completa permanece sem resultados auditados. Por isso, a classificação territorial apresentada neste capítulo usa a modelagem-base, e os perfis ajustados são interpretados como sensibilidade nas estações. Os cenários sanitários usam outra base de evidência, constituída pelas concentrações observadas e pelas funções de risco publicadas.
+A comparação com a rede delimita o uso dessas informações. As médias simuladas excedem as medições e a ordem espacial é sensível à composição da rede, especialmente para o MP~2,5~. Por isso, a decisão que os mapas ajudam a tomar é onde verificar as condições de emissão, de transporte e de exposição dos moradores. A avaliação de benefícios à saúde se apoia nas medições, na mortalidade de referência e nas funções de risco publicadas.

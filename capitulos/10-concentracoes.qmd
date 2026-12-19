@@ -1,0 +1,25 @@
+# Concentrações modeladas por receptor e grupo {#sec-campos}
+
+## Máximos da contribuição conjunta
+
+As pranchas de Seminários 2 apresentam a maior média de 24 h e a maior das três médias anuais em cada receptor para o conjunto de fontes (ALL). Um receptor pode atingir o máximo anual em 2021 e outro em 2023. A média das três médias anuais empregada para classificar as áreas na dissertação responde à persistência da exposição potencial ao longo do triênio. Portanto, os valores anuais das duas leituras podem diferir mesmo com a mesma simulação.
+
+Nos mapas históricos, os máximos são lidos sobre o campo de receptores com interpolação para representação cartográfica. As estatísticas de gestão têm como base os valores nos próprios receptores. As simulações de MP~2,5~ e MP~10~ utilizaram, respectivamente, 1,50 m e 0 m de altura acima do terreno.
+
+![Máximos de 24 h e das médias anuais de MP₂,₅ no conjunto das fontes](../figuras-dissertacao/acervo/pm25_all_24h_anual.png){#fig-maximos-pm25 width=100%}
+
+![Máximos de 24 h e das médias anuais de MP₁₀ no conjunto das fontes](../figuras-dissertacao/acervo/pm10_all_24h_anual.png){#fig-maximos-pm10 width=100%}
+
+## Máximos por grupo
+
+As quatro pranchas seguintes reúnem os outros 28 grupos. A escala de cada conjunto deve ser observada antes de comparar cores. O total das fontes urbanas inclui ferrovias, núcleos urbanos e vias. O grupo de áreas expostas também reúne fontes de vários empreendimentos. Somar os 28 painéis contaria parte da emissão mais de uma vez.
+
+Há uma segunda restrição à soma. O máximo de um grupo pode ocorrer em outro instante que o máximo do conjunto. Para calcular a contribuição ao episódio de ALL, a concentração de cada grupo precisa ser recuperada na mesma data e no mesmo receptor. A atribuição de contribuição apresentada no texto respeita essa correspondência.
+
+![Máximos de 24 h de MP₂,₅ por grupo de fontes de 2021 a 2023](../figuras-dissertacao/acervo/pm25_24h_28_grupos.png){#fig-painel-pm25-24h width=81%}
+
+![Maiores médias anuais de MP₂,₅ por grupo de fontes de 2021 a 2023](../figuras-dissertacao/acervo/pm25_annual_28_grupos.png){#fig-painel-pm25-annual width=81%}
+
+![Máximos de 24 h de MP₁₀ por grupo de fontes de 2021 a 2023](../figuras-dissertacao/acervo/pm10_24h_28_grupos.png){#fig-painel-pm10-24h width=81%}
+
+![Maiores médias anuais de MP₁₀ por grupo de fontes de 2021 a 2023](../figuras-dissertacao/acervo/pm10_annual_28_grupos.png){#fig-painel-pm10-annual width=81%}

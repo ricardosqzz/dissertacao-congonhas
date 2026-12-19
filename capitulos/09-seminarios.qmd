@@ -1,0 +1,80 @@
+# Triagem territorial de Seminários 2 {#sec-triagem-historica}
+
+O trabalho de Seminários 2 investigou como ampliar a cobertura de uma rede de monitoramento incompleta recorrendo às contribuições estimadas pelo AERMOD. Este apêndice recupera os produtos da apresentação e verifica o número de registros que motivou a mudança da unidade de análise. Os rótulos de atendimento e saturação nas imagens preservam a terminologia daquela etapa. A interpretação atual é de triagem, sem atribuição de conformidade legal por meio da modelagem.
+
+## Duas janelas de observação
+
+No diagnóstico apresentado em Seminários 2, as medições de 2023 a 2025 caracterizavam a situação recente da rede e a simulação de 2021 a 2023 complementava as áreas sem cobertura. Para reproduzir a comparação, separaram-se as zonas segundo a origem da informação. No PI-2, a triagem integrada assinalou 125 registros de MP~2,5~ e 307 de MP~10~. No padrão final, foram assinalados os 311 registros para cada fração. A coincidência nesse último resultado restringiu a capacidade de distinguir prioridades.
+
+A repetição com observações do período da modelagem permite examinar a dependência da janela escolhida. A @tbl-sem-janelas mostra que a mudança de sentido entre frações se concentra na parte atendida pela rede. Como os campos simulados foram mantidos, a diferença entre linhas evidencia a influência do período das medições sobre a integração.
+
+| Período observado | Fração | Rede | Modelo | Total assinalado | Restantes |
+|---|---|---:|---:|---:|---:|
+| 2021-2023 | MP~2,5~ | 144 | 125 | 269 | 42 |
+| 2021-2023 | MP~10~ | 154 | 114 | 268 | 43 |
+| 2023-2025 | MP~2,5~ | 0 | 125 | 125 | 186 |
+| 2023-2025 | MP~10~ | 193 | 114 | 307 | 4 |
+
+: Registros assinalados na triagem integrada pelo PI-2 e respectivos componentes. {#tbl-sem-janelas}
+
+A rede espacialmente elegível, as séries históricas e os resultados por fração são apresentados a seguir. Uma zona fora do recorte pode ter informação simulada inferior ao limiar de triagem, sem que exista uma medição representativa para confirmar o atendimento.
+
+![Rede de monitoramento e cobertura dos entornos de 4 km em Seminários 2](../figuras-dissertacao/acervo/figura_b1.png){#fig-sem-rede width=100%}
+
+![Séries históricas diárias das estações de monitoramento de 2017 a 2025](../figuras-dissertacao/acervo/series_historicas_estacoes.png){#fig-sem-serie width=85%}
+
+![Triagem de MP₂,₅ com as medições de 2023 a 2025](../figuras-dissertacao/acervo/figura_b3.png){#fig-sem-obs-fina width=100%}
+
+![Triagem de MP₁₀ com as medições de 2023 a 2025](../figuras-dissertacao/acervo/figura_b2.png){#fig-sem-obs-inal width=100%}
+
+![Integração da rede e da contribuição simulada de MP₂,₅ em Seminários 2](../figuras-dissertacao/acervo/figura_b5.png){#fig-sem-integrado-fina width=100%}
+
+![Integração da rede e da contribuição simulada de MP₁₀ em Seminários 2](../figuras-dissertacao/acervo/figura_b4.png){#fig-sem-integrado-inal width=100%}
+
+## Da saturação comparativa à seleção por ocupação
+
+O recorte para a curva ABC incluiu as zonas cujo indicador modelado superou 90% do referencial. Essa regra difere da triagem integrada, que dá precedência à observação. Assim, o número de zonas selecionadas para a curva ABC pode superar o número assinalado pelo PI-2 na integração. Os recortes incluíram 308 registros para MP~2,5~ e 309 para MP~10~. Os grupos mantiveram suas contribuições calculadas também nos três e nos dois registros restantes, respectivamente.
+
+Para conferir se a nova seleção reproduzia a anterior, cruzaram-se os identificadores históricos com a parcela anual de prioridade receptora de cada zona. A @tbl-sem-cruzamento apresenta a comparação com e sem os fragmentos de menos de 1 m². Para esse teste, a área mínima se aplica ao suporte total da zona. Os cortes de 10% e 50% referem-se à participação da prioridade nesse suporte e funcionam como verificações de sensibilidade.
+
+| Critério de contagem | MP~2,5~ | MP~10~ |
+|---|---:|---:|
+| Registros do zoneamento | 311 | 311 |
+| Selecionados para ABC em Seminários 2 | 308 | 309 |
+| Qualquer interseção com prioridade anual | 84 | 85 |
+| Zonas com pelo menos 1 m² de suporte | 280 | 280 |
+| Com prioridade em parte desse suporte | 82 | 83 |
+| Com prioridade em pelo menos 10% | 68 | 69 |
+| Com prioridade em pelo menos 50% | 54 | 55 |
+
+: Sensibilidade da contagem de zonas à extensão da prioridade receptora. {#tbl-sem-cruzamento}
+
+Todas as zonas interceptadas pela prioridade anual já pertenciam ao recorte amplo da curva ABC da respectiva fração. A inovação consiste em localizar, dentro desse conjunto extenso, os trechos em que concentrações elevadas coincidem com presença residencial mais densa. O resultado mostra continuidade entre critérios que compartilham parte dos insumos. Uma verificação independente da exposição exigiria medições adicionais.
+
+A comparação por área evita que uma pequena interseção atribua à zona inteira o caráter prioritário. Também evita interpretar como território habitado um fragmento cuja área pode decorrer da precisão da geometria. A base mantém os 311 identificadores para rastreabilidade.
+
+![Emissão e concentração na unidade de zoneamento de Seminários 2](../figuras-dissertacao/acervo/figura_c1.png){#fig-sem-matriz width=100%}
+
+![Gradação histórica das concentrações simuladas em relação aos referenciais](../figuras-dissertacao/acervo/figura_s1.png){#fig-sem-saturacao width=100%}
+
+![Principal grupo contribuinte na média anual por zona](../figuras-dissertacao/acervo/figura_d1.png){#fig-sem-grupo width=100%}
+
+## Leitura dos perfis de contribuição
+
+Os perfis da curva ABC foram agrupados pelo nome do maior contribuinte anual de cada zona. Por isso, um mesmo nome pode aparecer no eixo e na legenda. O eixo identifica o conjunto de zonas em que o grupo ficou em primeiro lugar. A cor identifica a participação daquele grupo no perfil de contribuições. Uma posição de liderança não exige participação superior a 50%.
+
+No recorte de MP~2,5~, o conjunto urbano foi o primeiro colocado em 171 zonas e a Gerdau em 119. Para MP~10~, foram 237 e 48 zonas, respectivamente. A contagem concede o mesmo peso a zonas de dimensões diferentes. Ela responde a uma pergunta distinta da participação ponderada pelos moradores no capítulo de resultados.
+
+![Contribuições anuais agrupadas nas 308 zonas selecionadas para MP₂,₅ e nas três restantes](../figuras-dissertacao/acervo/pm25_abc_sintese_criticos.png){#fig-sem-abc-fina width=100%}
+
+![Contribuições anuais agrupadas nas 309 zonas selecionadas para MP₁₀ e nas duas restantes](../figuras-dissertacao/acervo/pm10_abc_sintese_criticos.png){#fig-sem-abc-inal width=100%}
+
+## Suporte físico das emissões
+
+As emissões de área e de volume foram representadas segundo a superfície de referência. As vias foram caracterizadas pela extensão. As grandezas das duas barras têm denominadores diferentes. A comparação posterior por célula territorial converte a emissão de cada segmento em massa atribuída à célula antes de dividir pela área da célula.
+
+![Malha viária usada na caracterização de Congonhas](../figuras-dissertacao/acervo/figura_i2.png){#fig-sem-vias width=100%}
+
+![Densidades de emissão de MP₂,₅ por superfície e por extensão de via](../figuras-dissertacao/acervo/figura_f3.png){#fig-sem-fontes-fina width=100%}
+
+![Densidades de emissão de MP₁₀ por superfície e por extensão de via](../figuras-dissertacao/acervo/figura_f2.png){#fig-sem-fontes-inal width=100%}

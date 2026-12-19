@@ -32,7 +32,6 @@ def paragraph(txt,size=12,space=0,bold=False,align='center',new=False,indent=0):
     child(r,'t').text=txt
     return p
 
-
 def front(root):
     body=root.find(q('body'))
     def text(p):return ''.join(x.text or '' for x in p.iter(q('t'))).strip()
@@ -63,7 +62,7 @@ def front(root):
     for p in body.iter(q('p')):
         style=p.find(q('pPr')+'/'+q('pStyle'))
         if style is None or style.get(q('val'))!='ImageCaption':continue
-        m=re.match(r'^(Figura|Tabela)\s+(\d+(?:\.\d+)*):\s*(.+)',text(p))
+        m=re.match(r'^(Figura|Tabela)\s+((?:\d+|[A-Z])(?:\.\d+)*):\s*(.+)',text(p))
         if not m:continue
         key,number,caption=m.groups()
         idx+=1
@@ -114,8 +113,6 @@ def front(root):
     if toc is not None:
         child(child(next(toc.iter(q('p'))),'pPr'),'pageBreakBefore')
         insert(toc)
-
-
 
 def run(path):
     path=Path(path)
@@ -169,6 +166,12 @@ def run(path):
             spacing=child(pr,'spacing');spacing.set(q('line'),'250');spacing.set(q('lineRule'),'auto');spacing.set(q('before'),'0');spacing.set(q('after'),'130')
             for r in p.iter(q('r')):child(child(r,'rPr'),'sz').set(q('val'),'20')
     if '--artigo' not in sys.argv:
+        for node in root.iter(q('t')):
+            if node.text and re.match(r'^Appendix [ABC] ',node.text):
+                node.text=node.text.replace('Appendix ','Apêndice ',1).replace(' — ',' – ',1)
+        for pg in root.iter(q('p')):
+            if re.match(r'^(C\.\d+\s+)?Vento de (norte|nordeste|leste|sudeste|sul|sudoeste|oeste|noroeste)$',''.join(v.text or '' for v in pg.iter(q('t'))).strip()):
+                child(child(pg,'pPr'),'pageBreakBefore')
         front(root)
         for sec in root.iter(q('sectPr')):
             if sec.find(q('titlePg')) is None:
@@ -208,4 +211,3 @@ def run(path):
     print('Word preparado:',path)
 
 if __name__=='__main__':run(sys.argv[1])
-

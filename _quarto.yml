@@ -28,11 +28,18 @@ book:
     - capitulos/06-conclusoes.qmd
     - capitulos/07-recomendacoes.qmd
     - capitulos/08-referencias.qmd
+  appendices:
+    - capitulos/09-seminarios.qmd
+    - capitulos/10-concentracoes.qmd
+    - capitulos/11-direcoes.qmd
   sidebar:
     style: docked
     search: true
 
 lang: pt-BR
+language:
+  section-title-appendices: "Apêndices"
+  crossref-apx-prefix: "Apêndice"
 number-sections: true
 toc: true
 toc-depth: 3

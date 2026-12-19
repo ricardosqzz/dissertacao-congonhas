@@ -103,3 +103,5 @@ VARA-VELA, A. et al. Impact of vehicular emissions on the formation of fine part
 VARDAG, S. N.; MAIWALD, R. Optimising urban measurement networks for CO~2~ flux estimation. Geoscientific Model Development, v. 17, p. 1885-1902, 2024. https://doi.org/10.5194/gmd-17-1885-2024
 
 VIENNEAU, D.; BRIGGS, D. J. Delimiting affinity zones as a basis for air pollution mapping in Europe. Environment International, v. 51, p. 106-115, 2013. https://doi.org/10.1016/j.envint.2012.10.012
+
+VON SCHNEIDEMESSER, E. et al. Chemistry and the linkages between air quality and climate change. *Chemical Reviews*, v. 115, n. 10, p. 3856-3897, 2015. [DOI 10.1021/acs.chemrev.5b00089](https://doi.org/10.1021/acs.chemrev.5b00089).
