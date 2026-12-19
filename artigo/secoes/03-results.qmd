@@ -2,9 +2,11 @@
 
 ## Benchmark screening and model performance
 
-In 2021–2023, monitoring informed the screen in 194 zoning records for PM~10~ and 183 for PM~2.5~. Among these, 154 and 144 exceeded at least one second-stage reference, respectively. Model contributions exceeded a reference in a further 114 of 117 and 125 of 128 records. At the final targets, both screens flagged all 311 records. The binary result therefore provided no distinction among locations at the final targets.
+In 2021–2023, monitoring informed the screen in 194 zoning records for PM~10~ and 183 for PM~2.5~. Among these, 154 and 144 exceeded at least one second-stage reference, respectively. Model contributions exceeded a reference in a further 114 of 117 and 125 of 128 records. At the final targets, both screens flagged all 311 records. These flags combine observations and model estimates under a common screening rule. They do not establish statutory non-attainment.
 
-Agreement between reconstructed and native 24-hour values was within 0.000008 µg/m³. In contrast, modelled means over paired days were 3.36–16.33 times measured levels for PM~10~ and 2.56–11.82 times measured levels for PM~2.5~. Daily Pearson correlations ranged from −0.07 to 0.24 and from 0.05 to 0.15. Across the seven PM~10~ stations, the rank correlation of means on 647 common days was 0.64. Pires had the highest observed mean, whereas Matriz had the highest modelled mean. Omitting a single site produced coefficients from 0.43 to 0.77. Across the four PM~2.5~ stations, the correlation was 0.40 on 889 common days and ranged from −0.50 to 1.00 after omitting one site. These ranges describe sensitivity to individual locations.
+Reconstructed and native 24-hour model values differed by at most 0.000008 µg/m³. That agreement verifies the daily aggregation. Modelled means over paired days were 3.36–16.33 times measured levels for PM~10~ and 2.56–11.82 times measured levels for PM~2.5~. Daily Pearson correlations ranged from −0.07 to 0.24 and from 0.05 to 0.15. Across the seven PM~10~ stations, the rank correlation of means on 647 common days was 0.64. Pires had the highest observed mean, whereas Matriz had the highest modelled mean. Omitting a single site produced coefficients from 0.43 to 0.77. Across the four PM~2.5~ stations, the correlation was 0.40 on 889 common days and ranged from −0.50 to 1.00 after omitting one site. These ranges describe sensitivity to individual locations.
+
+The emission audit identified a separate source of uncertainty. Of the 252 exposed surfaces, 169 had zero hourly emissions for both fractions throughout the three years. For flat surfaces, the highest driving gust of 11.50 m/s corresponded to a friction velocity of 0.610 m/s, below the lowest threshold of 0.620 m/s in that subset. Among the 169 inactive sources, 164 had comparable wind information in the inventory calculations. Using those 2023 records, the threshold was crossed at least once for 159 of the 164. The comparison identifies sensitivity to the representation of wind extremes. We retained the original input series for the reported concentration fields.
 
 Eleven groups for PM~10~ and eight for PM~2.5~ met the criteria for the timing experiment. Both fits selected the lowest penalty, 0.05. Night-time RMSE decreased and daytime RMSE increased at every evaluated station in 2023 (@fig-timing). The deterioration was greatest near the transitions between time blocks under weak winds. All four time-label conventions preserved the trade-off. Solar radiation favoured local time, but the interval convention varied by station. The all-hours improvement therefore failed the daytime criterion. We retained the baseline run for the territorial results.
 
@@ -20,7 +22,7 @@ The P20, P40, P60 and P80 cutoffs for annual concentrations were 74.74, 108.12, 
 
 The Jaccard overlap between high–high sets based on four and eight neighbours was 0.252 for PM~10~ and 0.333 for PM~2.5~. Comparing twelve and eight neighbours yielded 0.766 and 0.641. Ward clustering with two groups had the highest mean silhouette for the four-feature analysis (0.533). Including short-term maxima in the six-feature analysis favoured two groups with k-means (0.481). The two scores describe separation in different feature spaces.
 
-Of 26,280 hours, 24,892 could be assigned a wind sector and 9,671 had southeasterly winds. The maximum over the eight hourly envelopes reproduced the unrestricted hourly maximum. The persistence rule retained 463 of 1,075 eligible days. At 574 PM~10~ and 749 PM~2.5~ receptors, the maximum on all eligible days exceeded the highest value retained by this rule. A daily assessment confined to persistent winds would have omitted the largest events at those locations.
+Of 26,280 hours, 24,892 could be assigned a wind sector and 9,671 had southeasterly winds. The maximum over the eight hourly envelopes reproduced the unrestricted hourly maximum. The persistence rule retained 463 of 1,075 eligible days. At 574 of 1,008 PM~10~ receptors (56.9%) and 749 of 1,008 PM~2.5~ receptors (74.3%), the maximum on all eligible days exceeded the highest value retained by this rule. A daily assessment confined to persistent winds would have omitted the largest events at those locations.
 
 ## Local emission density and the upper concentration quintile
 
@@ -39,14 +41,20 @@ The P80 emission cutoff identified 153 of 202 PM~10~ upper-quintile cells and 13
 
 ## Residential priorities and source contributions
 
-The allocation located 52,734 residents, leaving 156 without sufficient spatial evidence. Applying the median urban density of 880 residents/km² reduced the annual priority area to 18.8% of its initial extent for both fractions. It retained 95.4% and 96.5% of residents originally included (@tbl-priority). All 65 PM~2.5~ priority cells were also priorities for PM~10~. The common area contained about 32,558 estimated residents.
+We allocated 52,734 of the 52,890 census residents to cells. The remaining 156 lacked sufficient evidence for spatial allocation. Within each upper quintile, the median urban density cutoff of 880 residents/km² retained 18.8% of the original area. The retained cells included 95.4% of the residents in the PM~10~ upper quintile and 96.5% of those in the PM~2.5~ upper quintile (@tbl-priority). The 65 PM~2.5~ priority cells were also priorities for PM~10~. Approximately 32,558 residents were allocated to this common area.
 
-| Selection | PM~10~ cells | PM~10~ km² | Residents | PM~2.5~ cells | PM~2.5~ km² | Residents |
-|:---|---:|---:|---:|---:|---:|---:|
-| Upper quintile | 202 | 52.47 | 34,330 | 202 | 52.39 | 33,750 |
-| With density criterion | 66 | 9.87 | 32,752 | 65 | 9.82 | 32,558 |
+| Fraction | Selection | Cells | km² | Residents | Share (%) |
+|:--|:---|---:|---:|---:|---:|
+| PM~10~ | All Q5 | 202 | 52.47 | 34,330 | 100.0 |
+| PM~10~ | By rank | 66 | 15.35 | 15,772 | 45.9 |
+| PM~10~ | By density | 66 | 9.87 | 32,752 | 95.4 |
+| PM~2.5~ | All Q5 | 202 | 52.39 | 33,750 | 100.0 |
+| PM~2.5~ | By rank | 65 | 20.25 | 4,173 | 12.4 |
+| PM~2.5~ | By density | 65 | 9.82 | 32,558 | 96.5 |
 
-: Annual priority areas before and after applying the density criterion. Populations overlap across pollutants. {#tbl-priority}
+: Coverage of the upper annual concentration quintile (Q5). The two subsets use concentration rank or residential density. Shares refer to residents in Q5 for each fraction. Populations overlap across fractions. {#tbl-priority}
+
+The two equal-count selections shared 29 of 66 PM~10~ cells and seven of 65 PM~2.5~ cells. Ranking by concentration alone selected 12 PM~10~ and 24 PM~2.5~ cells without allocated residents. This rule also selected more extreme concentrations. Median annual receptor values were 599.9 and 235.1 µg/m³ for PM~10~ and PM~2.5~ under concentration ranking, compared with 472.8 and 115.2 µg/m³ under the residential criterion. These values describe the simulated field.
 
 At density cutoffs of 162 and 2,336 residents/km², priority counts ranged from 83 to 38 cells for PM~10~ and from 80 to 37 for PM~2.5~. Raising the median cutoff to the upper quartile removed about 7,000 residents per pollutant. Under the median criterion, 63 of 66 PM~10~ and 59 of 65 PM~2.5~ priority cells also qualified for source investigation (@fig-roles). A further 195 and 153 cells, respectively, had source control as their primary role.
 
@@ -54,6 +62,6 @@ At density cutoffs of 162 and 2,336 residents/km², priority counts ranged from 
 
 The 304.070 km² partition overlapped 303.819 km² of the 2024 IBGE boundary. Of 311 cadastral records, 310 had positive intersection area. Of these, 149 and 136 contained multiple roles for PM~10~ and PM~2.5~, respectively. In residential zone 161, receptor priority covered 36.3% of the area and source control another 34.6% for annual PM~2.5~. In industrial zone 150, 93.7% of the area had source control as the primary role.
 
-With population weights held constant, the Urban Total contribution changed from 77.9% to 78.4% for PM~10~ and from 73.3% to 74.4% for PM~2.5~ after the density criterion was applied. Urban nuclei accounted for 66.9% and 63.6% of the urban subtotal. Roads accounted for 33.1% and 36.3%. The three urban components reproduced the annual group output to within 0.000011 µg/m³ at every municipal receptor (@fig-shares). In contrast, area weighting of PM~2.5~ high–high cells attributed 86.1% to Gerdau and 12.3% to Urban Total. This comparison changes both the selected locations and their weights.
+With population weights held constant, the Urban Total contribution changed from 77.9% to 78.4% for PM~10~ and from 73.3% to 74.4% for PM~2.5~ after the density criterion was applied. Across the equally sized sets selected by concentration rank alone, urban shares were 76.9% and 75.0%, respectively. In the density-based sets, urban nuclei accounted for 66.9% and 63.6% of the urban subtotal. Roads accounted for 33.1% and 36.3%. The three urban components reproduced the annual group output to within 0.000011 µg/m³ at every municipal receptor (@fig-shares). In contrast, area weighting of PM~2.5~ high–high cells attributed 86.1% to Gerdau and 12.3% to Urban Total. This comparison changes both the selected locations and their weights.
 
 ![Contributions to annual primary concentrations weighted by allocated residents in priority cells. The three urban components replace their subtotal.](../figuras/contributions.svg){#fig-shares width=100%}

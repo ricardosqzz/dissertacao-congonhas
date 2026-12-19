@@ -4,11 +4,13 @@ Akhtar, N. and Han, J.-Y. (2026). Machine learning–driven reclassification of 
 
 Anselin, L. (1995). Local Indicators of Spatial Association—LISA. Geographical Analysis, 27, 93–115. https://doi.org/10.1111/j.1538-4632.1995.tb00338.x
 
+Arregocés, H. A. and Rojano, R. (2023). Sensitivity of the CALMET-CALPUFF model system on estimating PM~10~ concentrations at a mining site in northern Colombia. Case Studies in Chemical and Environmental Engineering, 8, 100402. https://doi.org/10.1016/j.cscee.2023.100402
+
 Badach, J. et al. (2020). A framework for Air Quality Management Zones - Useful GIS-based tool for urban planning: Case studies in Antwerp and Gdańsk. Building and Environment, 174, 106743. https://doi.org/10.1016/j.buildenv.2020.106743
 
 Benjamini, Y. and Hochberg, Y. (1995). Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society Series B: Statistical Methodology, 57, 289-300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
 
-Brazil (2024). Resolução Conama nº 506, de 5 de julho de 2024. Diário Oficial da União.
+Brazil (2024). Resolução Conama nº 506, de 5 de julho de 2024. Diário Oficial da União. [Official text](<https://conama.mma.gov.br/?id=827&option=com_sisconama&task=arquivo.download>).
 
 Brazil (2026). Resolução Conama nº 513, de 7 de abril de 2026. Diário Oficial da União. https://conama.mma.gov.br/index.php?id=850&option=com_sisconama&task=arquivo.download
 
@@ -22,6 +24,12 @@ IBGE (2022). *Censo Demográfico 2022*. [Congonhas, Minas Gerais](https://www.ib
 
 IBGE (2024). Municipal boundary dataset, Minas Gerais. https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/UFs/MG/
 
+Khan, M. M. H. et al. (2025). Modeling PM~10~ Emissions in Quarry and Mining Operations: Insights from AERMOD Applications in Malaysia. Atmosphere, 16(4), 369. https://doi.org/10.3390/atmos16040369
+
+Lee, D. et al. (2020). Quantifying the impact of the modifiable areal unit problem when estimating the health effects of air pollution. Environmetrics, 31(8), e2643. https://doi.org/10.1002/env.2643
+
+Lin, Y.-C., Shih, H.-S. and Lai, C.-Y. (2022). Classification of air quality zones and fine particulate matter sensitive areas by risk assessment approach. Environmental Research, 215, 114208. https://doi.org/10.1016/j.envres.2022.114208
+
 Liu, J., Li, W. and Wu, J. (2018). A framework for delineating the regional boundaries of PM~2.5~ pollution: A case study of China. Environmental Pollution, 235, 642-651. https://doi.org/10.1016/j.envpol.2017.12.064
 
 MapBiomas Brazil. Collection 10.1 annual land use and land cover maps, 2024 Congonhas extract. https://brasil.mapbiomas.org/
@@ -32,18 +40,28 @@ MMA (2026). Ministry of the Environment and Climate Change. *Guia Técnico para 
 
 Morawiec, T. et al. (2026). Air pollution macro-regions identification using machine learning and spatio-temporal analysis. PLoS One, 21, e0340191. https://doi.org/10.1371/journal.pone.0340191
 
-QualityAmb and DESA/UFMG (2025). Inventário de Emissões Atmosféricas da Região de Congonhas, ano-base 2023. Municipal project input.
+Pavlíková, I. et al. (2021). Characterization of PM~10~ Sampled on the Top of a Former Mining Tower by the High-Volume Wind Direction-Dependent Sampler Using INNA. Atmosphere, 12(1), 29. https://doi.org/10.3390/atmos12010029
 
-Ribeiro, C. B. et al. (2025). A data-driven approach to predicting critical TSP episodes: insights from a mining-influenced area in Southeast Brazil. Environmental Technology. https://doi.org/10.1080/09593330.2025.2556349
+QualityAmb and DESA/UFMG (2025). Inventário de Emissões Atmosféricas da Região de Congonhas, ano-base 2023. Zenodo. https://doi.org/10.5281/zenodo.19458208
+
+Ribeiro, C. B. et al. (2026). A data-driven approach to predicting critical TSP episodes: insights from a mining-influenced area in Southeast Brazil. Environmental Technology, 47(9), 1439–1450. https://doi.org/10.1080/09593330.2025.2556349
 
 Roberts, D.R. et al. (2017). Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40, 913-929. https://doi.org/10.1111/ecog.02881
 
 Rousseeuw, P.J. (1987). Silhouettes: a graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, 20, 53–65. https://doi.org/10.1016/0377-0427(87)90125-7
+
+Shang, K. et al. (2025). Scale and Zoning Effects in the Association between Built Environment Indicators and PM~2.5~/PM~10~ Concentrations: A case study of Gulou District, Nanjing. International Review for Spatial Planning and Sustainable Development, 13(1), 4–21. https://doi.org/10.14246/irspsd.13.1_4
+
+Sobrinho, O. M. et al. (2026). Unreported mining emissions as a major source of PM~10~ bias in global inventories: evidence from Brazil. Air Quality, Atmosphere & Health, 19(3), 47. https://doi.org/10.1007/s11869-026-01927-4
+
+US EPA (2006). *Industrial wind erosion*. AP-42, section 13.2.5. [Technical guidance](https://www.epa.gov/sites/default/files/2020-10/documents/13.2.5_industrial_wind_erosion.pdf).
 
 US EPA (2024a). *Guideline on Air Quality Models*. 40 CFR part 51, Appendix W, § 8.3. Federal Register, 89, 95034. [Official text](https://www.epa.gov/system/files/documents/2024-11/appendix_w-2024.pdf#page=28).
 
 US EPA (2024b). *Guidance on Developing Background Concentrations for Use in Modeling Demonstrations*. EPA-454/R-24-003. [Technical guidance](https://www.epa.gov/system/files/documents/2024-11/background-concentrations.pdf).
 
 US EPA. *Interpretation of the National Ambient Air Quality Standards for PM~2.5~*. 40 CFR part 50, Appendix N, § 4.5. [Table 1](https://www.law.cornell.edu/cfr/text/40/appendix-N_to_part_50).
+
+Vasques Freitas, A. C., Belardi, R.-M. and Jorge Barbosa, H. M. (2022). Characterization of particulate matter in the iron ore mining region of Itabira, Minas Gerais, Brazil. Atmósfera, 35(4), 781–802. https://doi.org/10.20937/atm.52987
 
 Vienneau, D. and Briggs, D.J. (2013). Delimiting affinity zones as a basis for air pollution mapping in Europe. Environment International, 51, 106-115. https://doi.org/10.1016/j.envint.2012.10.012

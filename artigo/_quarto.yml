@@ -9,6 +9,8 @@ book:
     right:
       - text: "Dissertação"
         href: "https://ricardosqzz.github.io/dissertacao-congonhas/"
+      - text: "Revisão"
+        href: "https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/revisao/"
       - text: "Visualizador"
         href: "https://ricardosqzz.github.io/dissertacao-congonhas/visualizador/"
       - text: "Baixar Word"

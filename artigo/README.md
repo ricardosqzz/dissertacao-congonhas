@@ -21,3 +21,9 @@ python codigo/figuras_manuscrito.py --saida "$env:CONGONHAS_PROJECT_ROOT/output/
 ```
 
 Em `dados/gestao-ocupacao/Sintese_territorial.json`, o campo `shares_total_pct` utiliza a concentração de todas as fontes como denominador. O campo `shares_urban_pct` usa somente o grupo urbano. Os três componentes urbanos já integram esse grupo. O intervalo `omit_one_range` mostra a variação da correlação de postos ao retirar uma estação por vez, mantendo as datas comuns. A chave `intersection` resume a sobreposição espacial das prioridades anuais. A população representa alocação censitária, sem contagem duplicada entre as frações.
+
+## Comparação com o mesmo número de células
+
+Na raiz do repositório, execute `python codigo/comparar_prioridades_artigo.py`. A rotina usa apenas a biblioteca padrão do Python e os arquivos `classificacao_celulas.csv` e `indicadores_anuais_artigo.csv` de `dados/gestao-ocupacao`. O resultado fica em `comparacao_prioridades_artigo.csv` na mesma pasta. Para atualizar os indicadores com as saídas locais, use `--origem CAMINHO/celulas_analise.csv` com o caminho completo, sem espaço entre o diretório e o nome do arquivo.
+
+As linhas descrevem o quintil superior anual, o mesmo número de receptores de maior concentração e a seleção por densidade dentro do quintil. A área é dada em km², a concentração em µg/m³ e o percentual de moradores usa o quintil superior de cada fração como denominador. A participação urbana pondera por moradores e pela concentração total estimada. O teste compara locais elegíveis para investigação. A cobertura populacional depende da alocação censitária e os resultados das duas frações se sobrepõem.

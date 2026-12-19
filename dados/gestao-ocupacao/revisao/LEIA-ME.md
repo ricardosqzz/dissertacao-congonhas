@@ -33,3 +33,8 @@ Normalize DOI para minúsculas, retire o prefixo do resolvedor e compare identif
 Os objetivos 1 a 4 correspondem a regionalização, relação entre emissão e concentração, contribuições e controle, e exposição e saúde. As etapas foram organizadas como revisão temática estruturada. Não houve registro externo prévio nem duplicação independente da triagem. A presença em uma base não comprova revisão por pares. A ausência de acesso não indica baixa qualidade.
 
 O pacote não distribui cópias integrais de artigos de terceiros. Acesse os textos pelos endereços das fichas. Consulte a [versão online](https://ricardosqzz.github.io/dissertacao-congonhas/gestao-ocupacao/revisao/) para navegar até o texto e a tabela bibliográfica.
+
+
+## Consulta pela instituição
+
+Abra [o guia de buscas](buscas.html) para copiar as expressões. Registre cada consulta em Diario_buscas.csv. A proposta atual usa TITLE e ABS na Scopus e TI, AB e DOP na Web of Science Core Collection. B08 aceita distribuição dos termos entre título e resumo. A alteração afeta somente as estratégias pendentes. O histórico de OpenAlex e Europe PMC e as 17 fichas permanecem inalterados.
